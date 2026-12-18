@@ -53,7 +53,10 @@ module Auth0
               initial_page: query_params["page"],
               item_field: :roles,
               has_next_field: nil,
-              step: false
+              step: false,
+              total_field: :total,
+              start_field: :start,
+              page_size: query_params["per_page"] || 50
             ) do |next_page|
               query_params["page"] = next_page
               request = Auth0::Internal::JSON::Request.new(
