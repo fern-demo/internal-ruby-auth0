@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Configuration for the setup of Provisioning in the self-service flow.
@@ -8,7 +10,7 @@ module Auth0
 
       field :google_workspace, -> { Auth0::Types::SelfServiceProfileSSOTicketGoogleWorkspaceConfig }, optional: true, nullable: false
 
-      field :token_lifetime, -> { Integer }, optional: true, nullable: false
+      field :token_lifetime, -> { Integer }, optional: true, nullable: true
     end
   end
 end

@@ -3,7 +3,9 @@
 require "json"
 require "net/http"
 require "securerandom"
+require "time"
 
+require_relative "auth0/version"
 require_relative "auth0/internal/json/serializable"
 require_relative "auth0/internal/types/type"
 require_relative "auth0/internal/types/utils"
@@ -35,3764 +37,7 @@ require_relative "auth0/internal/iterators/cursor_item_iterator"
 require_relative "auth0/internal/iterators/offset_item_iterator"
 require_relative "auth0/internal/iterators/cursor_page_iterator"
 require_relative "auth0/internal/iterators/offset_page_iterator"
-require_relative "auth0/types/event_stream_action_configuration"
-require_relative "auth0/types/event_stream_action_destination_type_enum"
-require_relative "auth0/types/event_stream_action_destination"
-require_relative "auth0/types/event_stream_status_enum"
-require_relative "auth0/types/event_stream_subscription"
-require_relative "auth0/types/create_event_stream_action_request_content"
-require_relative "auth0/types/event_stream_event_bridge_aws_region_enum"
-require_relative "auth0/types/event_stream_event_bridge_configuration"
-require_relative "auth0/types/event_stream_event_bridge_destination_type_enum"
-require_relative "auth0/types/event_stream_event_bridge_destination"
-require_relative "auth0/types/create_event_stream_event_bridge_request_content"
-require_relative "auth0/types/event_stream_webhook_basic_auth_method_enum"
-require_relative "auth0/types/event_stream_webhook_basic_auth"
-require_relative "auth0/types/event_stream_webhook_bearer_auth_method_enum"
-require_relative "auth0/types/event_stream_webhook_bearer_auth"
-require_relative "auth0/types/event_stream_webhook_custom_header_auth_method_enum"
-require_relative "auth0/types/event_stream_webhook_custom_header_auth"
-require_relative "auth0/types/event_stream_webhook_authorization_response"
-require_relative "auth0/types/event_stream_webhook_configuration"
-require_relative "auth0/types/event_stream_webhook_destination_type_enum"
-require_relative "auth0/types/event_stream_webhook_destination"
-require_relative "auth0/types/create_event_stream_web_hook_request_content"
-require_relative "auth0/event_streams/types/event_streams_create_request"
-require_relative "auth0/types/get_job_import_user_error"
-require_relative "auth0/types/get_job_user_error"
-require_relative "auth0/types/get_job_error_response_content"
-require_relative "auth0/types/get_job_generic_error_response_content"
-require_relative "auth0/jobs/errors/types/errors_get_response"
-require_relative "auth0/types/oauth_scope"
-require_relative "auth0/types/not_found_error_body_error"
-require_relative "auth0/types/not_found_error_body"
-require_relative "auth0/types/too_many_requests_error_body_error"
-require_relative "auth0/types/too_many_requests_error_body"
-require_relative "auth0/types/action_binding_type_enum"
-require_relative "auth0/types/action_trigger_type_enum"
-require_relative "auth0/types/action_trigger_compatible_trigger"
-require_relative "auth0/types/action_trigger"
-require_relative "auth0/types/action_base"
-require_relative "auth0/types/action_build_status_enum"
-require_relative "auth0/types/action_error"
-require_relative "auth0/types/action_module_reference"
-require_relative "auth0/types/action_secret_response"
-require_relative "auth0/types/action_version_build_status_enum"
-require_relative "auth0/types/action_version_dependency"
-require_relative "auth0/types/action_deployed_version"
-require_relative "auth0/types/integration_feature_type_enum"
-require_relative "auth0/types/integration_required_param_option"
-require_relative "auth0/types/integration_required_param_type_enum"
-require_relative "auth0/types/integration_required_param"
-require_relative "auth0/types/integration_sem_ver"
-require_relative "auth0/types/integration_release"
-require_relative "auth0/types/integration"
-require_relative "auth0/types/action"
-require_relative "auth0/types/action_binding"
-require_relative "auth0/types/action_binding_ref_type_enum"
-require_relative "auth0/types/action_binding_ref"
-require_relative "auth0/types/action_secret_request"
-require_relative "auth0/types/action_binding_with_ref"
-require_relative "auth0/types/action_execution_result"
-require_relative "auth0/types/action_execution_status_enum"
-require_relative "auth0/types/action_module_action"
-require_relative "auth0/types/action_module_dependency"
-require_relative "auth0/types/action_module_dependency_request"
-require_relative "auth0/types/action_module_secret"
-require_relative "auth0/types/action_module_list_item"
-require_relative "auth0/types/action_module_secret_request"
-require_relative "auth0/types/action_module_version"
-require_relative "auth0/types/action_module_version_reference"
-require_relative "auth0/types/action_version"
-require_relative "auth0/types/acul_client_filter_by_id"
-require_relative "auth0/types/acul_client_metadata"
-require_relative "auth0/types/acul_client_filter_by_metadata"
-require_relative "auth0/types/acul_client_filter"
-require_relative "auth0/types/acul_context_enum"
-require_relative "auth0/types/acul_context_configuration_item"
-require_relative "auth0/types/acul_context_configuration"
-require_relative "auth0/types/acul_domain_filter_by_id"
-require_relative "auth0/types/acul_domain_metadata"
-require_relative "auth0/types/acul_domain_filter_by_metadata"
-require_relative "auth0/types/acul_domain_filter"
-require_relative "auth0/types/acul_match_type_enum"
-require_relative "auth0/types/acul_organization_filter_by_id"
-require_relative "auth0/types/acul_organization_metadata"
-require_relative "auth0/types/acul_organization_filter_by_metadata"
-require_relative "auth0/types/acul_organization_filter"
-require_relative "auth0/types/acul_filters"
-require_relative "auth0/types/acul_head_tag_attributes"
-require_relative "auth0/types/acul_head_tag_content"
-require_relative "auth0/types/acul_head_tag"
-require_relative "auth0/types/acul_rendering_mode_enum"
-require_relative "auth0/types/prompt_group_name_enum"
-require_relative "auth0/types/screen_group_name_enum"
-require_relative "auth0/types/acul_configs_item"
-require_relative "auth0/types/acul_configs"
-require_relative "auth0/types/organization_connection_information"
-require_relative "auth0/types/add_organization_connection_response_content"
-require_relative "auth0/types/agent_metadata"
-require_relative "auth0/types/agent_response_content"
-require_relative "auth0/types/anomaly_ip_format"
-require_relative "auth0/types/app_metadata"
-require_relative "auth0/types/assessors_type_enum"
-require_relative "auth0/types/organization_usage_enum"
-require_relative "auth0/types/associate_organization_client_grant_response_content"
-require_relative "auth0/types/async_approval_notifications_channels_enum"
-require_relative "auth0/types/attack_protection_captcha_arkose_response_content"
-require_relative "auth0/types/attack_protection_captcha_auth_challenge_request"
-require_relative "auth0/types/attack_protection_captcha_auth_challenge_response_content"
-require_relative "auth0/types/attack_protection_captcha_friendly_captcha_response_content"
-require_relative "auth0/types/attack_protection_captcha_hcaptcha_response_content"
-require_relative "auth0/types/attack_protection_captcha_provider_id"
-require_relative "auth0/types/attack_protection_captcha_recaptcha_enterprise_response_content"
-require_relative "auth0/types/attack_protection_captcha_recaptcha_v2response_content"
-require_relative "auth0/types/attack_protection_captcha_simple_captcha_response_content"
-require_relative "auth0/types/attack_protection_update_captcha_arkose"
-require_relative "auth0/types/attack_protection_update_captcha_friendly_captcha"
-require_relative "auth0/types/attack_protection_update_captcha_hcaptcha"
-require_relative "auth0/types/attack_protection_update_captcha_recaptcha_enterprise"
-require_relative "auth0/types/attack_protection_update_captcha_recaptcha_v2"
-require_relative "auth0/types/authentication_method_type_enum"
-require_relative "auth0/types/authentication_type_enum"
-require_relative "auth0/types/b2b_integration_configuration_integration_type_enum"
-require_relative "auth0/types/b2b_integration_configuration"
-require_relative "auth0/types/bad_request_schema_error"
-require_relative "auth0/types/bad_request_schema"
-require_relative "auth0/types/bot_detection_ip_address_or_cidr_block"
-require_relative "auth0/types/bot_detection_allowlist"
-require_relative "auth0/types/bot_detection_challenge_policy_password_flow_enum"
-require_relative "auth0/types/bot_detection_challenge_policy_password_reset_flow_enum"
-require_relative "auth0/types/bot_detection_challenge_policy_passwordless_flow_enum"
-require_relative "auth0/types/bot_detection_cidr_block"
-require_relative "auth0/types/bot_detection_i_pv4"
-require_relative "auth0/types/bot_detection_i_pv6"
-require_relative "auth0/types/bot_detection_i_pv6cidr_block"
-require_relative "auth0/types/bot_detection_level_enum"
-require_relative "auth0/types/bot_detection_monitoring_mode_enabled"
-require_relative "auth0/types/branding_page_background"
-require_relative "auth0/types/branding_colors"
-require_relative "auth0/types/branding_font"
-require_relative "auth0/types/branding_theme_borders_buttons_style_enum"
-require_relative "auth0/types/branding_theme_borders_inputs_style_enum"
-require_relative "auth0/types/branding_theme_borders"
-require_relative "auth0/types/branding_theme_colors_captcha_widget_theme_enum"
-require_relative "auth0/types/branding_theme_colors"
-require_relative "auth0/types/branding_theme_font_body_text"
-require_relative "auth0/types/branding_theme_font_buttons_text"
-require_relative "auth0/types/branding_theme_font_input_labels"
-require_relative "auth0/types/branding_theme_font_links"
-require_relative "auth0/types/branding_theme_font_links_style_enum"
-require_relative "auth0/types/branding_theme_font_subtitle"
-require_relative "auth0/types/branding_theme_font_title"
-require_relative "auth0/types/branding_theme_fonts"
-require_relative "auth0/types/branding_theme_identifiers_login_display_enum"
-require_relative "auth0/types/branding_theme_identifiers_phone_display_formatting_enum"
-require_relative "auth0/types/branding_theme_identifiers_phone_display_masking_enum"
-require_relative "auth0/types/branding_theme_identifiers_phone_display"
-require_relative "auth0/types/branding_theme_identifiers"
-require_relative "auth0/types/branding_theme_page_background_page_layout_enum"
-require_relative "auth0/types/branding_theme_page_background"
-require_relative "auth0/types/branding_theme_widget_header_text_alignment_enum"
-require_relative "auth0/types/branding_theme_widget_logo_position_enum"
-require_relative "auth0/types/branding_theme_widget_social_buttons_layout_enum"
-require_relative "auth0/types/branding_theme_widget"
-require_relative "auth0/types/breached_password_detection_admin_notification_frequency_enum"
-require_relative "auth0/types/breached_password_detection_method_enum"
-require_relative "auth0/types/breached_password_detection_pre_change_password_shields_enum"
-require_relative "auth0/types/breached_password_detection_pre_change_password_stage"
-require_relative "auth0/types/breached_password_detection_pre_user_registration_shields_enum"
-require_relative "auth0/types/breached_password_detection_pre_user_registration_stage"
-require_relative "auth0/types/breached_password_detection_shields_enum"
-require_relative "auth0/types/breached_password_detection_stage"
-require_relative "auth0/types/brute_force_protection_mode_enum"
-require_relative "auth0/types/brute_force_protection_shields_enum"
-require_relative "auth0/types/bulk_update_acul_response_content"
-require_relative "auth0/types/certificate_subject_dn_credential_type_enum"
-require_relative "auth0/types/certificate_subject_dn_credential"
-require_relative "auth0/types/identity_provider_only_auth0enum"
-require_relative "auth0/types/change_password_ticket_identity"
-require_relative "auth0/types/change_password_ticket_response_content"
-require_relative "auth0/types/cimd_mapped_private_key_jwt_credential"
-require_relative "auth0/types/cimd_mapped_client_authentication_methods_private_key_jwt"
-require_relative "auth0/types/cimd_mapped_client_authentication_methods"
-require_relative "auth0/types/cimd_mapped_client_fields"
-require_relative "auth0/types/cimd_validation_result"
-require_relative "auth0/types/client_addon_aws"
-require_relative "auth0/types/client_addon_azure_blob"
-require_relative "auth0/types/client_addon_azure_sb"
-require_relative "auth0/types/client_addon_box"
-require_relative "auth0/types/client_addon_cloud_bees"
-require_relative "auth0/types/client_addon_concur"
-require_relative "auth0/types/client_addon_dropbox"
-require_relative "auth0/types/client_addon_echo_sign"
-require_relative "auth0/types/client_addon_egnyte"
-require_relative "auth0/types/client_addon_firebase"
-require_relative "auth0/types/client_addon_layer"
-require_relative "auth0/types/client_addon_mscrm"
-require_relative "auth0/types/client_addon_new_relic"
-require_relative "auth0/types/client_addon_oag"
-require_relative "auth0/types/client_addon_office365"
-require_relative "auth0/types/client_addon_rms"
-require_relative "auth0/types/client_addon_saml_mapping"
-require_relative "auth0/types/client_addon_saml"
-require_relative "auth0/types/client_addon_sapapi"
-require_relative "auth0/types/client_addon_sso_integration"
-require_relative "auth0/types/client_addon_salesforce"
-require_relative "auth0/types/client_addon_salesforce_api"
-require_relative "auth0/types/client_addon_salesforce_sandbox_api"
-require_relative "auth0/types/client_addon_sentry"
-require_relative "auth0/types/client_addon_share_point_external_url"
-require_relative "auth0/types/client_addon_share_point"
-require_relative "auth0/types/client_addon_slack"
-require_relative "auth0/types/client_addon_spring_cm"
-require_relative "auth0/types/client_addon_wams"
-require_relative "auth0/types/client_addon_ws_fed"
-require_relative "auth0/types/client_addon_zendesk"
-require_relative "auth0/types/client_addon_zoom"
-require_relative "auth0/types/client_addons"
-require_relative "auth0/types/client_app_type_enum"
-require_relative "auth0/types/client_async_approval_notifications_channels_api_post_configuration"
-require_relative "auth0/types/credential_id"
-require_relative "auth0/types/client_authentication_method_private_key_jwt_credentials"
-require_relative "auth0/types/client_authentication_method_private_key_jwt"
-require_relative "auth0/types/client_authentication_method_self_signed_tls_client_auth_credentials"
-require_relative "auth0/types/client_authentication_method_self_signed_tls_client_auth"
-require_relative "auth0/types/client_authentication_method_tls_client_auth_credentials"
-require_relative "auth0/types/client_authentication_method_tls_client_auth"
-require_relative "auth0/types/client_authentication_method"
-require_relative "auth0/types/client_compliance_level_enum"
-require_relative "auth0/types/client_default_organization_flows_enum"
-require_relative "auth0/types/client_default_organization"
-require_relative "auth0/types/client_encryption_key"
-require_relative "auth0/types/client_external_metadata_created_by_enum"
-require_relative "auth0/types/client_external_metadata_type_enum"
-require_relative "auth0/types/client_jwt_configuration_scopes"
-require_relative "auth0/types/signing_algorithm_enum"
-require_relative "auth0/types/client_jwt_configuration"
-require_relative "auth0/types/client_metadata"
-require_relative "auth0/types/client_mobile_android"
-require_relative "auth0/types/client_mobilei_os"
-require_relative "auth0/types/client_mobile"
-require_relative "auth0/types/client_my_organization_configuration_allowed_strategies_enum"
-require_relative "auth0/types/client_my_organization_configuration_third_party_client_access_allowed_values_enum"
-require_relative "auth0/types/client_my_organization_configuration_third_party_client_access_default_value_enum"
-require_relative "auth0/types/client_my_organization_deletion_behavior_enum"
-require_relative "auth0/types/client_my_organization_third_party_client_access_configuration"
-require_relative "auth0/types/client_my_organization_response_configuration"
-require_relative "auth0/types/client_oidc_backchannel_logout_initiators_enum"
-require_relative "auth0/types/client_oidc_backchannel_logout_initiators_mode_enum"
-require_relative "auth0/types/client_oidc_backchannel_logout_initiators"
-require_relative "auth0/types/client_oidc_backchannel_logout_session_metadata"
-require_relative "auth0/types/client_oidc_backchannel_logout_settings"
-require_relative "auth0/types/client_organization_discovery_enum"
-require_relative "auth0/types/client_organization_require_behavior_enum"
-require_relative "auth0/types/client_organization_usage_enum"
-require_relative "auth0/types/client_redirection_policy_enum"
-require_relative "auth0/types/client_refresh_token_policy"
-require_relative "auth0/types/refresh_token_expiration_type_enum"
-require_relative "auth0/types/refresh_token_rotation_type_enum"
-require_relative "auth0/types/client_refresh_token_configuration"
-require_relative "auth0/types/client_session_transfer_allowed_authentication_methods_enum"
-require_relative "auth0/types/client_session_transfer_delegation_device_binding_enum"
-require_relative "auth0/types/client_session_transfer_delegation_configuration"
-require_relative "auth0/types/client_session_transfer_device_binding_enum"
-require_relative "auth0/types/client_session_transfer_configuration"
-require_relative "auth0/types/client_signed_request_object_with_credential_id"
-require_relative "auth0/types/client_signing_key"
-require_relative "auth0/types/client_signing_keys"
-require_relative "auth0/types/client_third_party_security_mode_enum"
-require_relative "auth0/types/client_token_endpoint_auth_method_enum"
-require_relative "auth0/types/client_token_exchange_type_enum"
-require_relative "auth0/types/client_token_exchange_configuration"
-require_relative "auth0/types/token_vault_privileged_access_grant"
-require_relative "auth0/types/token_vault_privileged_access_ip_allowlist_entry"
-require_relative "auth0/types/client_token_vault_privileged_access_with_credential_id"
-require_relative "auth0/types/linked_client_configuration"
-require_relative "auth0/types/express_configuration"
-require_relative "auth0/types/fed_cm_login_google"
-require_relative "auth0/types/fed_cm_login"
-require_relative "auth0/types/identity_assertion_authorization_grant"
-require_relative "auth0/types/native_social_login_apple"
-require_relative "auth0/types/native_social_login_facebook"
-require_relative "auth0/types/native_social_login_google"
-require_relative "auth0/types/native_social_login"
-require_relative "auth0/types/token_quota_client_credentials"
-require_relative "auth0/types/token_quota"
-require_relative "auth0/types/client"
-require_relative "auth0/types/client_async_approval_notifications_channels_api_patch_configuration"
-require_relative "auth0/types/public_key_credential_algorithm_enum"
-require_relative "auth0/types/public_key_credential_type_enum"
-require_relative "auth0/types/public_key_credential"
-require_relative "auth0/types/client_create_authentication_method_private_key_jwt_credentials"
-require_relative "auth0/types/client_create_authentication_method_private_key_jwt"
-require_relative "auth0/types/client_create_authentication_method_tls_client_auth_credentials"
-require_relative "auth0/types/client_create_authentication_method_tls_client_auth"
-require_relative "auth0/types/x509certificate_credential_type_enum"
-require_relative "auth0/types/x509certificate_credential"
-require_relative "auth0/types/create_client_authentication_method_self_signed_tls_client_auth_credentials"
-require_relative "auth0/types/create_client_authentication_method_self_signed_tls_client_auth"
-require_relative "auth0/types/client_create_authentication_method"
-require_relative "auth0/types/client_credential_algorithm_enum"
-require_relative "auth0/types/client_credential_type_enum"
-require_relative "auth0/types/client_credential"
-require_relative "auth0/types/client_grant_allow_any_organization_enum"
-require_relative "auth0/types/client_grant_default_for_enum"
-require_relative "auth0/types/client_grant_organization_nullable_usage_enum"
-require_relative "auth0/types/client_grant_organization_usage_enum"
-require_relative "auth0/types/client_grant_subject_type_enum"
-require_relative "auth0/types/client_grant_response_content"
-require_relative "auth0/types/client_my_organization_patch_configuration"
-require_relative "auth0/types/client_my_organization_post_configuration"
-require_relative "auth0/types/client_organization_require_behavior_patch_enum"
-require_relative "auth0/types/client_organization_usage_patch_enum"
-require_relative "auth0/types/client_signed_request_object_with_public_key"
-require_relative "auth0/types/client_token_endpoint_auth_method_or_null_enum"
-require_relative "auth0/types/client_token_exchange_configuration_or_null"
-require_relative "auth0/types/client_token_vault_privileged_access_with_public_key"
-require_relative "auth0/types/conflict_schema_error"
-require_relative "auth0/types/conflict_schema"
-require_relative "auth0/types/connected_account_access_type_enum"
-require_relative "auth0/types/connected_account"
-require_relative "auth0/types/connection_https_url_with_http_fallback255"
-require_relative "auth0/types/connection_access_token_urlo_auth1"
-require_relative "auth0/types/connection_acr_values_supported"
-require_relative "auth0/types/connection_admin_access_token_expires_in_google_apps"
-require_relative "auth0/types/connection_admin_access_token_google_apps"
-require_relative "auth0/types/connection_admin_refresh_token_google_apps"
-require_relative "auth0/types/connection_agent_ipad"
-require_relative "auth0/types/connection_agent_mode_ad"
-require_relative "auth0/types/connection_agent_version_ad"
-require_relative "auth0/types/connection_allowed_audiences_google_o_auth2"
-require_relative "auth0/types/connection_api_behavior_enum"
-require_relative "auth0/types/connection_api_enable_groups"
-require_relative "auth0/types/connection_api_enable_groups_google_apps"
-require_relative "auth0/types/connection_api_enable_users"
-require_relative "auth0/types/connection_api_enable_users_google_apps"
-require_relative "auth0/types/connection_app_domain_azure_ad"
-require_relative "auth0/types/connection_assertion_decryption_algorithm_profile_enum"
-require_relative "auth0/types/connection_assertion_decryption_settings"
-require_relative "auth0/types/connection_attribute_map_attributes"
-require_relative "auth0/types/connection_attribute_map_userinfo_scope"
-require_relative "auth0/types/connection_mapping_mode_enum_oidc"
-require_relative "auth0/types/connection_attribute_map_oidc"
-require_relative "auth0/types/connection_mapping_mode_enum_okta"
-require_relative "auth0/types/connection_attribute_map_okta"
-require_relative "auth0/types/default_method_email_identifier_enum"
-require_relative "auth0/types/default_method_phone_number_identifier_enum"
-require_relative "auth0/types/email_attribute_identifier"
-require_relative "auth0/types/signup_status_enum"
-require_relative "auth0/types/signup_verification"
-require_relative "auth0/types/signup_verified"
-require_relative "auth0/types/verification_method_enum"
-require_relative "auth0/types/email_attribute"
-require_relative "auth0/types/phone_attribute_identifier"
-require_relative "auth0/types/phone_attribute"
-require_relative "auth0/types/signup_schema"
-require_relative "auth0/types/username_allowed_types"
-require_relative "auth0/types/username_attribute_identifier"
-require_relative "auth0/types/username_validation"
-require_relative "auth0/types/username_attribute"
-require_relative "auth0/types/connection_attributes"
-require_relative "auth0/types/connection_auth_params_additional_properties_o_auth2"
-require_relative "auth0/types/connection_auth_params_email"
-require_relative "auth0/types/connection_auth_params_map"
-require_relative "auth0/types/connection_auth_params_o_auth2"
-require_relative "auth0/types/connection_email_otp_authentication_method"
-require_relative "auth0/types/connection_passkey_authentication_method"
-require_relative "auth0/types/connection_signup_behavior_enum"
-require_relative "auth0/types/connection_password_authentication_method"
-require_relative "auth0/types/connection_phone_otp_authentication_method"
-require_relative "auth0/types/connection_authentication_methods"
-require_relative "auth0/types/connection_authentication_purpose"
-require_relative "auth0/types/connection_authorization_endpoint"
-require_relative "auth0/types/connection_base_url_exact"
-require_relative "auth0/types/connection_brute_force_protection"
-require_relative "auth0/types/connection_sha1thumbprint"
-require_relative "auth0/types/connection_calculated_thumbprint_saml"
-require_relative "auth0/types/connection_certs_ad"
-require_relative "auth0/types/connection_claim_types_supported"
-require_relative "auth0/types/connection_claims_locales_supported"
-require_relative "auth0/types/connection_claims_parameter_supported"
-require_relative "auth0/types/connection_claims_supported"
-require_relative "auth0/types/connection_client_id_bitbucket"
-require_relative "auth0/types/connection_client_id"
-require_relative "auth0/types/connection_client_id_amazon"
-require_relative "auth0/types/connection_client_id_azure_ad"
-require_relative "auth0/types/connection_client_id_exact"
-require_relative "auth0/types/connection_client_id_facebook"
-require_relative "auth0/types/connection_client_id_google_apps"
-require_relative "auth0/types/connection_client_id_google_o_auth2"
-require_relative "auth0/types/connection_client_id_line"
-require_relative "auth0/types/connection_client_id_linkedin"
-require_relative "auth0/types/connection_client_id_o_auth1"
-require_relative "auth0/types/connection_client_id_o_auth2"
-require_relative "auth0/types/connection_client_id_oidc"
-require_relative "auth0/types/connection_client_id_paypal"
-require_relative "auth0/types/connection_client_id_salesforce"
-require_relative "auth0/types/connection_client_id_windows_live"
-require_relative "auth0/types/connection_options_idp_initiated_client_protocol_enum_saml"
-require_relative "auth0/types/connection_client_protocol_saml"
-require_relative "auth0/types/connection_client_secret"
-require_relative "auth0/types/connection_client_secret_amazon"
-require_relative "auth0/types/connection_client_secret_azure_ad"
-require_relative "auth0/types/connection_client_secret_bitbucket"
-require_relative "auth0/types/connection_client_secret_exact"
-require_relative "auth0/types/connection_client_secret_facebook"
-require_relative "auth0/types/connection_client_secret_google_apps"
-require_relative "auth0/types/connection_client_secret_google_o_auth2"
-require_relative "auth0/types/connection_client_secret_line"
-require_relative "auth0/types/connection_client_secret_linkedin"
-require_relative "auth0/types/connection_client_secret_o_auth1"
-require_relative "auth0/types/connection_client_secret_o_auth2"
-require_relative "auth0/types/connection_client_secret_oidc"
-require_relative "auth0/types/connection_client_secret_paypal"
-require_relative "auth0/types/connection_client_secret_salesforce"
-require_relative "auth0/types/connection_client_secret_windows_live"
-require_relative "auth0/types/connection_display_name"
-require_relative "auth0/types/connection_enabled_clients"
-require_relative "auth0/types/connection_is_domain_connection"
-require_relative "auth0/types/connections_metadata"
-require_relative "auth0/types/connection_common"
-require_relative "auth0/types/connection_https_url_with_http_fallback"
-require_relative "auth0/types/connection_community_base_url_salesforce"
-require_relative "auth0/types/connection_configuration"
-require_relative "auth0/types/connection_connected_accounts_purpose"
-require_relative "auth0/types/connection_connected_accounts_purpose_xaa"
-require_relative "auth0/types/connection_connection_settings_pkce_enum"
-require_relative "auth0/types/connection_connection_settings"
-require_relative "auth0/types/connection_cross_app_access_resource_app_status_enum"
-require_relative "auth0/types/connection_cross_app_access_resource_app"
-require_relative "auth0/types/connection_custom_headers_o_auth2"
-require_relative "auth0/types/connection_custom_scripts"
-require_relative "auth0/types/connection_debug_saml"
-require_relative "auth0/types/connection_decryption_key_saml_cert"
-require_relative "auth0/types/connection_decryption_key_saml"
-require_relative "auth0/types/connection_deletion_behavior_enum"
-require_relative "auth0/types/connection_destination_url_saml"
-require_relative "auth0/types/connection_digest_algorithm_enum_saml"
-require_relative "auth0/types/connection_digest_algorithm_saml"
-require_relative "auth0/types/connection_disable_self_service_change_password"
-require_relative "auth0/types/connection_disable_signup"
-require_relative "auth0/types/connection_disable_signup_sms"
-require_relative "auth0/types/connection_discovery_url"
-require_relative "auth0/types/connection_display_values_supported"
-require_relative "auth0/types/connection_domain_aliases_items_one"
-require_relative "auth0/types/connection_domain_aliases"
-require_relative "auth0/types/connection_domain_aliases_ad"
-require_relative "auth0/types/connection_domain_aliases_azure_ad"
-require_relative "auth0/types/connection_domain_aliases_saml"
-require_relative "auth0/types/connection_domain_google_apps"
-require_relative "auth0/types/connection_domain_okta"
-require_relative "auth0/types/connection_dpop_signing_alg_enum"
-require_relative "auth0/types/connection_dpop_signing_alg_values_supported"
-require_relative "auth0/types/connection_email_body_email"
-require_relative "auth0/types/connection_email_email_syntax"
-require_relative "auth0/types/connection_email_from_email"
-require_relative "auth0/types/connection_email_subject_email"
-require_relative "auth0/types/connection_email_email"
-require_relative "auth0/types/connection_enable_pushed_authorization_requests"
-require_relative "auth0/types/connection_enable_script_context"
-require_relative "auth0/types/connection_enabled_client"
-require_relative "auth0/types/connection_enabled_database_customization"
-require_relative "auth0/types/connection_end_session_endpoint"
-require_relative "auth0/types/connection_entity_id_saml"
-require_relative "auth0/types/connection_ext_admin"
-require_relative "auth0/types/connection_ext_agreed_terms"
-require_relative "auth0/types/connection_ext_agreed_terms_google_apps"
-require_relative "auth0/types/connection_ext_assigned_plans"
-require_relative "auth0/types/connection_ext_groups"
-require_relative "auth0/types/connection_ext_groups_azure_ad"
-require_relative "auth0/types/connection_ext_groups_google_apps"
-require_relative "auth0/types/connection_ext_is_admin_google_apps"
-require_relative "auth0/types/connection_ext_is_suspended"
-require_relative "auth0/types/connection_ext_is_suspended_google_apps"
-require_relative "auth0/types/connection_ext_profile"
-require_relative "auth0/types/connection_fields_map"
-require_relative "auth0/types/connection_fields_map_saml_value"
-require_relative "auth0/types/connection_fields_map_saml"
-require_relative "auth0/types/connection_options"
-require_relative "auth0/types/cross_app_access_requesting_app"
-require_relative "auth0/types/cross_app_access_resource_app_status_enum"
-require_relative "auth0/types/cross_app_access_resource_app"
-require_relative "auth0/types/connection_for_list"
-require_relative "auth0/types/connection_for_organization"
-require_relative "auth0/types/connection_forward_req_info_sms"
-require_relative "auth0/types/connection_scope_item"
-require_relative "auth0/types/connection_scope_array"
-require_relative "auth0/types/connection_freeform_scopes_amazon"
-require_relative "auth0/types/connection_freeform_scopes_google_o_auth2"
-require_relative "auth0/types/connection_freeform_scopes_linkedin"
-require_relative "auth0/types/connection_freeform_scopes_paypal"
-require_relative "auth0/types/connection_freeform_scopes_salesforce"
-require_relative "auth0/types/connection_freeform_scopes_windows_live"
-require_relative "auth0/types/connection_from_sms"
-require_relative "auth0/types/connection_gateway_authentication"
-require_relative "auth0/types/connection_gateway_authentication_audience_sms"
-require_relative "auth0/types/connection_gateway_authentication_method_sms"
-require_relative "auth0/types/connection_gateway_authentication_subject_sms"
-require_relative "auth0/types/connection_gateway_authentication_sms"
-require_relative "auth0/types/connection_gateway_url_sms"
-require_relative "auth0/types/connection_global_token_revocation_jwt_iss_saml"
-require_relative "auth0/types/connection_global_token_revocation_jwt_sub_saml"
-require_relative "auth0/types/connection_grant_types_supported"
-require_relative "auth0/types/connection_handle_login_from_social_google_apps"
-require_relative "auth0/types/connection_https_url_with_http_fallback2048"
-require_relative "auth0/types/connection_icon_url"
-require_relative "auth0/types/connection_icon_url_adfs"
-require_relative "auth0/types/connection_icon_url_azure_ad"
-require_relative "auth0/types/connection_icon_url_google_apps"
-require_relative "auth0/types/connection_icon_url_google_o_auth2"
-require_relative "auth0/types/connection_icon_url_saml"
-require_relative "auth0/types/connection_id"
-require_relative "auth0/types/connection_id_token_encryption_alg_values_supported"
-require_relative "auth0/types/connection_id_token_encryption_enc_values_supported"
-require_relative "auth0/types/connection_id_token_session_expiry_supported"
-require_relative "auth0/types/connection_id_token_signed_response_alg_enum"
-require_relative "auth0/types/connection_id_token_signed_response_algs"
-require_relative "auth0/types/connection_id_token_signing_alg_values_supported"
-require_relative "auth0/types/connection_identifier_precedence_enum"
-require_relative "auth0/types/connection_identifier_precedence"
-require_relative "auth0/types/connection_identity_api_enum_azure_ad"
-require_relative "auth0/types/connection_identity_api_azure_ad"
-require_relative "auth0/types/connection_identity_provider_enum"
-require_relative "auth0/types/connection_import_mode"
-require_relative "auth0/types/connection_ips_ad"
-require_relative "auth0/types/connection_issuer"
-require_relative "auth0/types/connection_jwks_uri"
-require_relative "auth0/types/connection_key_use_enum"
-require_relative "auth0/types/connection_key"
-require_relative "auth0/types/connection_max_groups_to_retrieve"
-require_relative "auth0/types/connection_messaging_service_sid_sms"
-require_relative "auth0/types/connection_metadata_url_saml"
-require_relative "auth0/types/connection_metadata_xml"
-require_relative "auth0/types/connection_metadata_xml_adfs"
-require_relative "auth0/types/connection_metadata_xml_saml"
-require_relative "auth0/types/connection_mfa"
-require_relative "auth0/types/connection_name"
-require_relative "auth0/types/connection_name_prefix_template"
-require_relative "auth0/types/connection_non_persistent_attrs"
-require_relative "auth0/types/connection_op_policy_uri"
-require_relative "auth0/types/connection_op_tos_uri"
-require_relative "auth0/types/connection_options_common"
-require_relative "auth0/types/connection_set_user_root_attributes_enum"
-require_relative "auth0/types/connection_sign_in_endpoint_ad"
-require_relative "auth0/types/connection_tenant_domain_ad"
-require_relative "auth0/types/connection_thumbprints_ad"
-require_relative "auth0/types/connection_upstream_alias_enum"
-require_relative "auth0/types/connection_upstream_alias"
-require_relative "auth0/types/connection_upstream_value"
-require_relative "auth0/types/connection_upstream_additional_properties"
-require_relative "auth0/types/connection_upstream_params"
-require_relative "auth0/types/connection_options_ad"
-require_relative "auth0/types/connection_should_trust_email_verified_connection_enum"
-require_relative "auth0/types/connection_sign_in_endpoint_adfs"
-require_relative "auth0/types/connection_tenant_domain"
-require_relative "auth0/types/connection_thumbprints"
-require_relative "auth0/types/connection_options_adfs"
-require_relative "auth0/types/connection_scope_amazon"
-require_relative "auth0/types/connection_options_amazon"
-require_relative "auth0/types/connection_options_apple"
-require_relative "auth0/types/connection_passkey_challenge_ui_enum"
-require_relative "auth0/types/connection_passkey_options"
-require_relative "auth0/types/connection_password_complexity_options"
-require_relative "auth0/types/connection_password_dictionary_options"
-require_relative "auth0/types/connection_password_history_options"
-require_relative "auth0/types/connection_password_no_personal_info_options"
-require_relative "auth0/types/password_character_type_enum"
-require_relative "auth0/types/password_character_type_rule_policy_enum"
-require_relative "auth0/types/password_identical_characters_policy_enum"
-require_relative "auth0/types/password_max_length_exceeded_policy_enum"
-require_relative "auth0/types/password_sequential_characters_policy_enum"
-require_relative "auth0/types/connection_password_options_complexity"
-require_relative "auth0/types/password_default_dictionaries_enum"
-require_relative "auth0/types/connection_password_options_dictionary"
-require_relative "auth0/types/connection_password_options_history"
-require_relative "auth0/types/connection_password_options_profile_data"
-require_relative "auth0/types/connection_password_options"
-require_relative "auth0/types/connection_password_policy_enum"
-require_relative "auth0/types/connection_realm_fallback"
-require_relative "auth0/types/connection_requires_username"
-require_relative "auth0/types/connection_username_validation_options"
-require_relative "auth0/types/connection_validation_options"
-require_relative "auth0/types/connection_options_auth0"
-require_relative "auth0/types/connection_options_auth0oidc"
-require_relative "auth0/types/connection_scope_azure_ad"
-require_relative "auth0/types/connection_tenant_domain_azure_ad_one"
-require_relative "auth0/types/connection_tenant_id_azure_ad"
-require_relative "auth0/types/connection_use_common_endpoint_azure_ad"
-require_relative "auth0/types/connection_userid_attribute_enum_azure_ad"
-require_relative "auth0/types/connection_userid_attribute_azure_ad"
-require_relative "auth0/types/connection_waad_protocol_enum_azure_ad"
-require_relative "auth0/types/connection_waad_protocol"
-require_relative "auth0/types/connection_options_azure_ad"
-require_relative "auth0/types/connection_scope_o_auth2"
-require_relative "auth0/types/connection_options_o_auth2common"
-require_relative "auth0/types/connection_options_baidu"
-require_relative "auth0/types/connection_profile_bitbucket"
-require_relative "auth0/types/connection_options_bitbucket"
-require_relative "auth0/types/connection_options_bitly"
-require_relative "auth0/types/connection_options_box"
-require_relative "auth0/types/connection_options_client_id_github"
-require_relative "auth0/types/connection_options_client_id_twitter"
-require_relative "auth0/types/connection_options_client_secret_github"
-require_relative "auth0/types/connection_options_client_secret_twitter"
-require_relative "auth0/types/connection_pushed_authorization_request_endpoint"
-require_relative "auth0/types/connection_registration_endpoint"
-require_relative "auth0/types/connection_request_object_encryption_alg_values_supported"
-require_relative "auth0/types/connection_request_object_encryption_enc_values_supported"
-require_relative "auth0/types/connection_request_object_signing_alg_values_supported"
-require_relative "auth0/types/connection_request_parameter_supported"
-require_relative "auth0/types/connection_request_uri_parameter_supported"
-require_relative "auth0/types/connection_require_pushed_authorization_requests"
-require_relative "auth0/types/connection_require_request_uri_registration"
-require_relative "auth0/types/connection_response_modes_supported"
-require_relative "auth0/types/connection_response_types_supported"
-require_relative "auth0/types/connection_scopes_supported"
-require_relative "auth0/types/connection_service_documentation"
-require_relative "auth0/types/connection_subject_types_supported"
-require_relative "auth0/types/connection_token_endpoint"
-require_relative "auth0/types/connection_token_endpoint_auth_methods_supported"
-require_relative "auth0/types/connection_token_endpoint_auth_signing_alg_values_supported"
-require_relative "auth0/types/connection_ui_locales_supported"
-require_relative "auth0/types/connection_userinfo_encryption_alg_values_supported"
-require_relative "auth0/types/connection_userinfo_encryption_enc_values_supported"
-require_relative "auth0/types/connection_userinfo_endpoint"
-require_relative "auth0/types/connection_userinfo_signing_alg_values_supported"
-require_relative "auth0/types/connection_options_oidc_metadata"
-require_relative "auth0/types/connection_scope_oidc"
-require_relative "auth0/types/connection_send_back_channel_nonce"
-require_relative "auth0/types/connection_token_endpoint_auth_method_enum"
-require_relative "auth0/types/connection_token_endpoint_auth_signing_alg_enum"
-require_relative "auth0/types/connection_token_endpoint_jwtca_aud_format_enum_oidc"
-require_relative "auth0/types/connection_use_oauth_spec_scope"
-require_relative "auth0/types/connection_options_common_oidc"
-require_relative "auth0/types/connection_options_idpinitiated_saml"
-require_relative "auth0/types/connection_protocol_binding_enum_saml"
-require_relative "auth0/types/connection_protocol_binding_saml"
-require_relative "auth0/types/connection_sign_in_endpoint_saml"
-require_relative "auth0/types/connection_sign_saml_request_saml"
-require_relative "auth0/types/connection_signature_algorithm_enum_saml"
-require_relative "auth0/types/connection_signature_algorithm_saml"
-require_relative "auth0/types/connection_signing_certificate_der_saml"
-require_relative "auth0/types/connection_tenant_domain_saml"
-require_relative "auth0/types/connection_thumbprints_saml"
-require_relative "auth0/types/connection_options_common_saml"
-require_relative "auth0/types/connection_options_custom"
-require_relative "auth0/types/connection_options_daccount"
-require_relative "auth0/types/connection_options_deflate_saml"
-require_relative "auth0/types/connection_options_dropbox"
-require_relative "auth0/types/connection_options_dwolla"
-require_relative "auth0/types/connection_totp_length_passwordless"
-require_relative "auth0/types/connection_totp_length_email"
-require_relative "auth0/types/connection_totp_time_step_passwordless"
-require_relative "auth0/types/connection_totp_time_step_email"
-require_relative "auth0/types/connection_totp_email"
-require_relative "auth0/types/connection_options_email"
-require_relative "auth0/types/connection_options_o_auth1common"
-require_relative "auth0/types/connection_options_evernote"
-require_relative "auth0/types/connection_options_exact"
-require_relative "auth0/types/connection_scope_array_facebook"
-require_relative "auth0/types/connection_scope_facebook"
-require_relative "auth0/types/connection_upstream_params_facebook"
-require_relative "auth0/types/connection_options_facebook"
-require_relative "auth0/types/connection_options_fitbit"
-require_relative "auth0/types/connection_options_freeform_scopes_github"
-require_relative "auth0/types/connection_options_scope_github"
-require_relative "auth0/types/connection_options_git_hub"
-require_relative "auth0/types/connection_scope_item_google_apps"
-require_relative "auth0/types/connection_scope_google_apps"
-require_relative "auth0/types/connection_tenant_domain_google_apps"
-require_relative "auth0/types/connection_options_google_apps"
-require_relative "auth0/types/connection_scope_google_o_auth2"
-require_relative "auth0/types/connection_options_google_o_auth2"
-require_relative "auth0/types/connection_options_ip"
-require_relative "auth0/types/connection_options_instagram"
-require_relative "auth0/types/connection_options_line"
-require_relative "auth0/types/connection_scope_linkedin"
-require_relative "auth0/types/connection_strategy_version_enum_linkedin"
-require_relative "auth0/types/connection_options_linkedin"
-require_relative "auth0/types/connection_request_token_urlo_auth1"
-require_relative "auth0/types/connection_scripts_o_auth1"
-require_relative "auth0/types/connection_signature_method_o_auth1"
-require_relative "auth0/types/connection_user_authorization_urlo_auth1"
-require_relative "auth0/types/connection_options_o_auth1"
-require_relative "auth0/types/connection_scripts_o_auth2"
-require_relative "auth0/types/connection_options_o_auth2"
-require_relative "auth0/types/connection_type_enum_oidc"
-require_relative "auth0/types/connection_options_oidc"
-require_relative "auth0/types/connection_options_office365"
-require_relative "auth0/types/connection_type_enum_okta"
-require_relative "auth0/types/connection_options_okta"
-require_relative "auth0/types/connection_scope_paypal"
-require_relative "auth0/types/connection_options_paypal"
-require_relative "auth0/types/connection_ping_federate_base_url_ping_federate"
-require_relative "auth0/types/connection_ping_federate_base_url"
-require_relative "auth0/types/connection_signing_certificate_pem_ping_federate"
-require_relative "auth0/types/connection_options_ping_federate"
-require_relative "auth0/types/connection_options_planning_center"
-require_relative "auth0/types/connection_options_protocol_enum_twitter"
-require_relative "auth0/types/connection_recipient_url_saml"
-require_relative "auth0/types/connection_request_template_saml"
-require_relative "auth0/types/connection_sign_out_endpoint_saml"
-require_relative "auth0/types/connection_signing_certificate_pem_saml"
-require_relative "auth0/types/connection_signing_cert_saml"
-require_relative "auth0/types/connection_signing_key_saml"
-require_relative "auth0/types/connection_user_id_attribute_saml"
-require_relative "auth0/types/connection_options_saml"
-require_relative "auth0/types/connection_provider_enum_sms"
-require_relative "auth0/types/connection_provider_sms"
-require_relative "auth0/types/connection_template_sms"
-require_relative "auth0/types/connection_template_syntax_enum_sms"
-require_relative "auth0/types/connection_totp_length_sms"
-require_relative "auth0/types/connection_totp_time_step_sms"
-require_relative "auth0/types/connection_totp_sms"
-require_relative "auth0/types/connection_twilio_sid_sms"
-require_relative "auth0/types/connection_twilio_token_sms"
-require_relative "auth0/types/connection_options_sms"
-require_relative "auth0/types/connection_scope_salesforce"
-require_relative "auth0/types/connection_options_salesforce"
-require_relative "auth0/types/connection_options_salesforce_community"
-require_relative "auth0/types/connection_options_scope_twitter"
-require_relative "auth0/types/connection_options_sharepoint"
-require_relative "auth0/types/connection_options_shop"
-require_relative "auth0/types/connection_options_shopify"
-require_relative "auth0/types/connection_options_soundcloud"
-require_relative "auth0/types/connection_options_thirty_seven_signals"
-require_relative "auth0/types/connection_options_twitter"
-require_relative "auth0/types/connection_options_untappd"
-require_relative "auth0/types/connection_options_vkontakte"
-require_relative "auth0/types/connection_options_weibo"
-require_relative "auth0/types/connection_scope_array_windows_live"
-require_relative "auth0/types/connection_strategy_version_enum_windows_live"
-require_relative "auth0/types/connection_options_windows_live"
-require_relative "auth0/types/connection_options_wordpress"
-require_relative "auth0/types/connection_options_yahoo"
-require_relative "auth0/types/connection_options_yandex"
-require_relative "auth0/types/connection_profile_config"
-require_relative "auth0/types/connection_profile_cross_app_access_resource_app_status_value_enum"
-require_relative "auth0/types/connection_profile_cross_app_access_resource_app_status_allowed_values_enum"
-require_relative "auth0/types/connection_profile_cross_app_access_resource_app_status_default_value_enum"
-require_relative "auth0/types/connection_profile_cross_app_access_resource_app_status"
-require_relative "auth0/types/connection_profile_cross_app_access_resource_app"
-require_relative "auth0/types/enabled_features_enum"
-require_relative "auth0/types/connection_profile_enabled_features"
-require_relative "auth0/types/connection_profile_id"
-require_relative "auth0/types/connection_profile_name"
-require_relative "auth0/types/connection_profile_organization_assign_membership_on_login_enum"
-require_relative "auth0/types/connection_profile_organization_show_as_button_enum"
-require_relative "auth0/types/connection_profile_organization"
-require_relative "auth0/types/connection_profile_provisioning_scim_token_default_expiry"
-require_relative "auth0/types/connection_profile_provisioning_scim_token_max_allowed_expiry"
-require_relative "auth0/types/connection_profile_provisioning_scim_token_scope_enum"
-require_relative "auth0/types/connection_profile_provisioning_scim_token_scopes"
-require_relative "auth0/types/connection_profile_provisioning_scim_tokens"
-require_relative "auth0/types/connection_profile_provisioning_scim"
-require_relative "auth0/types/connection_profile_provisioning"
-require_relative "auth0/types/connection_profile_strategy_overrides_connection_config"
-require_relative "auth0/types/connection_profile_strategy_overrides_enabled_features"
-require_relative "auth0/types/connection_profile_strategy_overrides_provisioning"
-require_relative "auth0/types/connection_profile_strategy_override"
-require_relative "auth0/types/connection_profile_strategy_overrides"
-require_relative "auth0/types/connection_profile"
-require_relative "auth0/types/connection_profile_template"
-require_relative "auth0/types/connection_profile_template_item"
-require_relative "auth0/types/connections_discovery_url"
-require_relative "auth0/types/connections_oidc_metadata"
-require_relative "auth0/types/connection_properties_options"
-require_relative "auth0/types/connection_provisioning_ticket_url"
-require_relative "auth0/types/connection_purposes"
-require_relative "auth0/types/connection_realms"
-require_relative "auth0/types/create_connection_common"
-require_relative "auth0/types/connection_response_common"
-require_relative "auth0/types/connection_response_content_ad_strategy"
-require_relative "auth0/types/connection_response_content_ad"
-require_relative "auth0/types/connection_response_content_adfs_strategy"
-require_relative "auth0/types/connection_show_as_button"
-require_relative "auth0/types/connection_response_content_adfs"
-require_relative "auth0/types/connection_response_content_amazon_strategy"
-require_relative "auth0/types/connection_response_content_amazon"
-require_relative "auth0/types/connection_response_content_apple_strategy"
-require_relative "auth0/types/connection_response_content_apple"
-require_relative "auth0/types/connection_response_content_auth0strategy"
-require_relative "auth0/types/connection_response_content_auth0"
-require_relative "auth0/types/connection_response_content_auth0oidc_strategy"
-require_relative "auth0/types/connection_response_content_auth0oidc"
-require_relative "auth0/types/connection_response_content_azure_ad_strategy"
-require_relative "auth0/types/connection_response_content_azure_ad"
-require_relative "auth0/types/connection_response_content_baidu_strategy"
-require_relative "auth0/types/connection_response_content_baidu"
-require_relative "auth0/types/connection_response_content_bitbucket_strategy"
-require_relative "auth0/types/connection_response_content_bitbucket"
-require_relative "auth0/types/connection_response_content_bitly_strategy"
-require_relative "auth0/types/connection_response_content_bitly"
-require_relative "auth0/types/connection_response_content_box_strategy"
-require_relative "auth0/types/connection_response_content_box"
-require_relative "auth0/types/connection_response_content_custom_strategy"
-require_relative "auth0/types/connection_response_content_custom"
-require_relative "auth0/types/connection_response_content_daccount_strategy"
-require_relative "auth0/types/connection_response_content_daccount"
-require_relative "auth0/types/connection_response_content_dropbox_strategy"
-require_relative "auth0/types/connection_response_content_dropbox"
-require_relative "auth0/types/connection_response_content_dwolla_strategy"
-require_relative "auth0/types/connection_response_content_dwolla"
-require_relative "auth0/types/connection_response_content_email_strategy"
-require_relative "auth0/types/connection_response_content_email"
-require_relative "auth0/types/connection_response_content_evernote_strategy"
-require_relative "auth0/types/connection_response_content_evernote"
-require_relative "auth0/types/connection_response_content_evernote_sandbox_strategy"
-require_relative "auth0/types/connection_response_content_evernote_sandbox"
-require_relative "auth0/types/connection_response_content_exact_strategy"
-require_relative "auth0/types/connection_response_content_exact"
-require_relative "auth0/types/connection_response_content_facebook_strategy"
-require_relative "auth0/types/connection_response_content_facebook"
-require_relative "auth0/types/connection_response_content_fitbit_strategy"
-require_relative "auth0/types/connection_response_content_fitbit"
-require_relative "auth0/types/connection_response_content_git_hub_strategy"
-require_relative "auth0/types/connection_response_content_git_hub"
-require_relative "auth0/types/connection_response_content_google_apps_strategy"
-require_relative "auth0/types/connection_response_content_google_apps"
-require_relative "auth0/types/connection_response_content_google_o_auth2strategy"
-require_relative "auth0/types/connection_response_content_google_o_auth2"
-require_relative "auth0/types/connection_response_content_ip_strategy"
-require_relative "auth0/types/connection_response_content_ip"
-require_relative "auth0/types/connection_response_content_instagram_strategy"
-require_relative "auth0/types/connection_response_content_instagram"
-require_relative "auth0/types/connection_response_content_line_strategy"
-require_relative "auth0/types/connection_response_content_line"
-require_relative "auth0/types/connection_response_content_linkedin_strategy"
-require_relative "auth0/types/connection_response_content_linkedin"
-require_relative "auth0/types/connection_response_content_o_auth1strategy"
-require_relative "auth0/types/connection_response_content_o_auth1"
-require_relative "auth0/types/connection_response_content_o_auth2strategy"
-require_relative "auth0/types/connection_response_content_o_auth2"
-require_relative "auth0/types/connection_response_content_oidc_strategy"
-require_relative "auth0/types/connection_response_content_oidc"
-require_relative "auth0/types/connection_response_content_office365strategy"
-require_relative "auth0/types/connection_response_content_office365"
-require_relative "auth0/types/connection_response_content_okta_strategy"
-require_relative "auth0/types/connection_response_content_okta"
-require_relative "auth0/types/connection_response_content_paypal_strategy"
-require_relative "auth0/types/connection_response_content_paypal"
-require_relative "auth0/types/connection_response_content_paypal_sandbox_strategy"
-require_relative "auth0/types/connection_response_content_paypal_sandbox"
-require_relative "auth0/types/connection_response_content_ping_federate_strategy"
-require_relative "auth0/types/connection_response_content_ping_federate"
-require_relative "auth0/types/connection_response_content_planning_center_strategy"
-require_relative "auth0/types/connection_response_content_planning_center"
-require_relative "auth0/types/connection_response_content_saml_strategy"
-require_relative "auth0/types/connection_response_content_saml"
-require_relative "auth0/types/connection_response_content_sms_strategy"
-require_relative "auth0/types/connection_response_content_sms"
-require_relative "auth0/types/connection_response_content_salesforce_strategy"
-require_relative "auth0/types/connection_response_content_salesforce"
-require_relative "auth0/types/connection_response_content_salesforce_community_strategy"
-require_relative "auth0/types/connection_response_content_salesforce_community"
-require_relative "auth0/types/connection_response_content_salesforce_sandbox_strategy"
-require_relative "auth0/types/connection_response_content_salesforce_sandbox"
-require_relative "auth0/types/connection_response_content_sharepoint_strategy"
-require_relative "auth0/types/connection_response_content_sharepoint"
-require_relative "auth0/types/connection_response_content_shop_strategy"
-require_relative "auth0/types/connection_response_content_shop"
-require_relative "auth0/types/connection_response_content_shopify_strategy"
-require_relative "auth0/types/connection_response_content_shopify"
-require_relative "auth0/types/connection_response_content_soundcloud_strategy"
-require_relative "auth0/types/connection_response_content_soundcloud"
-require_relative "auth0/types/connection_response_content_thirty_seven_signals_strategy"
-require_relative "auth0/types/connection_response_content_thirty_seven_signals"
-require_relative "auth0/types/connection_response_content_twitter_strategy"
-require_relative "auth0/types/connection_response_content_twitter"
-require_relative "auth0/types/connection_response_content_untappd_strategy"
-require_relative "auth0/types/connection_response_content_untappd"
-require_relative "auth0/types/connection_response_content_vkontakte_strategy"
-require_relative "auth0/types/connection_response_content_vkontakte"
-require_relative "auth0/types/connection_response_content_weibo_strategy"
-require_relative "auth0/types/connection_response_content_weibo"
-require_relative "auth0/types/connection_response_content_windows_live_strategy"
-require_relative "auth0/types/connection_response_content_windows_live"
-require_relative "auth0/types/connection_response_content_wordpress_strategy"
-require_relative "auth0/types/connection_response_content_wordpress"
-require_relative "auth0/types/connection_response_content_yahoo_strategy"
-require_relative "auth0/types/connection_response_content_yahoo"
-require_relative "auth0/types/connection_response_content_yandex_strategy"
-require_relative "auth0/types/connection_response_content_yandex"
-require_relative "auth0/types/connection_strategy_enum"
-require_relative "auth0/types/csp_directives"
-require_relative "auth0/types/csp_flag"
-require_relative "auth0/types/csp_flags"
-require_relative "auth0/types/csp_policy_mode"
-require_relative "auth0/types/csp_policy_reporting"
-require_relative "auth0/types/csp_policy"
-require_relative "auth0/types/csp_policies"
-require_relative "auth0/types/csp_report_to_endpoint"
-require_relative "auth0/types/csp_report_to_endpoints"
-require_relative "auth0/types/csp_report_to"
-require_relative "auth0/types/csp_reporting_endpoints"
-require_relative "auth0/types/csp_reporting_infrastructure"
-require_relative "auth0/types/content_security_policy_config"
-require_relative "auth0/types/create_action_module_response_content"
-require_relative "auth0/types/create_action_module_version_response_content"
-require_relative "auth0/types/create_action_response_content"
-require_relative "auth0/types/custom_provider_delivery_method_enum"
-require_relative "auth0/types/custom_provider_configuration"
-require_relative "auth0/types/phone_provider_channel_enum"
-require_relative "auth0/types/twilio_provider_delivery_method_enum"
-require_relative "auth0/types/twilio_provider_configuration"
-require_relative "auth0/types/phone_provider_configuration"
-require_relative "auth0/types/phone_provider_name_enum"
-require_relative "auth0/types/create_branding_phone_provider_response_content"
-require_relative "auth0/types/create_branding_theme_response_content"
-require_relative "auth0/types/create_client_grant_response_content"
-require_relative "auth0/types/create_client_response_content"
-require_relative "auth0/types/create_connection_profile_response_content"
-require_relative "auth0/types/create_connection_request_content_ad_strategy"
-require_relative "auth0/types/create_connection_request_content_ad"
-require_relative "auth0/types/create_connection_request_content_adfs_strategy"
-require_relative "auth0/types/create_connection_request_content_adfs"
-require_relative "auth0/types/create_connection_request_content_amazon_strategy"
-require_relative "auth0/types/create_connection_request_content_amazon"
-require_relative "auth0/types/create_connection_request_content_apple_strategy"
-require_relative "auth0/types/create_connection_request_content_apple"
-require_relative "auth0/types/create_connection_request_content_auth0strategy"
-require_relative "auth0/types/create_connection_request_content_auth0"
-require_relative "auth0/types/create_connection_request_content_auth0oidc_strategy"
-require_relative "auth0/types/create_connection_request_content_auth0oidc"
-require_relative "auth0/types/create_connection_request_content_azure_ad_strategy"
-require_relative "auth0/types/create_connection_request_content_azure_ad"
-require_relative "auth0/types/create_connection_request_content_baidu_strategy"
-require_relative "auth0/types/create_connection_request_content_baidu"
-require_relative "auth0/types/create_connection_request_content_bitbucket_strategy"
-require_relative "auth0/types/create_connection_request_content_bitbucket"
-require_relative "auth0/types/create_connection_request_content_bitly_strategy"
-require_relative "auth0/types/create_connection_request_content_bitly"
-require_relative "auth0/types/create_connection_request_content_box_strategy"
-require_relative "auth0/types/create_connection_request_content_box"
-require_relative "auth0/types/create_connection_request_content_custom_strategy"
-require_relative "auth0/types/create_connection_request_content_custom"
-require_relative "auth0/types/create_connection_request_content_daccount_strategy"
-require_relative "auth0/types/create_connection_request_content_daccount"
-require_relative "auth0/types/create_connection_request_content_dropbox_strategy"
-require_relative "auth0/types/create_connection_request_content_dropbox"
-require_relative "auth0/types/create_connection_request_content_dwolla_strategy"
-require_relative "auth0/types/create_connection_request_content_dwolla"
-require_relative "auth0/types/create_connection_request_content_email_strategy"
-require_relative "auth0/types/create_connection_request_content_email"
-require_relative "auth0/types/create_connection_request_content_evernote_strategy"
-require_relative "auth0/types/create_connection_request_content_evernote"
-require_relative "auth0/types/create_connection_request_content_evernote_sandbox_strategy"
-require_relative "auth0/types/create_connection_request_content_evernote_sandbox"
-require_relative "auth0/types/create_connection_request_content_exact_strategy"
-require_relative "auth0/types/create_connection_request_content_exact"
-require_relative "auth0/types/create_connection_request_content_facebook_strategy"
-require_relative "auth0/types/create_connection_request_content_facebook"
-require_relative "auth0/types/create_connection_request_content_fitbit_strategy"
-require_relative "auth0/types/create_connection_request_content_fitbit"
-require_relative "auth0/types/create_connection_request_content_git_hub_strategy"
-require_relative "auth0/types/create_connection_request_content_git_hub"
-require_relative "auth0/types/create_connection_request_content_google_apps_strategy"
-require_relative "auth0/types/create_connection_request_content_google_apps"
-require_relative "auth0/types/create_connection_request_content_google_o_auth2strategy"
-require_relative "auth0/types/create_connection_request_content_google_o_auth2"
-require_relative "auth0/types/create_connection_request_content_ip_strategy"
-require_relative "auth0/types/create_connection_request_content_ip"
-require_relative "auth0/types/create_connection_request_content_instagram_strategy"
-require_relative "auth0/types/create_connection_request_content_instagram"
-require_relative "auth0/types/create_connection_request_content_line_strategy"
-require_relative "auth0/types/create_connection_request_content_line"
-require_relative "auth0/types/create_connection_request_content_linkedin_strategy"
-require_relative "auth0/types/create_connection_request_content_linkedin"
-require_relative "auth0/types/create_connection_request_content_o_auth1strategy"
-require_relative "auth0/types/create_connection_request_content_o_auth1"
-require_relative "auth0/types/create_connection_request_content_o_auth2strategy"
-require_relative "auth0/types/create_connection_request_content_o_auth2"
-require_relative "auth0/types/create_connection_request_content_oidc_strategy"
-require_relative "auth0/types/create_connection_request_content_oidc"
-require_relative "auth0/types/create_connection_request_content_office365strategy"
-require_relative "auth0/types/create_connection_request_content_office365"
-require_relative "auth0/types/create_connection_request_content_okta_strategy"
-require_relative "auth0/types/create_connection_request_content_okta"
-require_relative "auth0/types/create_connection_request_content_paypal_strategy"
-require_relative "auth0/types/create_connection_request_content_paypal"
-require_relative "auth0/types/create_connection_request_content_paypal_sandbox_strategy"
-require_relative "auth0/types/create_connection_request_content_paypal_sandbox"
-require_relative "auth0/types/create_connection_request_content_ping_federate_strategy"
-require_relative "auth0/types/create_connection_request_content_ping_federate"
-require_relative "auth0/types/create_connection_request_content_planning_center_strategy"
-require_relative "auth0/types/create_connection_request_content_planning_center"
-require_relative "auth0/types/create_connection_request_content_saml_strategy"
-require_relative "auth0/types/create_connection_request_content_saml"
-require_relative "auth0/types/create_connection_request_content_sms_strategy"
-require_relative "auth0/types/create_connection_request_content_sms"
-require_relative "auth0/types/create_connection_request_content_salesforce_strategy"
-require_relative "auth0/types/create_connection_request_content_salesforce"
-require_relative "auth0/types/create_connection_request_content_salesforce_community_strategy"
-require_relative "auth0/types/create_connection_request_content_salesforce_community"
-require_relative "auth0/types/create_connection_request_content_salesforce_sandbox_strategy"
-require_relative "auth0/types/create_connection_request_content_salesforce_sandbox"
-require_relative "auth0/types/create_connection_request_content_sharepoint_strategy"
-require_relative "auth0/types/create_connection_request_content_sharepoint"
-require_relative "auth0/types/create_connection_request_content_shop_strategy"
-require_relative "auth0/types/create_connection_request_content_shop"
-require_relative "auth0/types/create_connection_request_content_shopify_strategy"
-require_relative "auth0/types/create_connection_request_content_shopify"
-require_relative "auth0/types/create_connection_request_content_soundcloud_strategy"
-require_relative "auth0/types/create_connection_request_content_soundcloud"
-require_relative "auth0/types/create_connection_request_content_thirty_seven_signals_strategy"
-require_relative "auth0/types/create_connection_request_content_thirty_seven_signals"
-require_relative "auth0/types/create_connection_request_content_twitter_strategy"
-require_relative "auth0/types/create_connection_request_content_twitter"
-require_relative "auth0/types/create_connection_request_content_untappd_strategy"
-require_relative "auth0/types/create_connection_request_content_untappd"
-require_relative "auth0/types/create_connection_request_content_vkontakte_strategy"
-require_relative "auth0/types/create_connection_request_content_vkontakte"
-require_relative "auth0/types/create_connection_request_content_weibo_strategy"
-require_relative "auth0/types/create_connection_request_content_weibo"
-require_relative "auth0/types/create_connection_request_content_windows_live_strategy"
-require_relative "auth0/types/create_connection_request_content_windows_live"
-require_relative "auth0/types/create_connection_request_content_wordpress_strategy"
-require_relative "auth0/types/create_connection_request_content_wordpress"
-require_relative "auth0/types/create_connection_request_content_yahoo_strategy"
-require_relative "auth0/types/create_connection_request_content_yahoo"
-require_relative "auth0/types/create_connection_request_content_yandex_strategy"
-require_relative "auth0/types/create_connection_request_content_yandex"
-require_relative "auth0/types/create_connection_response_content"
-require_relative "auth0/types/create_cross_app_access_resource_app"
-require_relative "auth0/types/custom_domain_status_filter_enum"
-require_relative "auth0/types/custom_domain_type_enum"
-require_relative "auth0/types/domain_certificate_authority_enum"
-require_relative "auth0/types/domain_certificate_status_enum"
-require_relative "auth0/types/domain_certificate"
-require_relative "auth0/types/domain_metadata"
-require_relative "auth0/types/domain_verification_method_name_enum"
-require_relative "auth0/types/domain_verification_method"
-require_relative "auth0/types/domain_verification_status_enum"
-require_relative "auth0/types/domain_verification"
-require_relative "auth0/types/create_custom_domain_response_content"
-require_relative "auth0/types/directory_provisioning_mapping_item"
-require_relative "auth0/types/synchronize_groups_enum"
-require_relative "auth0/types/create_directory_provisioning_request_content"
-require_relative "auth0/types/create_directory_provisioning_response_content"
-require_relative "auth0/types/create_directory_synchronization_response_content"
-require_relative "auth0/types/email_provider_credentials"
-require_relative "auth0/types/email_provider_settings"
-require_relative "auth0/types/create_email_provider_response_content"
-require_relative "auth0/types/email_template_name_enum"
-require_relative "auth0/types/create_email_template_response_content"
-require_relative "auth0/types/encryption_key_public_wrapping_algorithm"
-require_relative "auth0/types/create_encryption_key_public_wrapping_response_content"
-require_relative "auth0/types/encryption_key_state"
-require_relative "auth0/types/encryption_key_type"
-require_relative "auth0/types/create_encryption_key_response_content"
-require_relative "auth0/types/create_encryption_key_type"
-require_relative "auth0/types/event_stream_delivery_status_enum"
-require_relative "auth0/types/event_stream_event_type_enum"
-require_relative "auth0/types/create_event_stream_redelivery_response_content"
-require_relative "auth0/types/event_stream_action_response_content"
-require_relative "auth0/types/event_stream_event_bridge_response_content"
-require_relative "auth0/types/event_stream_webhook_response_content"
-require_relative "auth0/types/create_event_stream_response_content"
-require_relative "auth0/types/event_stream_cloud_event_data"
-require_relative "auth0/types/event_stream_cloud_event"
-require_relative "auth0/types/event_stream_delivery_attempt"
-require_relative "auth0/types/event_stream_delivery_event_type_enum"
-require_relative "auth0/types/create_event_stream_test_event_response_content"
-require_relative "auth0/types/create_export_users_fields"
-require_relative "auth0/types/job_file_format_enum"
-require_relative "auth0/types/create_export_users_response_content"
-require_relative "auth0/types/flow_action_activecampaign_list_contacts_type"
-require_relative "auth0/types/flow_action_activecampaign_list_contacts_action"
-require_relative "auth0/types/flow_action_activecampaign_list_contacts_params"
-require_relative "auth0/types/flow_action_activecampaign_list_contacts"
-require_relative "auth0/types/flow_action_activecampaign_upsert_contact_type"
-require_relative "auth0/types/flow_action_activecampaign_upsert_contact_action"
-require_relative "auth0/types/flow_action_activecampaign_upsert_contact_params_custom_fields"
-require_relative "auth0/types/flow_action_activecampaign_upsert_contact_params"
-require_relative "auth0/types/flow_action_activecampaign_upsert_contact"
-require_relative "auth0/types/flow_action_activecampaign"
-require_relative "auth0/types/flow_action_airtable_create_record_type"
-require_relative "auth0/types/flow_action_airtable_create_record_action"
-require_relative "auth0/types/flow_action_airtable_create_record_params_fields"
-require_relative "auth0/types/flow_action_airtable_create_record_params"
-require_relative "auth0/types/flow_action_airtable_create_record"
-require_relative "auth0/types/flow_action_airtable_list_records_type"
-require_relative "auth0/types/flow_action_airtable_list_records_action"
-require_relative "auth0/types/flow_action_airtable_list_records_params"
-require_relative "auth0/types/flow_action_airtable_list_records"
-require_relative "auth0/types/flow_action_airtable_update_record_type"
-require_relative "auth0/types/flow_action_airtable_update_record_action"
-require_relative "auth0/types/flow_action_airtable_update_record_params_fields"
-require_relative "auth0/types/flow_action_airtable_update_record_params"
-require_relative "auth0/types/flow_action_airtable_update_record"
-require_relative "auth0/types/flow_action_airtable"
-require_relative "auth0/types/flow_action_auth0create_user_type"
-require_relative "auth0/types/flow_action_auth0create_user_action"
-require_relative "auth0/types/flow_action_auth0create_user_params_payload"
-require_relative "auth0/types/flow_action_auth0create_user_params"
-require_relative "auth0/types/flow_action_auth0create_user"
-require_relative "auth0/types/flow_action_auth0get_user_type"
-require_relative "auth0/types/flow_action_auth0get_user_action"
-require_relative "auth0/types/flow_action_auth0get_user_params"
-require_relative "auth0/types/flow_action_auth0get_user"
-require_relative "auth0/types/flow_action_auth0make_call_type"
-require_relative "auth0/types/flow_action_auth0make_call_action"
-require_relative "auth0/types/flow_action_auth0make_call_params_custom_vars"
-require_relative "auth0/types/flow_action_auth0make_call_params"
-require_relative "auth0/types/flow_action_auth0make_call"
-require_relative "auth0/types/flow_action_auth0send_email_type"
-require_relative "auth0/types/flow_action_auth0send_email_action"
-require_relative "auth0/types/flow_action_auth0send_email_params_from_email"
-require_relative "auth0/types/flow_action_auth0send_email_params_from"
-require_relative "auth0/types/flow_action_auth0send_email_params_to"
-require_relative "auth0/types/flow_action_auth0send_request_params_custom_vars"
-require_relative "auth0/types/flow_action_auth0send_email_params"
-require_relative "auth0/types/flow_action_auth0send_email"
-require_relative "auth0/types/flow_action_auth0send_request_type"
-require_relative "auth0/types/flow_action_auth0send_request_action"
-require_relative "auth0/types/flow_action_auth0send_request_params_method"
-require_relative "auth0/types/flow_action_auth0send_request_params_headers"
-require_relative "auth0/types/flow_action_auth0send_request_params_payload_object"
-require_relative "auth0/types/flow_action_auth0send_request_params_payload"
-require_relative "auth0/types/flow_action_auth0send_request_params_query_params_value"
-require_relative "auth0/types/flow_action_auth0send_request_params_query_params"
-require_relative "auth0/types/flow_action_auth0send_request_params"
-require_relative "auth0/types/flow_action_auth0send_request"
-require_relative "auth0/types/flow_action_auth0send_sms_type"
-require_relative "auth0/types/flow_action_auth0send_sms_action"
-require_relative "auth0/types/flow_action_auth0send_sms_params_custom_vars"
-require_relative "auth0/types/flow_action_auth0send_sms_params"
-require_relative "auth0/types/flow_action_auth0send_sms"
-require_relative "auth0/types/flow_action_auth0update_user_type"
-require_relative "auth0/types/flow_action_auth0update_user_action"
-require_relative "auth0/types/flow_action_auth0update_user_params_changes"
-require_relative "auth0/types/flow_action_auth0update_user_params"
-require_relative "auth0/types/flow_action_auth0update_user"
-require_relative "auth0/types/flow_action_auth0"
-require_relative "auth0/types/flow_action_bigquery_insert_rows_type"
-require_relative "auth0/types/flow_action_bigquery_insert_rows_action"
-require_relative "auth0/types/flow_action_bigquery_insert_rows_params_data"
-require_relative "auth0/types/flow_action_bigquery_insert_rows_params"
-require_relative "auth0/types/flow_action_bigquery_insert_rows"
-require_relative "auth0/types/flow_action_bigquery"
-require_relative "auth0/types/flow_action_clearbit_find_company_type"
-require_relative "auth0/types/flow_action_clearbit_find_company_action"
-require_relative "auth0/types/flow_action_clearbit_find_company_params"
-require_relative "auth0/types/flow_action_clearbit_find_company"
-require_relative "auth0/types/flow_action_clearbit_find_person_type"
-require_relative "auth0/types/flow_action_clearbit_find_person_action"
-require_relative "auth0/types/flow_action_clearbit_find_person_params"
-require_relative "auth0/types/flow_action_clearbit_find_person"
-require_relative "auth0/types/flow_action_clearbit"
-require_relative "auth0/types/flow_action_email_verify_email_type"
-require_relative "auth0/types/flow_action_email_verify_email_action"
-require_relative "auth0/types/flow_action_email_verify_email_params_rules"
-require_relative "auth0/types/flow_action_email_verify_email_params"
-require_relative "auth0/types/flow_action_email_verify_email"
-require_relative "auth0/types/flow_action_email"
-require_relative "auth0/types/flow_action_flow_boolean_condition_type"
-require_relative "auth0/types/flow_action_flow_boolean_condition_action"
-require_relative "auth0/types/flow_action_flow_delay_flow_type"
-require_relative "auth0/types/flow_action_flow_delay_flow_action"
-require_relative "auth0/types/flow_action_flow_delay_flow_params_units"
-require_relative "auth0/types/flow_action_flow_delay_flow_params_number"
-require_relative "auth0/types/flow_action_flow_delay_flow_params"
-require_relative "auth0/types/flow_action_flow_delay_flow"
-require_relative "auth0/types/flow_action_flow_do_nothing_type"
-require_relative "auth0/types/flow_action_flow_do_nothing_action"
-require_relative "auth0/types/flow_action_flow_do_nothing_params"
-require_relative "auth0/types/flow_action_flow_do_nothing"
-require_relative "auth0/types/flow_action_flow_error_message_type"
-require_relative "auth0/types/flow_action_flow_error_message_action"
-require_relative "auth0/types/flow_action_flow_error_message_params"
-require_relative "auth0/types/flow_action_flow_error_message"
-require_relative "auth0/types/flow_action_flow_map_value_type"
-require_relative "auth0/types/flow_action_flow_map_value_action"
-require_relative "auth0/types/flow_action_flow_map_value_params_cases"
-require_relative "auth0/types/flow_action_flow_map_value_params_fallback_object"
-require_relative "auth0/types/flow_action_flow_map_value_params_fallback"
-require_relative "auth0/types/flow_action_flow_map_value_params_input"
-require_relative "auth0/types/flow_action_flow_map_value_params"
-require_relative "auth0/types/flow_action_flow_map_value"
-require_relative "auth0/types/flow_action_flow_return_json_type"
-require_relative "auth0/types/flow_action_flow_return_json_action"
-require_relative "auth0/types/flow_action_flow_return_json_params_payload_object"
-require_relative "auth0/types/flow_action_flow_return_json_params_payload"
-require_relative "auth0/types/flow_action_flow_return_json_params"
-require_relative "auth0/types/flow_action_flow_return_json"
-require_relative "auth0/types/flow_action_flow_store_vars_type"
-require_relative "auth0/types/flow_action_flow_store_vars_action"
-require_relative "auth0/types/flow_action_flow_store_vars_params_vars"
-require_relative "auth0/types/flow_action_flow_store_vars_params"
-require_relative "auth0/types/flow_action_flow_store_vars"
-require_relative "auth0/types/flow_action_google_sheets_add_row_type"
-require_relative "auth0/types/flow_action_google_sheets_add_row_action"
-require_relative "auth0/types/flow_action_google_sheets_add_row_params_sheet_id"
-require_relative "auth0/types/flow_action_google_sheets_add_row_params_values"
-require_relative "auth0/types/flow_action_google_sheets_add_row_params"
-require_relative "auth0/types/flow_action_google_sheets_add_row"
-require_relative "auth0/types/flow_action_google_sheets"
-require_relative "auth0/types/flow_action_http_send_request_type"
-require_relative "auth0/types/flow_action_http_send_request_action"
-require_relative "auth0/types/flow_action_http_send_request_params_method"
-require_relative "auth0/types/flow_action_http_send_request_params_content_type"
-require_relative "auth0/types/flow_action_http_send_request_params_basic_auth"
-require_relative "auth0/types/flow_action_http_send_request_params_headers"
-require_relative "auth0/types/flow_action_http_send_request_params_payload_object"
-require_relative "auth0/types/flow_action_http_send_request_params_payload"
-require_relative "auth0/types/flow_action_http_send_request_params_query_params_value"
-require_relative "auth0/types/flow_action_http_send_request_params_query_params"
-require_relative "auth0/types/flow_action_http_send_request_params"
-require_relative "auth0/types/flow_action_http_send_request"
-require_relative "auth0/types/flow_action_http"
-require_relative "auth0/types/flow_action_hubspot_enroll_contact_type"
-require_relative "auth0/types/flow_action_hubspot_enroll_contact_action"
-require_relative "auth0/types/flow_action_hubspot_enroll_contact_params_workflow_id"
-require_relative "auth0/types/flow_action_hubspot_enroll_contact_params"
-require_relative "auth0/types/flow_action_hubspot_enroll_contact"
-require_relative "auth0/types/flow_action_hubspot_get_contact_type"
-require_relative "auth0/types/flow_action_hubspot_get_contact_action"
-require_relative "auth0/types/flow_action_hubspot_get_contact_params"
-require_relative "auth0/types/flow_action_hubspot_get_contact"
-require_relative "auth0/types/flow_action_hubspot_upsert_contact_type"
-require_relative "auth0/types/flow_action_hubspot_upsert_contact_action"
-require_relative "auth0/types/flow_action_hubspot_upsert_contact_params_property"
-require_relative "auth0/types/flow_action_hubspot_upsert_contact_params"
-require_relative "auth0/types/flow_action_hubspot_upsert_contact"
-require_relative "auth0/types/flow_action_hubspot"
-require_relative "auth0/types/flow_action_json_create_json_type"
-require_relative "auth0/types/flow_action_json_create_json_action"
-require_relative "auth0/types/flow_action_json_create_json_params_object"
-require_relative "auth0/types/flow_action_json_create_json_params"
-require_relative "auth0/types/flow_action_json_create_json"
-require_relative "auth0/types/flow_action_json_parse_json_type"
-require_relative "auth0/types/flow_action_json_parse_json_action"
-require_relative "auth0/types/flow_action_json_parse_json_params"
-require_relative "auth0/types/flow_action_json_parse_json"
-require_relative "auth0/types/flow_action_json_serialize_json_type"
-require_relative "auth0/types/flow_action_json_serialize_json_action"
-require_relative "auth0/types/flow_action_json_serialize_json_params_object_object"
-require_relative "auth0/types/flow_action_json_serialize_json_params_object"
-require_relative "auth0/types/flow_action_json_serialize_json_params"
-require_relative "auth0/types/flow_action_json_serialize_json"
-require_relative "auth0/types/flow_action_json"
-require_relative "auth0/types/flow_action_jwt_decode_jwt_type"
-require_relative "auth0/types/flow_action_jwt_decode_jwt_action"
-require_relative "auth0/types/flow_action_jwt_decode_jwt_params"
-require_relative "auth0/types/flow_action_jwt_decode_jwt"
-require_relative "auth0/types/flow_action_jwt_sign_jwt_type"
-require_relative "auth0/types/flow_action_jwt_sign_jwt_action"
-require_relative "auth0/types/flow_action_jwt_sign_jwt_params_payload"
-require_relative "auth0/types/flow_action_jwt_sign_jwt_params"
-require_relative "auth0/types/flow_action_jwt_sign_jwt"
-require_relative "auth0/types/flow_action_jwt_verify_jwt_type"
-require_relative "auth0/types/flow_action_jwt_verify_jwt_action"
-require_relative "auth0/types/flow_action_jwt_verify_jwt_params"
-require_relative "auth0/types/flow_action_jwt_verify_jwt"
-require_relative "auth0/types/flow_action_jwt"
-require_relative "auth0/types/flow_action_mailchimp_upsert_member_type"
-require_relative "auth0/types/flow_action_mailchimp_upsert_member_action"
-require_relative "auth0/types/flow_action_mailchimp_upsert_member_params_member_merge_fields"
-require_relative "auth0/types/flow_action_mailchimp_upsert_member_params_member"
-require_relative "auth0/types/flow_action_mailchimp_upsert_member_params"
-require_relative "auth0/types/flow_action_mailchimp_upsert_member"
-require_relative "auth0/types/flow_action_mailchimp"
-require_relative "auth0/types/flow_action_mailjet_send_email_type"
-require_relative "auth0/types/flow_action_mailjet_send_email_action"
-require_relative "auth0/types/flow_action_mailjet_send_email_params_content"
-require_relative "auth0/types/flow_action_mailjet_send_email_params_template_id"
-require_relative "auth0/types/flow_action_mailjet_send_email_params"
-require_relative "auth0/types/flow_action_mailjet_send_email"
-require_relative "auth0/types/flow_action_mailjet"
-require_relative "auth0/types/flow_action_otp_generate_code_type"
-require_relative "auth0/types/flow_action_otp_generate_code_action"
-require_relative "auth0/types/flow_action_otp_generate_code_params"
-require_relative "auth0/types/flow_action_otp_generate_code"
-require_relative "auth0/types/flow_action_otp_verify_code_type"
-require_relative "auth0/types/flow_action_otp_verify_code_action"
-require_relative "auth0/types/flow_action_otp_verify_code_params_code"
-require_relative "auth0/types/flow_action_otp_verify_code_params"
-require_relative "auth0/types/flow_action_otp_verify_code"
-require_relative "auth0/types/flow_action_otp"
-require_relative "auth0/types/flow_action_pipedrive_add_deal_type"
-require_relative "auth0/types/flow_action_pipedrive_add_deal_action"
-require_relative "auth0/types/flow_action_pipedrive_add_deal_params_fields"
-require_relative "auth0/types/flow_action_pipedrive_add_deal_params_organization_id"
-require_relative "auth0/types/flow_action_pipedrive_add_deal_params_person_id"
-require_relative "auth0/types/flow_action_pipedrive_add_deal_params_stage_id"
-require_relative "auth0/types/flow_action_pipedrive_add_deal_params_user_id"
-require_relative "auth0/types/flow_action_pipedrive_add_deal_params"
-require_relative "auth0/types/flow_action_pipedrive_add_deal"
-require_relative "auth0/types/flow_action_pipedrive_add_organization_type"
-require_relative "auth0/types/flow_action_pipedrive_add_organization_action"
-require_relative "auth0/types/flow_action_pipedrive_add_organization_params_fields"
-require_relative "auth0/types/flow_action_pipedrive_add_organization_params_owner_id"
-require_relative "auth0/types/flow_action_pipedrive_add_organization_params"
-require_relative "auth0/types/flow_action_pipedrive_add_organization"
-require_relative "auth0/types/flow_action_pipedrive_add_person_type"
-require_relative "auth0/types/flow_action_pipedrive_add_person_action"
-require_relative "auth0/types/flow_action_pipedrive_add_person_params_fields"
-require_relative "auth0/types/flow_action_pipedrive_add_person_params_organization_id"
-require_relative "auth0/types/flow_action_pipedrive_add_person_params_owner_id"
-require_relative "auth0/types/flow_action_pipedrive_add_person_params"
-require_relative "auth0/types/flow_action_pipedrive_add_person"
-require_relative "auth0/types/flow_action_pipedrive"
-require_relative "auth0/types/flow_action_salesforce_create_lead_type"
-require_relative "auth0/types/flow_action_salesforce_create_lead_action"
-require_relative "auth0/types/flow_action_salesforce_create_lead_params_payload"
-require_relative "auth0/types/flow_action_salesforce_create_lead_params"
-require_relative "auth0/types/flow_action_salesforce_create_lead"
-require_relative "auth0/types/flow_action_salesforce_get_lead_type"
-require_relative "auth0/types/flow_action_salesforce_get_lead_action"
-require_relative "auth0/types/flow_action_salesforce_get_lead_params"
-require_relative "auth0/types/flow_action_salesforce_get_lead"
-require_relative "auth0/types/flow_action_salesforce_search_leads_type"
-require_relative "auth0/types/flow_action_salesforce_search_leads_action"
-require_relative "auth0/types/flow_action_salesforce_search_leads_params_search_field"
-require_relative "auth0/types/flow_action_salesforce_search_leads_params"
-require_relative "auth0/types/flow_action_salesforce_search_leads"
-require_relative "auth0/types/flow_action_salesforce_update_lead_type"
-require_relative "auth0/types/flow_action_salesforce_update_lead_action"
-require_relative "auth0/types/flow_action_salesforce_update_lead_params_payload"
-require_relative "auth0/types/flow_action_salesforce_update_lead_params"
-require_relative "auth0/types/flow_action_salesforce_update_lead"
-require_relative "auth0/types/flow_action_salesforce"
-require_relative "auth0/types/flow_action_sendgrid_send_email_type"
-require_relative "auth0/types/flow_action_sendgrid_send_email_action"
-require_relative "auth0/types/flow_action_sendgrid_send_email_params_person"
-require_relative "auth0/types/flow_action_sendgrid_send_email_params"
-require_relative "auth0/types/flow_action_sendgrid_send_email"
-require_relative "auth0/types/flow_action_sendgrid"
-require_relative "auth0/types/flow_action_slack_post_message_type"
-require_relative "auth0/types/flow_action_slack_post_message_action"
-require_relative "auth0/types/flow_action_slack_post_message_params_attachment_color"
-require_relative "auth0/types/flow_action_slack_post_message_params_attachment_field"
-require_relative "auth0/types/flow_action_slack_post_message_params_attachment"
-require_relative "auth0/types/flow_action_slack_post_message_params"
-require_relative "auth0/types/flow_action_slack_post_message"
-require_relative "auth0/types/flow_action_slack"
-require_relative "auth0/types/flow_action_stripe_add_tax_id_type"
-require_relative "auth0/types/flow_action_stripe_add_tax_id_action"
-require_relative "auth0/types/flow_action_stripe_add_tax_id_params"
-require_relative "auth0/types/flow_action_stripe_add_tax_id"
-require_relative "auth0/types/flow_action_stripe_address"
-require_relative "auth0/types/flow_action_stripe_create_customer_type"
-require_relative "auth0/types/flow_action_stripe_create_customer_action"
-require_relative "auth0/types/flow_action_stripe_metadata"
-require_relative "auth0/types/flow_action_stripe_tax_id"
-require_relative "auth0/types/flow_action_stripe_create_customer_params"
-require_relative "auth0/types/flow_action_stripe_create_customer"
-require_relative "auth0/types/flow_action_stripe_create_portal_session_type"
-require_relative "auth0/types/flow_action_stripe_create_portal_session_action"
-require_relative "auth0/types/flow_action_stripe_create_portal_session_params"
-require_relative "auth0/types/flow_action_stripe_create_portal_session"
-require_relative "auth0/types/flow_action_stripe_delete_tax_id_type"
-require_relative "auth0/types/flow_action_stripe_delete_tax_id_action"
-require_relative "auth0/types/flow_action_stripe_delete_tax_id_params"
-require_relative "auth0/types/flow_action_stripe_delete_tax_id"
-require_relative "auth0/types/flow_action_stripe_find_customers_type"
-require_relative "auth0/types/flow_action_stripe_find_customers_action"
-require_relative "auth0/types/flow_action_stripe_find_customers_params"
-require_relative "auth0/types/flow_action_stripe_find_customers"
-require_relative "auth0/types/flow_action_stripe_get_customer_type"
-require_relative "auth0/types/flow_action_stripe_get_customer_action"
-require_relative "auth0/types/flow_action_stripe_get_customer_params"
-require_relative "auth0/types/flow_action_stripe_get_customer"
-require_relative "auth0/types/flow_action_stripe_update_customer_type"
-require_relative "auth0/types/flow_action_stripe_update_customer_action"
-require_relative "auth0/types/flow_action_stripe_update_customer_params"
-require_relative "auth0/types/flow_action_stripe_update_customer"
-require_relative "auth0/types/flow_action_stripe"
-require_relative "auth0/types/flow_action_telegram_send_message_type"
-require_relative "auth0/types/flow_action_telegram_send_message_action"
-require_relative "auth0/types/flow_action_telegram_send_message_params"
-require_relative "auth0/types/flow_action_telegram_send_message"
-require_relative "auth0/types/flow_action_telegram"
-require_relative "auth0/types/flow_action_twilio_make_call_type"
-require_relative "auth0/types/flow_action_twilio_make_call_action"
-require_relative "auth0/types/flow_action_twilio_make_call_params"
-require_relative "auth0/types/flow_action_twilio_make_call"
-require_relative "auth0/types/flow_action_twilio_send_sms_type"
-require_relative "auth0/types/flow_action_twilio_send_sms_action"
-require_relative "auth0/types/flow_action_twilio_send_sms_params"
-require_relative "auth0/types/flow_action_twilio_send_sms"
-require_relative "auth0/types/flow_action_twilio"
-require_relative "auth0/types/flow_action_whatsapp_send_message_type"
-require_relative "auth0/types/flow_action_whatsapp_send_message_action"
-require_relative "auth0/types/flow_action_whatsapp_send_message_params_type"
-require_relative "auth0/types/flow_action_whatsapp_send_message_params_payload_object"
-require_relative "auth0/types/flow_action_whatsapp_send_message_params_payload"
-require_relative "auth0/types/flow_action_whatsapp_send_message_params"
-require_relative "auth0/types/flow_action_whatsapp_send_message"
-require_relative "auth0/types/flow_action_whatsapp"
-require_relative "auth0/types/flow_action_xml_parse_xml_type"
-require_relative "auth0/types/flow_action_xml_parse_xml_action"
-require_relative "auth0/types/flow_action_xml_parse_xml_params"
-require_relative "auth0/types/flow_action_xml_parse_xml"
-require_relative "auth0/types/flow_action_xml_serialize_xml_type"
-require_relative "auth0/types/flow_action_xml_serialize_xml_action"
-require_relative "auth0/types/flow_action_xml_serialize_xml_params_object_object"
-require_relative "auth0/types/flow_action_xml_serialize_xml_params_object"
-require_relative "auth0/types/flow_action_xml_serialize_xml_params"
-require_relative "auth0/types/flow_action_xml_serialize_xml"
-require_relative "auth0/types/flow_action_xml"
-require_relative "auth0/types/flow_action_zapier_trigger_webhook_type"
-require_relative "auth0/types/flow_action_zapier_trigger_webhook_action"
-require_relative "auth0/types/flow_action_zapier_trigger_webhook_params_method"
-require_relative "auth0/types/flow_action_zapier_trigger_webhook_params"
-require_relative "auth0/types/flow_action_zapier_trigger_webhook"
-require_relative "auth0/types/flow_action_zapier"
-require_relative "auth0/types/flow_action_flow_boolean_condition_params"
-require_relative "auth0/types/flow_action_flow_boolean_condition"
-require_relative "auth0/types/flow_action_flow"
-require_relative "auth0/types/flow_action"
-require_relative "auth0/types/create_flow_response_content"
-require_relative "auth0/types/flows_vault_connectio_setup_type_api_key_enum"
-require_relative "auth0/types/flows_vault_connectio_setup_api_key_with_base_url"
-require_relative "auth0/types/flows_vault_connection_app_id_activecampaign_enum"
-require_relative "auth0/types/create_flows_vault_connection_activecampaign_api_key"
-require_relative "auth0/types/create_flows_vault_connection_activecampaign_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_activecampaign"
-require_relative "auth0/types/flows_vault_connectio_setup_api_key"
-require_relative "auth0/types/flows_vault_connection_app_id_airtable_enum"
-require_relative "auth0/types/create_flows_vault_connection_airtable_api_key"
-require_relative "auth0/types/create_flows_vault_connection_airtable_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_airtable"
-require_relative "auth0/types/flows_vault_connectio_setup_type_oauth_app_enum"
-require_relative "auth0/types/flows_vault_connectio_setup_oauth_app"
-require_relative "auth0/types/flows_vault_connection_app_id_auth0enum"
-require_relative "auth0/types/create_flows_vault_connection_auth0oauth_app"
-require_relative "auth0/types/create_flows_vault_connection_auth0uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_auth0"
-require_relative "auth0/types/flows_vault_connectio_setup_type_oauth_jwt_enum"
-require_relative "auth0/types/flows_vault_connectio_setup_bigquery_oauth_jwt"
-require_relative "auth0/types/flows_vault_connection_app_id_bigquery_enum"
-require_relative "auth0/types/create_flows_vault_connection_bigquery_jwt"
-require_relative "auth0/types/create_flows_vault_connection_bigquery_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_bigquery"
-require_relative "auth0/types/flows_vault_connectio_setup_secret_api_key"
-require_relative "auth0/types/flows_vault_connection_app_id_clearbit_enum"
-require_relative "auth0/types/create_flows_vault_connection_clearbit_api_key"
-require_relative "auth0/types/create_flows_vault_connection_clearbit_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_clearbit"
-require_relative "auth0/types/flows_vault_connectio_setup_type_oauth_code_enum"
-require_relative "auth0/types/flows_vault_connectio_setup_oauth_code"
-require_relative "auth0/types/flows_vault_connection_app_id_docusign_enum"
-require_relative "auth0/types/create_flows_vault_connection_docusign_oauth_code"
-require_relative "auth0/types/create_flows_vault_connection_docusign_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_docusign"
-require_relative "auth0/types/flows_vault_connection_app_id_google_sheets_enum"
-require_relative "auth0/types/create_flows_vault_connection_google_sheets_oauth_code"
-require_relative "auth0/types/create_flows_vault_connection_google_sheets_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_google_sheets"
-require_relative "auth0/types/flows_vault_connection_app_id_http_enum"
-require_relative "auth0/types/flows_vault_connection_http_api_key_setup_in_enum"
-require_relative "auth0/types/flows_vault_connection_setup_type_api_key_enum"
-require_relative "auth0/types/flows_vault_connection_http_api_key_setup"
-require_relative "auth0/types/create_flows_vault_connection_http_api_key"
-require_relative "auth0/types/flows_vault_connection_setup_type_basic_auth_enum"
-require_relative "auth0/types/flows_vault_connection_http_basic_auth_setup"
-require_relative "auth0/types/create_flows_vault_connection_http_basic_auth"
-require_relative "auth0/types/flows_vault_connectio_setup_type_bearer_enum"
-require_relative "auth0/types/flows_vault_connectio_setup_http_bearer"
-require_relative "auth0/types/create_flows_vault_connection_http_bearer"
-require_relative "auth0/types/flows_vault_connection_setup_type_oauth_client_credentials_enum"
-require_relative "auth0/types/flows_vault_connection_http_oauth_client_credentials_setup"
-require_relative "auth0/types/create_flows_vault_connection_http_oauth_client_credentials"
-require_relative "auth0/types/create_flows_vault_connection_http_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_http"
-require_relative "auth0/types/flows_vault_connection_app_id_hubspot_enum"
-require_relative "auth0/types/create_flows_vault_connection_hubspot_api_key"
-require_relative "auth0/types/create_flows_vault_connection_hubspot_oauth_code"
-require_relative "auth0/types/create_flows_vault_connection_hubspot_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_hubspot"
-require_relative "auth0/types/flows_vault_connectio_setup_jwt_algorithm_enum"
-require_relative "auth0/types/flows_vault_connectio_setup_type_jwt_enum"
-require_relative "auth0/types/flows_vault_connectio_setup_jwt"
-require_relative "auth0/types/flows_vault_connection_app_id_jwt_enum"
-require_relative "auth0/types/create_flows_vault_connection_jwt_jwt"
-require_relative "auth0/types/create_flows_vault_connection_jwt_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_jwt"
-require_relative "auth0/types/flows_vault_connection_app_id_mailchimp_enum"
-require_relative "auth0/types/create_flows_vault_connection_mailchimp_api_key"
-require_relative "auth0/types/create_flows_vault_connection_mailchimp_oauth_code"
-require_relative "auth0/types/create_flows_vault_connection_mailchimp_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_mailchimp"
-require_relative "auth0/types/flows_vault_connectio_setup_mailjet_api_key"
-require_relative "auth0/types/flows_vault_connection_app_id_mailjet_enum"
-require_relative "auth0/types/create_flows_vault_connection_mailjet_api_key"
-require_relative "auth0/types/create_flows_vault_connection_mailjet_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_mailjet"
-require_relative "auth0/types/flows_vault_connection_app_id_pipedrive_enum"
-require_relative "auth0/types/create_flows_vault_connection_pipedrive_oauth_code"
-require_relative "auth0/types/flows_vault_connectio_setup_type_token_enum"
-require_relative "auth0/types/flows_vault_connectio_setup_token"
-require_relative "auth0/types/create_flows_vault_connection_pipedrive_token"
-require_relative "auth0/types/create_flows_vault_connection_pipedrive_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_pipedrive"
-require_relative "auth0/types/flows_vault_connection_app_id_salesforce_enum"
-require_relative "auth0/types/create_flows_vault_connection_salesforce_oauth_code"
-require_relative "auth0/types/create_flows_vault_connection_salesforce_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_salesforce"
-require_relative "auth0/types/flows_vault_connection_app_id_sendgrid_enum"
-require_relative "auth0/types/create_flows_vault_connection_sendgrid_api_key"
-require_relative "auth0/types/create_flows_vault_connection_sendgrid_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_sendgrid"
-require_relative "auth0/types/flows_vault_connection_app_id_slack_enum"
-require_relative "auth0/types/create_flows_vault_connection_slack_oauth_code"
-require_relative "auth0/types/create_flows_vault_connection_slack_uninitialized"
-require_relative "auth0/types/flows_vault_connectio_setup_type_webhook_enum"
-require_relative "auth0/types/flows_vault_connectio_setup_webhook"
-require_relative "auth0/types/create_flows_vault_connection_slack_webhook"
-require_relative "auth0/types/create_flows_vault_connection_slack"
-require_relative "auth0/types/flows_vault_connectio_setup_type_key_pair_enum"
-require_relative "auth0/types/flows_vault_connectio_setup_stripe_key_pair"
-require_relative "auth0/types/flows_vault_connection_app_id_stripe_enum"
-require_relative "auth0/types/create_flows_vault_connection_stripe_key_pair"
-require_relative "auth0/types/create_flows_vault_connection_stripe_oauth_code"
-require_relative "auth0/types/create_flows_vault_connection_stripe_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_stripe"
-require_relative "auth0/types/flows_vault_connection_app_id_telegram_enum"
-require_relative "auth0/types/create_flows_vault_connection_telegram_token"
-require_relative "auth0/types/create_flows_vault_connection_telegram_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_telegram"
-require_relative "auth0/types/flows_vault_connectio_setup_twilio_api_key"
-require_relative "auth0/types/flows_vault_connection_app_id_twilio_enum"
-require_relative "auth0/types/create_flows_vault_connection_twilio_api_key"
-require_relative "auth0/types/create_flows_vault_connection_twilio_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_twilio"
-require_relative "auth0/types/flows_vault_connection_app_id_whatsapp_enum"
-require_relative "auth0/types/create_flows_vault_connection_whatsapp_token"
-require_relative "auth0/types/create_flows_vault_connection_whatsapp_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_whatsapp"
-require_relative "auth0/types/flows_vault_connection_app_id_zapier_enum"
-require_relative "auth0/types/create_flows_vault_connection_zapier_uninitialized"
-require_relative "auth0/types/create_flows_vault_connection_zapier_webhook"
-require_relative "auth0/types/create_flows_vault_connection_zapier"
-require_relative "auth0/types/create_flows_vault_connection_request_content"
-require_relative "auth0/types/create_flows_vault_connection_response_content"
-require_relative "auth0/types/form_block_divider_config"
-require_relative "auth0/types/form_block_type_divider_const"
-require_relative "auth0/types/form_component_category_block_const"
-require_relative "auth0/types/form_block_divider"
-require_relative "auth0/types/form_block_html_config"
-require_relative "auth0/types/form_block_type_html_const"
-require_relative "auth0/types/form_block_html"
-require_relative "auth0/types/form_block_image_config_position_enum"
-require_relative "auth0/types/form_block_image_config"
-require_relative "auth0/types/form_block_type_image_const"
-require_relative "auth0/types/form_block_image"
-require_relative "auth0/types/form_block_jump_button_config_style"
-require_relative "auth0/types/form_ending_node_id"
-require_relative "auth0/types/form_node_pointer"
-require_relative "auth0/types/form_block_jump_button_config"
-require_relative "auth0/types/form_block_type_jump_button_const"
-require_relative "auth0/types/form_block_jump_button"
-require_relative "auth0/types/form_block_next_button_config"
-require_relative "auth0/types/form_block_type_next_button_const"
-require_relative "auth0/types/form_block_next_button"
-require_relative "auth0/types/form_block_previous_button_config"
-require_relative "auth0/types/form_block_type_previous_button_const"
-require_relative "auth0/types/form_block_previous_button"
-require_relative "auth0/types/form_block_resend_button_config_text_alignment_enum"
-require_relative "auth0/types/form_block_resend_button_config"
-require_relative "auth0/types/form_block_type_resend_button_const"
-require_relative "auth0/types/form_block_resend_button"
-require_relative "auth0/types/form_block_rich_text_config"
-require_relative "auth0/types/form_block_type_rich_text_const"
-require_relative "auth0/types/form_block_rich_text"
-require_relative "auth0/types/form_block"
-require_relative "auth0/types/form_component_category_field_const"
-require_relative "auth0/types/form_component_category_widget_const"
-require_relative "auth0/types/form_field_boolean_config_options"
-require_relative "auth0/types/form_field_boolean_config"
-require_relative "auth0/types/form_field_type_boolean_const"
-require_relative "auth0/types/form_field_boolean"
-require_relative "auth0/types/form_field_cards_config_option"
-require_relative "auth0/types/form_field_cards_config"
-require_relative "auth0/types/form_field_type_cards_const"
-require_relative "auth0/types/form_field_cards"
-require_relative "auth0/types/form_field_choice_config_allow_other_enabled_true_enum"
-require_relative "auth0/types/form_field_choice_config_allow_other"
-require_relative "auth0/types/form_field_choice_config_option"
-require_relative "auth0/types/form_field_choice_config"
-require_relative "auth0/types/form_field_type_choice_const"
-require_relative "auth0/types/form_field_choice"
-require_relative "auth0/types/form_field_custom_config_params"
-require_relative "auth0/types/form_field_custom_config_schema"
-require_relative "auth0/types/form_field_custom_config"
-require_relative "auth0/types/form_field_type_custom_const"
-require_relative "auth0/types/form_field_custom"
-require_relative "auth0/types/form_field_date_config_format_enum"
-require_relative "auth0/types/form_field_date_config"
-require_relative "auth0/types/form_field_type_date_const"
-require_relative "auth0/types/form_field_date"
-require_relative "auth0/types/form_field_dropdown_config_option"
-require_relative "auth0/types/form_field_dropdown_config"
-require_relative "auth0/types/form_field_type_dropdown_const"
-require_relative "auth0/types/form_field_dropdown"
-require_relative "auth0/types/form_field_email_config"
-require_relative "auth0/types/form_field_type_email_const"
-require_relative "auth0/types/form_field_email"
-require_relative "auth0/types/form_field_file_config_category_enum"
-require_relative "auth0/types/form_field_file_config_storage_type_enum"
-require_relative "auth0/types/form_field_file_config_storage"
-require_relative "auth0/types/form_field_file_config"
-require_relative "auth0/types/form_field_type_file_const"
-require_relative "auth0/types/form_field_file"
-require_relative "auth0/types/form_field_legal_config"
-require_relative "auth0/types/form_field_type_legal_const"
-require_relative "auth0/types/form_field_legal"
-require_relative "auth0/types/form_field_number_config"
-require_relative "auth0/types/form_field_type_number_const"
-require_relative "auth0/types/form_field_number"
-require_relative "auth0/types/form_field_password_config_hash_enum"
-require_relative "auth0/types/form_field_password_config"
-require_relative "auth0/types/form_field_type_password_const"
-require_relative "auth0/types/form_field_password"
-require_relative "auth0/types/form_field_payment_config_charge_type_subscription_const"
-require_relative "auth0/types/form_field_payment_config_subscription"
-require_relative "auth0/types/form_field_payment_config_charge_subscription"
-require_relative "auth0/types/form_field_payment_config_charge_one_off_currency_enum"
-require_relative "auth0/types/form_field_payment_config_charge_one_off_one_off_amount"
-require_relative "auth0/types/form_field_payment_config_charge_one_off_one_off"
-require_relative "auth0/types/form_field_payment_config_charge_type_one_off_const"
-require_relative "auth0/types/form_field_payment_config_charge_one_off"
-require_relative "auth0/types/form_field_payment_config_charge"
-require_relative "auth0/types/form_field_payment_config_credentials"
-require_relative "auth0/types/form_field_payment_config_customer"
-require_relative "auth0/types/form_field_payment_config_field_properties"
-require_relative "auth0/types/form_field_payment_config_fields"
-require_relative "auth0/types/form_field_payment_config_provider_enum"
-require_relative "auth0/types/form_field_payment_config"
-require_relative "auth0/types/form_field_type_payment_const"
-require_relative "auth0/types/form_field_payment"
-require_relative "auth0/types/form_field_social_config"
-require_relative "auth0/types/form_field_type_social_const"
-require_relative "auth0/types/form_field_social"
-require_relative "auth0/types/form_field_tel_config_strings"
-require_relative "auth0/types/form_field_tel_config"
-require_relative "auth0/types/form_field_type_tel_const"
-require_relative "auth0/types/form_field_tel"
-require_relative "auth0/types/form_field_text_config"
-require_relative "auth0/types/form_field_type_text_const"
-require_relative "auth0/types/form_field_text"
-require_relative "auth0/types/form_field_type_url_const"
-require_relative "auth0/types/form_field_url_config"
-require_relative "auth0/types/form_field_url"
-require_relative "auth0/types/form_field"
-require_relative "auth0/types/form_widget_auth0verifiable_credentials_config"
-require_relative "auth0/types/form_widget_type_auth0verifiable_credentials_const"
-require_relative "auth0/types/form_widget_auth0verifiable_credentials"
-require_relative "auth0/types/form_widget_g_maps_address_config"
-require_relative "auth0/types/form_widget_type_g_maps_address_const"
-require_relative "auth0/types/form_widget_g_maps_address"
-require_relative "auth0/types/form_widget_recaptcha_config"
-require_relative "auth0/types/form_widget_type_recaptcha_const"
-require_relative "auth0/types/form_widget_recaptcha"
-require_relative "auth0/types/form_widget"
-require_relative "auth0/types/form_component"
-require_relative "auth0/types/form_ending_node_after_submit"
-require_relative "auth0/types/form_ending_node_redirection"
-require_relative "auth0/types/form_ending_node_resume_flow_true_const"
-require_relative "auth0/types/form_node_coordinates"
-require_relative "auth0/types/form_ending_node"
-require_relative "auth0/types/form_flow_config"
-require_relative "auth0/types/form_node_type_flow_const"
-require_relative "auth0/types/form_flow"
-require_relative "auth0/types/form_hidden_field"
-require_relative "auth0/types/form_languages"
-require_relative "auth0/types/form_messages_custom"
-require_relative "auth0/types/form_messages_error"
-require_relative "auth0/types/form_messages"
-require_relative "auth0/types/form_node_type_router_const"
-require_relative "auth0/types/form_node_type_step_const"
-require_relative "auth0/types/form_router_rule"
-require_relative "auth0/types/form_router_config"
-require_relative "auth0/types/form_router"
-require_relative "auth0/types/form_step_component_list"
-require_relative "auth0/types/form_step_config"
-require_relative "auth0/types/form_step"
-require_relative "auth0/types/form_node"
-require_relative "auth0/types/form_node_list"
-require_relative "auth0/types/form_start_node"
-require_relative "auth0/types/form_style"
-require_relative "auth0/types/form_translations"
-require_relative "auth0/types/create_form_response_content"
-require_relative "auth0/types/create_guardian_enrollment_ticket_response_content"
-require_relative "auth0/types/hook_dependencies"
-require_relative "auth0/types/create_hook_response_content"
-require_relative "auth0/types/create_hook_secret_request_content"
-require_relative "auth0/types/create_identity_assertion_authorization_grant"
-require_relative "auth0/types/create_import_users_response_content"
-require_relative "auth0/types/network_acl_key_algorithm_enum"
-require_relative "auth0/types/create_keys_network_acls_response_content"
-require_relative "auth0/types/log_stream_datadog_enum"
-require_relative "auth0/types/log_stream_datadog_region_enum"
-require_relative "auth0/types/log_stream_datadog_sink"
-require_relative "auth0/types/log_stream_filter_group_name_enum"
-require_relative "auth0/types/log_stream_filter_type_enum"
-require_relative "auth0/types/log_stream_filter"
-require_relative "auth0/types/log_stream_pii_algorithm_enum"
-require_relative "auth0/types/log_stream_pii_log_fields_enum"
-require_relative "auth0/types/log_stream_pii_method_enum"
-require_relative "auth0/types/log_stream_pii_config"
-require_relative "auth0/types/create_log_stream_datadog_request_body"
-require_relative "auth0/types/log_stream_event_bridge_enum"
-require_relative "auth0/types/log_stream_event_bridge_sink_region_enum"
-require_relative "auth0/types/log_stream_event_bridge_sink"
-require_relative "auth0/types/create_log_stream_event_bridge_request_body"
-require_relative "auth0/types/log_stream_event_grid_enum"
-require_relative "auth0/types/log_stream_event_grid_region_enum"
-require_relative "auth0/types/log_stream_event_grid_sink"
-require_relative "auth0/types/create_log_stream_event_grid_request_body"
-require_relative "auth0/types/http_custom_header"
-require_relative "auth0/types/log_stream_http_content_format_enum"
-require_relative "auth0/types/log_stream_http_enum"
-require_relative "auth0/types/log_stream_http_sink"
-require_relative "auth0/types/create_log_stream_http_request_body"
-require_relative "auth0/types/log_stream_mixpanel_enum"
-require_relative "auth0/types/log_stream_mixpanel_region_enum"
-require_relative "auth0/types/log_stream_mixpanel_sink"
-require_relative "auth0/types/create_log_stream_mixpanel_request_body"
-require_relative "auth0/types/log_stream_segment_enum"
-require_relative "auth0/types/log_stream_segment_sink_write_key"
-require_relative "auth0/types/create_log_stream_segment_request_body"
-require_relative "auth0/types/log_stream_splunk_enum"
-require_relative "auth0/types/log_stream_splunk_sink"
-require_relative "auth0/types/create_log_stream_splunk_request_body"
-require_relative "auth0/types/log_stream_sumo_enum"
-require_relative "auth0/types/log_stream_sumo_sink"
-require_relative "auth0/types/create_log_stream_sumo_request_body"
-require_relative "auth0/types/create_log_stream_request_content"
-require_relative "auth0/types/log_stream_status_enum"
-require_relative "auth0/types/log_stream_datadog_response_schema"
-require_relative "auth0/types/log_stream_event_bridge_response_schema"
-require_relative "auth0/types/log_stream_event_grid_response_schema"
-require_relative "auth0/types/log_stream_http_response_schema"
-require_relative "auth0/types/log_stream_mixpanel_response_schema"
-require_relative "auth0/types/log_stream_segment_response_schema"
-require_relative "auth0/types/log_stream_splunk_response_schema"
-require_relative "auth0/types/log_stream_sumo_response_schema"
-require_relative "auth0/types/create_log_stream_response_content"
-require_relative "auth0/types/organization_access_level_enum"
-require_relative "auth0/types/create_organization_all_connection_response_content"
-require_relative "auth0/types/create_organization_client_request_item"
-require_relative "auth0/types/organization_client_metadata_organization_usage_enum"
-require_relative "auth0/types/organization_client_metadata"
-require_relative "auth0/types/organization_client"
-require_relative "auth0/types/create_organization_clients_response_content"
-require_relative "auth0/types/organization_discovery_domain_status"
-require_relative "auth0/types/create_organization_discovery_domain_response_content"
-require_relative "auth0/types/organization_invitation_invitee"
-require_relative "auth0/types/organization_invitation_inviter"
-require_relative "auth0/types/user_metadata"
-require_relative "auth0/types/create_organization_invitation_response_content"
-require_relative "auth0/types/organization_branding_colors"
-require_relative "auth0/types/organization_branding"
-require_relative "auth0/types/organization_client_association"
-require_relative "auth0/types/organization_enabled_connection"
-require_relative "auth0/types/organization_metadata"
-require_relative "auth0/types/organization_third_party_client_access_enum"
-require_relative "auth0/types/create_organization_response_content"
-require_relative "auth0/types/create_phone_provider_send_test_response_content"
-require_relative "auth0/types/phone_template_body"
-require_relative "auth0/types/phone_template_content"
-require_relative "auth0/types/phone_template_notification_type_enum"
-require_relative "auth0/types/create_phone_template_response_content"
-require_relative "auth0/types/create_phone_template_test_notification_response_content"
-require_relative "auth0/types/create_public_key_device_credential_response_content"
-require_relative "auth0/types/rate_limit_policy_configuration_zero_action"
-require_relative "auth0/types/rate_limit_policy_configuration_zero"
-require_relative "auth0/types/rate_limit_policy_configuration_one_action"
-require_relative "auth0/types/rate_limit_policy_configuration_one"
-require_relative "auth0/types/rate_limit_policy_configuration_action_action"
-require_relative "auth0/types/rate_limit_policy_configuration_action"
-require_relative "auth0/types/rate_limit_policy_configuration"
-require_relative "auth0/types/rate_limit_policy_consumer_enum"
-require_relative "auth0/types/rate_limit_policy_resource_enum"
-require_relative "auth0/types/create_rate_limit_policy_response_content"
-require_relative "auth0/types/resource_server_authorization_policy"
-require_relative "auth0/types/resource_server_consent_policy_enum"
-require_relative "auth0/types/resource_server_proof_of_possession_mechanism_enum"
-require_relative "auth0/types/resource_server_proof_of_possession_required_for_enum"
-require_relative "auth0/types/resource_server_proof_of_possession"
-require_relative "auth0/types/resource_server_scope"
-require_relative "auth0/types/resource_server_subject_type_authorization_client_policy_enum"
-require_relative "auth0/types/resource_server_subject_type_authorization_client"
-require_relative "auth0/types/resource_server_subject_type_authorization_user_policy_enum"
-require_relative "auth0/types/resource_server_subject_type_authorization_user"
-require_relative "auth0/types/resource_server_subject_type_authorization"
-require_relative "auth0/types/resource_server_token_dialect_response_enum"
-require_relative "auth0/types/resource_server_token_encryption_algorithm_enum"
-require_relative "auth0/types/resource_server_token_encryption_format_enum"
-require_relative "auth0/types/resource_server_token_encryption_key"
-require_relative "auth0/types/resource_server_token_encryption"
-require_relative "auth0/types/create_resource_server_response_content"
-require_relative "auth0/types/role_type_enum"
-require_relative "auth0/types/create_role_response_content"
-require_relative "auth0/types/create_rule_response_content"
-require_relative "auth0/types/scim_mapping_item"
-require_relative "auth0/types/create_scim_configuration_request_content"
-require_relative "auth0/types/create_scim_configuration_response_content"
-require_relative "auth0/types/create_scim_token_response_content"
-require_relative "auth0/types/self_service_profile_allowed_strategy_enum"
-require_relative "auth0/types/self_service_profile_branding_colors"
-require_relative "auth0/types/self_service_profile_branding_properties"
-require_relative "auth0/types/self_service_profile_user_attribute"
-require_relative "auth0/types/create_self_service_profile_response_content"
-require_relative "auth0/types/create_self_service_profile_sso_ticket_response_content"
-require_relative "auth0/types/token_exchange_profile_type_enum"
-require_relative "auth0/types/create_token_exchange_profile_response_content"
-require_relative "auth0/types/create_token_quota"
-require_relative "auth0/types/user_attribute_profile_id"
-require_relative "auth0/types/user_attribute_profile_name"
-require_relative "auth0/types/user_attribute_profile_oidc_mapping"
-require_relative "auth0/types/user_attribute_profile_saml_mapping"
-require_relative "auth0/types/user_attribute_profile_strategy_overrides_mapping"
-require_relative "auth0/types/user_attribute_profile_strategy_overrides"
-require_relative "auth0/types/user_attribute_profile_user_id_oidc_strategy_override_mapping"
-require_relative "auth0/types/user_attribute_profile_strategy_overrides_user_id_mapping"
-require_relative "auth0/types/user_attribute_profile_strategy_overrides_user_id"
-require_relative "auth0/types/user_attribute_profile_user_attribute_additional_properties"
-require_relative "auth0/types/user_attribute_profile_user_attributes"
-require_relative "auth0/types/user_attribute_profile_user_id_oidc_mapping_enum"
-require_relative "auth0/types/user_attribute_profile_user_id_saml_mapping"
-require_relative "auth0/types/user_attribute_profile_user_id"
-require_relative "auth0/types/create_user_attribute_profile_response_content"
-require_relative "auth0/types/created_user_authentication_method_type_enum"
-require_relative "auth0/types/credential_device_type_enum"
-require_relative "auth0/types/preferred_authentication_method_enum"
-require_relative "auth0/types/user_authentication_method_properties_enum"
-require_relative "auth0/types/user_authentication_method_properties"
-require_relative "auth0/types/create_user_authentication_method_response_content"
-require_relative "auth0/types/user_app_metadata_schema"
-require_relative "auth0/types/user_id"
-require_relative "auth0/types/user_identity_provider_enum"
-require_relative "auth0/types/user_profile_data"
-require_relative "auth0/types/user_identity_schema"
-require_relative "auth0/types/user_metadata_schema"
-require_relative "auth0/types/create_user_response_content"
-require_relative "auth0/types/mdl_presentation_properties"
-require_relative "auth0/types/mdl_presentation_request_properties"
-require_relative "auth0/types/mdl_presentation_request"
-require_relative "auth0/types/create_verifiable_credential_template_response_content"
-require_relative "auth0/types/create_verification_email_response_content"
-require_relative "auth0/types/created_authentication_method_type_enum"
-require_relative "auth0/types/custom_domain"
-require_relative "auth0/types/custom_domain_custom_client_ip_header_enum"
-require_relative "auth0/types/custom_domain_custom_client_ip_header"
-require_relative "auth0/types/custom_domain_provisioning_type_enum"
-require_relative "auth0/types/custom_domain_tls_policy_enum"
-require_relative "auth0/types/custom_domain_verification_method_enum"
-require_relative "auth0/types/custom_provider_credentials"
-require_relative "auth0/types/custom_signing_key_algorithm_enum"
-require_relative "auth0/types/custom_signing_key_curve_enum"
-require_relative "auth0/types/custom_signing_key_operation_enum"
-require_relative "auth0/types/custom_signing_key_type_enum"
-require_relative "auth0/types/custom_signing_key_use_enum"
-require_relative "auth0/types/custom_signing_key_jwk"
-require_relative "auth0/types/daily_stats"
-require_relative "auth0/types/token_quota_configuration"
-require_relative "auth0/types/default_token_quota"
-require_relative "auth0/types/delete_hook_secret_request_content"
-require_relative "auth0/types/delete_user_identity_response_content_item"
-require_relative "auth0/types/delete_user_identity_response_content"
-require_relative "auth0/types/deploy_action_response_content"
-require_relative "auth0/types/deploy_action_version_request_content"
-require_relative "auth0/types/deploy_action_version_response_content"
-require_relative "auth0/types/device_credential_type_enum"
-require_relative "auth0/types/device_credential"
-require_relative "auth0/types/device_credential_public_key_type_enum"
-require_relative "auth0/types/directory_provisioning"
-require_relative "auth0/types/email_mailgun_region_enum"
-require_relative "auth0/types/email_provider_credentials_schema_zero"
-require_relative "auth0/types/email_provider_credentials_schema_access_key_id"
-require_relative "auth0/types/email_smtp_host"
-require_relative "auth0/types/email_provider_credentials_schema_smtp_host"
-require_relative "auth0/types/email_spark_post_region_enum"
-require_relative "auth0/types/email_provider_credentials_schema_three"
-require_relative "auth0/types/email_provider_credentials_schema_api_key"
-require_relative "auth0/types/email_provider_credentials_schema_connection_string"
-require_relative "auth0/types/email_provider_credentials_schema_client_id"
-require_relative "auth0/types/extensibility_email_provider_credentials"
-require_relative "auth0/types/email_provider_credentials_schema"
-require_relative "auth0/types/email_provider_name_enum"
-require_relative "auth0/types/email_specific_provider_settings_with_additional_properties"
-require_relative "auth0/types/encryption_key"
-require_relative "auth0/types/event_stream_cloud_event_a0purpose_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options_attribute_map_attributes"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options_attribute_map_mapping_mode_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options_attribute_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options_connection_settings_pkce_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options_connection_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options_dpop_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options_federated_connections_access_tokens"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options_id_token_signed_response_algs_i_b52125"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options_schema_version_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options_token_endpoint_auth_method_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options_token_endpoint_auth_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options_token_endpoint_jwtca_aud_format_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0options"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object0"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options_attribute_map_attributes"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options_attribute_map_mapping_mode_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options_attribute_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options_connection_settings_pkce_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options_connection_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options_dpop_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options_federated_connections_access_tokens"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options_id_token_signed_response_algs_i_905fa1"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options_schema_version_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options_token_endpoint_auth_method_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options_token_endpoint_auth_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options_token_endpoint_jwtca_aud_format_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1options"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object1"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2options_assertion_decryption_settings_a_70e6de"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2options_assertion_decryption_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2options_digest_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2options_fields_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2options_idpinitiated_client_protocol_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2options_idpinitiated"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2options_protocol_binding_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2options_signature_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2options_subject"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2options"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object2"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object3authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object3connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object3metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object3options_assertion_decryption_settings_a_beacec"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object3options_assertion_decryption_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object3options_digest_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object3options_idpinitiated_client_protocol_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object3options_idpinitiated"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object3options_protocol_binding_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object3options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object3options_signature_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object3options_subject"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object3options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object3options"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object3strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object3"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object4authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object4connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object4metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object4options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object4options_should_trust_email_verified_con_a36fe0"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object4options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object4options"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object4strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object4"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object5authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object5connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object5metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object5options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object5options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object5options"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object5strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object5"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object6authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object6connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object6metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object6options_federated_connections_access_tokens"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object6options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object6options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object6options"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object6strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object6"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object7authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object7connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object7metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object7options_federated_connections_access_tokens"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object7options_identity_api_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object7options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object7options_should_trust_email_verified_con_cf1a4c"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object7options_tenant_domain_one"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object7options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object7options_userid_attribute_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object7options_waad_protocol_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object7options"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object7strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object7"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_object"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_attribute_map_attributes"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_attribute_map_mapping_c1b194"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_attribute_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_connection_settings_pkce_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_connection_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_dpop_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_federated_connections_b97f47"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_id_token_signed_respon_800957"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_schema_version_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_token_endpoint_auth_me_7dc1c8"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_token_endpoint_auth_si_6fa6f7"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_token_endpoint_jwtca_a_0e8a15"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0options"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object0"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_attribute_map_attributes"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_attribute_map_mapping_6d40a9"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_attribute_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_connection_settings_pkce_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_connection_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_dpop_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_federated_connections_ae60aa"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_id_token_signed_respon_0bb465"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_schema_version_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_token_endpoint_auth_me_dfe520"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_token_endpoint_auth_si_58f5d9"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_token_endpoint_jwtca_a_88c65b"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1options"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object1"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_assertion_decryption_s_e00b1f"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_assertion_decryption_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_digest_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_fields_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_idpinitiated_client_pr_eecff3"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_idpinitiated"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_protocol_binding_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_signature_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_subject"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2options"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object2"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object3authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object3connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object3metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_assertion_decryption_s_2aa4ba"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_assertion_decryption_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_digest_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_idpinitiated_client_pr_6e88ea"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_idpinitiated"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_protocol_binding_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_signature_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_subject"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object3options"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object3strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object3"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object4authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object4connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object4metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object4options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object4options_should_trust_email_ver_10d95f"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object4options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object4options"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object4strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object4"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object5authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object5connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object5metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object5options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object5options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object5options"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object5strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object5"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object6authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object6connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object6metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object6options_federated_connections_55d0c0"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object6options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object6options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object6options"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object6strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object6"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object7authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object7connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object7metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object7options_federated_connections_d3f8f7"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object7options_identity_api_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object7options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object7options_should_trust_email_ver_fa1c5d"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object7options_tenant_domain_one"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object7options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object7options_userid_attribute_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object7options_waad_protocol_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object7options"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object7strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object7"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_context_client_metadata"
-require_relative "auth0/types/event_stream_cloud_event_context_client"
-require_relative "auth0/types/event_stream_cloud_event_context_connection"
-require_relative "auth0/types/event_stream_cloud_event_context_request_geo"
-require_relative "auth0/types/event_stream_cloud_event_context_request"
-require_relative "auth0/types/event_stream_cloud_event_context_tenant"
-require_relative "auth0/types/event_stream_cloud_event_context"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_data"
-require_relative "auth0/types/event_stream_cloud_event_spec_version_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_connection_created"
-require_relative "auth0/types/event_stream_cloud_event_connection_created_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options_attribute_map_attributes"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options_attribute_map_mapping_mode_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options_attribute_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options_connection_settings_pkce_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options_connection_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options_dpop_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options_federated_connections_access_tokens"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options_id_token_signed_response_algs_i_fcd928"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options_schema_version_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options_token_endpoint_auth_method_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options_token_endpoint_auth_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options_token_endpoint_jwtca_aud_format_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0options"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object0"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options_attribute_map_attributes"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options_attribute_map_mapping_mode_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options_attribute_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options_connection_settings_pkce_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options_connection_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options_dpop_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options_federated_connections_access_tokens"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options_id_token_signed_response_algs_i_8a1b49"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options_schema_version_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options_token_endpoint_auth_method_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options_token_endpoint_auth_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options_token_endpoint_jwtca_aud_format_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1options"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object1"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2options_assertion_decryption_settings_a_1d3ce5"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2options_assertion_decryption_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2options_digest_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2options_fields_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2options_idpinitiated_client_protocol_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2options_idpinitiated"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2options_protocol_binding_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2options_signature_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2options_subject"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2options"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object2"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object3authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object3connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object3metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object3options_assertion_decryption_settings_a_03ff04"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object3options_assertion_decryption_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object3options_digest_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object3options_idpinitiated_client_protocol_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object3options_idpinitiated"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object3options_protocol_binding_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object3options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object3options_signature_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object3options_subject"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object3options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object3options"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object3strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object3"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object4authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object4connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object4metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object4options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object4options_should_trust_email_verified_con_b74f01"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object4options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object4options"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object4strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object4"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object5authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object5connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object5metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object5options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object5options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object5options"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object5strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object5"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object6authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object6connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object6metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object6options_federated_connections_access_tokens"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object6options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object6options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object6options"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object6strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object6"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object7authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object7connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object7metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object7options_federated_connections_access_tokens"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object7options_identity_api_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object7options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object7options_should_trust_email_verified_con_0c40ad"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object7options_tenant_domain_one"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object7options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object7options_userid_attribute_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object7options_waad_protocol_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object7options"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object7strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object7"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_object"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_attribute_map_attributes"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_attribute_map_mapping_533431"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_attribute_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_connection_settings_pkce_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_connection_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_dpop_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_federated_connections_99d2fc"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_id_token_signed_respon_afcd9c"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_schema_version_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_token_endpoint_auth_me_d4334f"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_token_endpoint_auth_si_886bdc"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_token_endpoint_jwtca_a_81a873"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_attribute_map_attributes"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_attribute_map_mapping_03ff52"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_attribute_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_connection_settings_pkce_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_connection_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_dpop_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_federated_connections_a6044c"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_id_token_signed_respon_3d0fbe"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_schema_version_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_token_endpoint_auth_me_fa4f45"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_token_endpoint_auth_si_446720"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_token_endpoint_jwtca_a_aee889"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_assertion_decryption_s_1a1b52"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_assertion_decryption_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_digest_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_fields_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_idpinitiated_client_pr_d0ebd7"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_idpinitiated"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_protocol_binding_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_signature_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_subject"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_assertion_decryption_s_00dd72"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_assertion_decryption_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_digest_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_idpinitiated_client_pr_0204da"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_idpinitiated"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_protocol_binding_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_signature_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_subject"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4options_should_trust_email_ver_c8363d"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4options"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object5authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object5connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object5metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object5options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object5options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object5options"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object5strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object5"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6options_federated_connections_5f8dca"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6options"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options_federated_connections_cc55dd"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options_identity_api_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options_should_trust_email_ver_1d27e9"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options_tenant_domain_one"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options_userid_attribute_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options_waad_protocol_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_data"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted"
-require_relative "auth0/types/event_stream_cloud_event_connection_deleted_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options_attribute_map_attributes"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options_attribute_map_mapping_mode_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options_attribute_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options_connection_settings_pkce_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options_connection_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options_dpop_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options_federated_connections_access_tokens"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options_id_token_signed_response_algs_i_5fe7b1"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options_schema_version_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options_token_endpoint_auth_method_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options_token_endpoint_auth_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options_token_endpoint_jwtca_aud_format_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0options"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object0"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options_attribute_map_attributes"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options_attribute_map_mapping_mode_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options_attribute_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options_connection_settings_pkce_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options_connection_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options_dpop_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options_federated_connections_access_tokens"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options_id_token_signed_response_algs_i_d5434c"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options_schema_version_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options_token_endpoint_auth_method_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options_token_endpoint_auth_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options_token_endpoint_jwtca_aud_format_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1options"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object1"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2options_assertion_decryption_settings_a_715c3e"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2options_assertion_decryption_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2options_digest_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2options_fields_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2options_idpinitiated_client_protocol_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2options_idpinitiated"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2options_protocol_binding_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2options_signature_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2options_subject"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2options"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object2"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object3authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object3connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object3metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object3options_assertion_decryption_settings_a_f31c8e"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object3options_assertion_decryption_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object3options_digest_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object3options_idpinitiated_client_protocol_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object3options_idpinitiated"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object3options_protocol_binding_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object3options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object3options_signature_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object3options_subject"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object3options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object3options"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object3strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object3"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object4authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object4connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object4metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object4options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object4options_should_trust_email_verified_con_1c0d52"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object4options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object4options"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object4strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object4"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object5authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object5connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object5metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object5options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object5options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object5options"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object5strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object5"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object6authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object6connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object6metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object6options_federated_connections_access_tokens"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object6options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object6options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object6options"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object6strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object6"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object7authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object7connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object7metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object7options_federated_connections_access_tokens"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object7options_identity_api_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object7options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object7options_should_trust_email_verified_con_df9f65"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object7options_tenant_domain_one"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object7options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object7options_userid_attribute_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object7options_waad_protocol_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object7options"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object7strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object7"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_object"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_attribute_map_attributes"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_attribute_map_mapping_31acbb"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_attribute_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_connection_settings_pkce_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_connection_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_dpop_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_federated_connections_889dd5"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_id_token_signed_respon_06350c"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_schema_version_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_token_endpoint_auth_me_05004f"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_token_endpoint_auth_si_0c0ffb"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_token_endpoint_jwtca_a_cf56d6"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object0"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_attribute_map_attributes"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_attribute_map_mapping_ce25c1"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_attribute_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_connection_settings_pkce_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_connection_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_dpop_signing_alg_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_federated_connections_e29918"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_id_token_signed_respon_f66181"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_schema_version_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_token_endpoint_auth_me_e000bf"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_token_endpoint_auth_si_c9ce97"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_token_endpoint_jwtca_a_98134d"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object1"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_assertion_decryption_s_b729a0"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_assertion_decryption_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_digest_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_fields_map"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_idpinitiated_client_pr_f70bfd"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_idpinitiated"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_oidc_metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_protocol_binding_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_signature_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_subject"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object2"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object3authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object3connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object3metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_assertion_decryption_s_769b87"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_assertion_decryption_settings"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_digest_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_idpinitiated_client_pr_6a80bb"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_idpinitiated"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_protocol_binding_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_signature_algorithm_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_subject"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object3strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object3"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object4authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object4connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object4metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object4options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object4options_should_trust_email_ver_2159fb"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object4options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object4options"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object4strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object4"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object5authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object5connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object5metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object5options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object5options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object5options"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object5strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object5"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object6authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object6connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object6metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object6options_federated_connections_400535"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object6options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object6options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object6options"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object6strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object6"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object7authentication"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object7connected_accounts"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object7metadata"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options_federated_connections_23b107"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options_identity_api_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options_set_user_root_attributes_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options_should_trust_email_ver_0f5b08"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options_tenant_domain_one"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options_upstream_params"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options_userid_attribute_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options_waad_protocol_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object7strategy_enum"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object7"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_data"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated"
-require_relative "auth0/types/event_stream_cloud_event_connection_updated_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_error_code_enum"
-require_relative "auth0/types/event_stream_cloud_event_error_detail"
-require_relative "auth0/types/event_stream_cloud_event_error_message"
-require_relative "auth0/types/event_stream_cloud_event_error_message_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_created_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_created_object0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_created_object0"
-require_relative "auth0/types/event_stream_cloud_event_group_created_object1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_created_object1"
-require_relative "auth0/types/event_stream_cloud_event_group_created_object2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_created_object2"
-require_relative "auth0/types/event_stream_cloud_event_group_created_object"
-require_relative "auth0/types/event_stream_cloud_event_group_created_previous_object0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_created_previous_object0"
-require_relative "auth0/types/event_stream_cloud_event_group_created_previous_object1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_created_previous_object1"
-require_relative "auth0/types/event_stream_cloud_event_group_created_previous_object2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_created_previous_object2"
-require_relative "auth0/types/event_stream_cloud_event_group_created_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_group_created_data"
-require_relative "auth0/types/event_stream_cloud_event_group_created_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_group_created"
-require_relative "auth0/types/event_stream_cloud_event_group_created_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_object0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_object0"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_object1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_object1"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_object2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_object2"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_object"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_previous_object0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_previous_object0"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_previous_object1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_previous_object1"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_previous_object2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_previous_object2"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_data"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted"
-require_relative "auth0/types/event_stream_cloud_event_group_deleted_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_object_group0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_object_group0"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_object_group1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_object_group1"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_object_group2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_object_group2"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_object_group"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_object_member0member_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_object_member0"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_object_member1member_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_object_member1"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_object_member"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_object"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_previous_object_group0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_previous_object_group0"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_previous_object_group1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_previous_object_group1"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_previous_object_group2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_previous_object_group2"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_previous_object_group"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_previous_object_member0member_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_previous_object_member0"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_previous_object_member1member_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_previous_object_member1"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_previous_object_member"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_data"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added"
-require_relative "auth0/types/event_stream_cloud_event_group_member_added_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_object_group0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_object_group0"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_object_group1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_object_group1"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_object_group2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_object_group2"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_object_group"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_object_member0member_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_object_member0"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_object_member1member_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_object_member1"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_object_member"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_object"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_group0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_group0"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_group1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_group1"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_group2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_group2"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_group"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_member0member_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_member0"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_member1member_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_member1"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_member"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_data"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted"
-require_relative "auth0/types/event_stream_cloud_event_group_member_deleted_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_object_group0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_object_group0"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_object_group1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_object_group1"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_object_group2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_object_group2"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_object_group"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_object_role"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_object"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object_group0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object_group0"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object_group1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object_group1"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object_group2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object_group2"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object_group"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object_role"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_data"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned"
-require_relative "auth0/types/event_stream_cloud_event_group_role_assigned_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_object_group0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_object_group0"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_object_group1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_object_group1"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_object_group2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_object_group2"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_object_group"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_object_role"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_object"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object_group0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object_group0"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object_group1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object_group1"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object_group2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object_group2"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object_group"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object_role"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_data"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted"
-require_relative "auth0/types/event_stream_cloud_event_group_role_deleted_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_object0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_object0"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_object1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_object1"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_object2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_object2"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_object"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_previous_object0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_previous_object0"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_previous_object1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_previous_object1"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_previous_object2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_previous_object2"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_data"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_group_updated"
-require_relative "auth0/types/event_stream_cloud_event_group_updated_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_offset_only_message"
-require_relative "auth0/types/event_stream_cloud_event_offset_only_message_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_object_connection"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_object_organization_access_level0enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_object_organization_access_level1enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_object_organization_access_level2enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_object_organization_access_level3enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_object_organization_access_level"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_object"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_connection"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization_access_level0enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization_access_level1enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization_access_level2enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization_access_level3enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization_access_level"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_data"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_added_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_removed_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_removed_object_connection"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_removed_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_removed_object"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_removed_previous_object_connection"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_removed_previous_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_removed_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_removed_data"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_removed_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_removed"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_removed_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_object_connection"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization_access_level0enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization_access_level1enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization_access_level2enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization_access_level3enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization_access_level"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_object"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_connection"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization_access_level0enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization_access_level1enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization_access_level2enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization_access_level3enum"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization_access_level"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_data"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated"
-require_relative "auth0/types/event_stream_cloud_event_org_connection_updated_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_created_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_created_object_branding_colors"
-require_relative "auth0/types/event_stream_cloud_event_org_created_object_branding"
-require_relative "auth0/types/event_stream_cloud_event_org_created_object_metadata"
-require_relative "auth0/types/event_stream_cloud_event_org_created_object"
-require_relative "auth0/types/event_stream_cloud_event_org_created_previous_object_branding_colors"
-require_relative "auth0/types/event_stream_cloud_event_org_created_previous_object_branding"
-require_relative "auth0/types/event_stream_cloud_event_org_created_previous_object_metadata"
-require_relative "auth0/types/event_stream_cloud_event_org_created_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_org_created_data"
-require_relative "auth0/types/event_stream_cloud_event_org_created_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_org_created"
-require_relative "auth0/types/event_stream_cloud_event_org_created_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_deleted_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_deleted_object_metadata"
-require_relative "auth0/types/event_stream_cloud_event_org_deleted_object"
-require_relative "auth0/types/event_stream_cloud_event_org_deleted_previous_object_metadata"
-require_relative "auth0/types/event_stream_cloud_event_org_deleted_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_org_deleted_data"
-require_relative "auth0/types/event_stream_cloud_event_org_deleted_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_org_deleted"
-require_relative "auth0/types/event_stream_cloud_event_org_deleted_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_group0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_group0"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_group1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_group1"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_group2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_group2"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_group"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_role"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_object"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_group0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_group0"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_group1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_group1"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_group2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_group2"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_group"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_role"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_data"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_assigned_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_group0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_group0"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_group1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_group1"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_group2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_group2"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_group"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_role"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_object"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_group0type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_group0"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_group1type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_group1"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_group2type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_group2"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_group"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_role"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_data"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted"
-require_relative "auth0/types/event_stream_cloud_event_org_group_role_deleted_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_member_added_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_member_added_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_member_added_object_user"
-require_relative "auth0/types/event_stream_cloud_event_org_member_added_object"
-require_relative "auth0/types/event_stream_cloud_event_org_member_added_previous_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_member_added_previous_object_user"
-require_relative "auth0/types/event_stream_cloud_event_org_member_added_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_org_member_added_data"
-require_relative "auth0/types/event_stream_cloud_event_org_member_added_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_org_member_added"
-require_relative "auth0/types/event_stream_cloud_event_org_member_added_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_member_deleted_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_member_deleted_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_member_deleted_object_user"
-require_relative "auth0/types/event_stream_cloud_event_org_member_deleted_object"
-require_relative "auth0/types/event_stream_cloud_event_org_member_deleted_previous_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_member_deleted_previous_object_user"
-require_relative "auth0/types/event_stream_cloud_event_org_member_deleted_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_org_member_deleted_data"
-require_relative "auth0/types/event_stream_cloud_event_org_member_deleted_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_org_member_deleted"
-require_relative "auth0/types/event_stream_cloud_event_org_member_deleted_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_assigned_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_assigned_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_assigned_object_role"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_assigned_object_user"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_assigned_object"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_assigned_previous_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_assigned_previous_object_role"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_assigned_previous_object_user"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_assigned_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_assigned_data"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_assigned_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_assigned"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_assigned_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_deleted_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_deleted_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_deleted_object_role"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_deleted_object_user"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_deleted_object"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_deleted_previous_object_organization"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_deleted_previous_object_role"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_deleted_previous_object_user"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_deleted_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_deleted_data"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_deleted_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_deleted"
-require_relative "auth0/types/event_stream_cloud_event_org_member_role_deleted_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_updated_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_org_updated_object_branding_colors"
-require_relative "auth0/types/event_stream_cloud_event_org_updated_object_branding"
-require_relative "auth0/types/event_stream_cloud_event_org_updated_object_metadata"
-require_relative "auth0/types/event_stream_cloud_event_org_updated_object"
-require_relative "auth0/types/event_stream_cloud_event_org_updated_previous_object_branding_colors"
-require_relative "auth0/types/event_stream_cloud_event_org_updated_previous_object_branding"
-require_relative "auth0/types/event_stream_cloud_event_org_updated_previous_object_metadata"
-require_relative "auth0/types/event_stream_cloud_event_org_updated_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_org_updated_data"
-require_relative "auth0/types/event_stream_cloud_event_org_updated_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_org_updated"
-require_relative "auth0/types/event_stream_cloud_event_org_updated_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_app_metadata"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_custom_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_custom_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_custom_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_custom_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_custom"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_database_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_database_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_database_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_database_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_database"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_enterprise_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_enterprise_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_enterprise_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_enterprise_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_enterprise"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_passwordless_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_passwordless_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_passwordless_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_passwordless_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_passwordless"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_social_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_social_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_social_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_social_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item_social"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_identities_item"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object_user_metadata"
-require_relative "auth0/types/event_stream_cloud_event_user_created_object"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_app_metadata"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_custom_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_custom_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_custom_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_custom_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_custom"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_database_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_database_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_database_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_database_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_database"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_enterprise_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_enterprise_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_enterprise_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_enterprise_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_enterprise"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_passwordless_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_passwordless_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_passwordless_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_passwordless_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_passwordless"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_social_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_social_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_social_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_social_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_social"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object_user_metadata"
-require_relative "auth0/types/event_stream_cloud_event_user_created_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_user_created_data"
-require_relative "auth0/types/event_stream_cloud_event_user_created_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_user_created"
-require_relative "auth0/types/event_stream_cloud_event_user_created_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_app_metadata"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_custom_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_custom_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_custom_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_custom_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_custom"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_database_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_database_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_database_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_database_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_database"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_enterprise_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_enterprise_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_enterprise_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_enterprise_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_enterprise"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_passwordless_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_passwordless_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_passwordless_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_passwordless_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_passwordless"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_social_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_social_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_social_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_social_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_social"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object_user_metadata"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_object"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_app_metadata"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_custom_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_custom_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_custom_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_custom_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_custom"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_database_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_database_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_database_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_database_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_database"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_enterprise_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_enterprise_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_enterprise_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_enterprise_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_enterprise"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_passwordless_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_passwordless_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_passwordless_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_passwordless_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_passwordless"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_social_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_social_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_social_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_social_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_social"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object_user_metadata"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_data"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted"
-require_relative "auth0/types/event_stream_cloud_event_user_deleted_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_cloud_event_type_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_app_metadata"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_custom_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_custom_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_custom_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_custom_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_custom"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_database_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_database_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_database_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_database_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_database"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_enterprise_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_enterprise_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_enterprise_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_enterprise_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_enterprise"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_passwordless_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_passwordless_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_passwordless_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_passwordless_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_passwordless"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_social_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_social_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_social_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_social_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_social"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_identities_item"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object_user_metadata"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_object"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_app_metadata"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_custom_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_custom_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_custom_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_custom_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_custom"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_database_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_database_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_database_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_database_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_database"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_enterprise_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_enterprise_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_enterprise_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_enterprise_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_enterprise"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_passwordless_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_passwordless_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_passwordless_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_passwordless_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_passwordless"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_social_is_social_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_social_profile_data"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_social_provider_enum"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_social_user_id"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_social"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object_user_metadata"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_previous_object"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_data"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_cloud_event"
-require_relative "auth0/types/event_stream_cloud_event_user_updated"
-require_relative "auth0/types/event_stream_cloud_event_user_updated_type_enum"
-require_relative "auth0/types/event_stream_delivery"
-require_relative "auth0/types/event_stream_destination_patch"
-require_relative "auth0/types/event_stream_response_content"
-require_relative "auth0/types/event_stream_subscribe_events_event_type_enum"
-require_relative "auth0/types/event_stream_subscribe_events_event_type_param"
-require_relative "auth0/types/event_stream_subscribe_events_response_content"
-require_relative "auth0/types/event_stream_test_event_type_enum"
-require_relative "auth0/types/express_configuration_or_null"
-require_relative "auth0/types/fed_cm_login_google_patch"
-require_relative "auth0/types/fed_cm_login_patch"
-require_relative "auth0/types/flow_execution_debug"
-require_relative "auth0/types/flow_execution_summary"
-require_relative "auth0/types/flow_summary"
-require_relative "auth0/types/flows_vault_connection_summary"
-require_relative "auth0/types/forbidden_schema_error"
-require_relative "auth0/types/forbidden_schema"
-require_relative "auth0/types/form_ending_node_nullable"
-require_relative "auth0/types/form_languages_nullable"
-require_relative "auth0/types/form_messages_nullable"
-require_relative "auth0/types/form_node_list_nullable"
-require_relative "auth0/types/form_start_node_nullable"
-require_relative "auth0/types/form_style_nullable"
-require_relative "auth0/types/form_summary"
-require_relative "auth0/types/form_translations_nullable"
-require_relative "auth0/types/forms_request_parameters_hydrate_enum"
-require_relative "auth0/types/get_action_execution_response_content"
-require_relative "auth0/types/get_action_module_actions_response_content"
-require_relative "auth0/types/get_action_module_response_content"
-require_relative "auth0/types/get_action_module_version_response_content"
-require_relative "auth0/types/get_action_module_versions_response_content"
-require_relative "auth0/types/get_action_modules_response_content"
-require_relative "auth0/types/get_action_response_content"
-require_relative "auth0/types/get_action_version_response_content"
-require_relative "auth0/types/get_active_users_count_stats_response_content"
-require_relative "auth0/types/get_acul_response_content"
-require_relative "auth0/types/network_acl_key"
-require_relative "auth0/types/get_all_keys_network_acls_response_content"
-require_relative "auth0/types/get_attack_protection_captcha_response_content"
-require_relative "auth0/types/get_bot_detection_settings_response_content"
-require_relative "auth0/types/get_branding_default_theme_response_content"
-require_relative "auth0/types/get_branding_phone_provider_response_content"
-require_relative "auth0/types/get_branding_response_content"
-require_relative "auth0/types/get_branding_theme_response_content"
-require_relative "auth0/types/get_breached_password_detection_settings_response_content"
-require_relative "auth0/types/get_brute_force_settings_response_content"
-require_relative "auth0/types/get_client_credential_response_content"
-require_relative "auth0/types/get_client_grant_response_content"
-require_relative "auth0/types/get_client_response_content"
-require_relative "auth0/types/get_connection_enabled_clients_response_content"
-require_relative "auth0/types/get_connection_profile_response_content"
-require_relative "auth0/types/get_connection_profile_template_response_content"
-require_relative "auth0/types/get_connection_response_content"
-require_relative "auth0/types/get_custom_domain_response_content"
-require_relative "auth0/types/get_custom_signing_keys_response_content"
-require_relative "auth0/types/get_custom_texts_by_language_response_content"
-require_relative "auth0/types/get_default_canonical_domain_response_content"
-require_relative "auth0/types/get_default_custom_domain_response_content"
-require_relative "auth0/types/get_default_domain_response_content"
-require_relative "auth0/types/get_directory_provisioning_default_mapping_response_content"
-require_relative "auth0/types/get_directory_provisioning_response_content"
-require_relative "auth0/types/get_email_provider_response_content"
-require_relative "auth0/types/get_email_template_response_content"
-require_relative "auth0/types/get_encryption_key_response_content"
-require_relative "auth0/types/get_event_stream_delivery_history_response_content"
-require_relative "auth0/types/get_event_stream_response_content"
-require_relative "auth0/types/get_flow_execution_request_parameters_hydrate_enum"
-require_relative "auth0/types/get_flow_execution_response_content"
-require_relative "auth0/types/get_flow_request_parameters_hydrate_enum"
-require_relative "auth0/types/get_flow_response_content"
-require_relative "auth0/types/get_flows_vault_connection_response_content"
-require_relative "auth0/types/get_form_response_content"
-require_relative "auth0/types/group_member_type_enum"
-require_relative "auth0/types/group_type_enum"
-require_relative "auth0/types/group_member"
-require_relative "auth0/types/get_group_members_response_content"
-require_relative "auth0/types/get_group_response_content"
-require_relative "auth0/types/guardian_enrollment_date"
-require_relative "auth0/types/guardian_enrollment_status"
-require_relative "auth0/types/get_guardian_enrollment_response_content"
-require_relative "auth0/types/get_guardian_factor_duo_settings_response_content"
-require_relative "auth0/types/guardian_factor_phone_factor_message_type_enum"
-require_relative "auth0/types/get_guardian_factor_phone_message_types_response_content"
-require_relative "auth0/types/get_guardian_factor_phone_templates_response_content"
-require_relative "auth0/types/get_guardian_factor_sms_templates_response_content"
-require_relative "auth0/types/get_guardian_factors_provider_apns_response_content"
-require_relative "auth0/types/guardian_factors_provider_sms_provider_enum"
-require_relative "auth0/types/get_guardian_factors_provider_phone_response_content"
-require_relative "auth0/types/get_guardian_factors_provider_phone_twilio_response_content"
-require_relative "auth0/types/guardian_factors_provider_push_notification_provider_data_enum"
-require_relative "auth0/types/get_guardian_factors_provider_push_notification_response_content"
-require_relative "auth0/types/get_guardian_factors_provider_sms_response_content"
-require_relative "auth0/types/get_guardian_factors_provider_sms_twilio_response_content"
-require_relative "auth0/types/get_guardian_factors_provider_sns_response_content"
-require_relative "auth0/types/get_hook_response_content"
-require_relative "auth0/types/get_hook_secret_response_content"
-require_relative "auth0/types/get_job_summary"
-require_relative "auth0/types/get_job_response_content"
-require_relative "auth0/types/log_date_object"
-require_relative "auth0/types/log_date"
-require_relative "auth0/types/log_details"
-require_relative "auth0/types/log_location_info"
-require_relative "auth0/types/log_security_context"
-require_relative "auth0/types/get_log_response_content"
-require_relative "auth0/types/get_log_stream_response_content"
-require_relative "auth0/types/network_acl_match_connecting_ipv4cidr"
-require_relative "auth0/types/network_acl_match_connecting_ipv6cidr"
-require_relative "auth0/types/network_acl_match_ipv4cidr"
-require_relative "auth0/types/network_acl_match_ipv6cidr"
-require_relative "auth0/types/network_acl_action_allow_enum"
-require_relative "auth0/types/network_acl_action_block_enum"
-require_relative "auth0/types/network_acl_action_log_enum"
-require_relative "auth0/types/network_acl_action_redirect_enum"
-require_relative "auth0/types/network_acl_action"
-require_relative "auth0/types/network_acl_http_message_signature_key"
-require_relative "auth0/types/network_acl_http_message_signature_keys"
-require_relative "auth0/types/network_acl_http_message_signature"
-require_relative "auth0/types/network_acl_match"
-require_relative "auth0/types/network_acl_rule_match_all_enum"
-require_relative "auth0/types/network_acl_rule_scope_enum"
-require_relative "auth0/types/network_acl_rule"
-require_relative "auth0/types/get_network_acls_response_content"
-require_relative "auth0/types/get_organization_all_connection_response_content"
-require_relative "auth0/types/get_organization_by_name_response_content"
-require_relative "auth0/types/get_organization_client_response_content"
-require_relative "auth0/types/get_organization_connection_response_content"
-require_relative "auth0/types/get_organization_discovery_domain_by_name_response_content"
-require_relative "auth0/types/get_organization_discovery_domain_response_content"
-require_relative "auth0/types/get_organization_invitation_response_content"
-require_relative "auth0/types/get_organization_response_content"
-require_relative "auth0/types/get_partials_response_content"
-require_relative "auth0/types/phone_provider_protection_backoff_strategy_enum"
-require_relative "auth0/types/get_phone_provider_protection_response_content"
-require_relative "auth0/types/get_phone_template_response_content"
-require_relative "auth0/types/get_rate_limit_policy_response_content"
-require_relative "auth0/types/refresh_token_date_object"
-require_relative "auth0/types/refresh_token_date"
-require_relative "auth0/types/refresh_token_device"
-require_relative "auth0/types/refresh_token_metadata"
-require_relative "auth0/types/refresh_token_resource_server"
-require_relative "auth0/types/refresh_token_session_id"
-require_relative "auth0/types/get_refresh_token_response_content"
-require_relative "auth0/types/refresh_token_response_content"
-require_relative "auth0/types/get_refresh_tokens_paginated_response_content"
-require_relative "auth0/types/get_resource_server_response_content"
-require_relative "auth0/types/get_risk_assessments_settings_new_device_response_content"
-require_relative "auth0/types/get_risk_assessments_settings_response_content"
-require_relative "auth0/types/get_role_response_content"
-require_relative "auth0/types/get_rule_response_content"
-require_relative "auth0/types/get_scim_configuration_default_mapping_response_content"
-require_relative "auth0/types/get_scim_configuration_response_content"
-require_relative "auth0/types/scim_token_item"
-require_relative "auth0/types/get_scim_tokens_response_content"
-require_relative "auth0/types/get_self_service_profile_response_content"
-require_relative "auth0/types/session_actor_metadata"
-require_relative "auth0/types/session_date"
-require_relative "auth0/types/session_authentication_signal"
-require_relative "auth0/types/session_authentication_signals"
-require_relative "auth0/types/session_client_metadata"
-require_relative "auth0/types/session_cookie_metadata_mode_enum"
-require_relative "auth0/types/session_cookie_metadata"
-require_relative "auth0/types/session_ip"
-require_relative "auth0/types/session_device_metadata"
-require_relative "auth0/types/session_metadata"
-require_relative "auth0/types/get_session_response_content"
-require_relative "auth0/types/universal_login_experience_enum"
-require_relative "auth0/types/get_settings_response_content"
-require_relative "auth0/types/signing_keys_date"
-require_relative "auth0/types/get_signing_keys_response_content"
-require_relative "auth0/types/get_supplemental_signals_response_content"
-require_relative "auth0/types/suspicious_ip_throttling_allowlist_item"
-require_relative "auth0/types/suspicious_ip_throttling_allowlist"
-require_relative "auth0/types/suspicious_ip_throttling_pre_custom_token_exchange_stage"
-require_relative "auth0/types/suspicious_ip_throttling_pre_login_stage"
-require_relative "auth0/types/suspicious_ip_throttling_pre_user_registration_stage"
-require_relative "auth0/types/suspicious_ip_throttling_shields_enum"
-require_relative "auth0/types/suspicious_ip_throttling_stage"
-require_relative "auth0/types/get_suspicious_ip_throttling_settings_response_content"
-require_relative "auth0/types/session_cookie_mode_enum"
-require_relative "auth0/types/session_cookie_schema"
-require_relative "auth0/types/supported_locales"
-require_relative "auth0/types/tenant_oidc_logout_settings"
-require_relative "auth0/types/tenant_settings_country_codes_mode_response"
-require_relative "auth0/types/tenant_settings_country_codes_response"
-require_relative "auth0/types/tenant_settings_device_flow_charset"
-require_relative "auth0/types/tenant_settings_device_flow"
-require_relative "auth0/types/tenant_settings_dynamic_client_registration_security_mode"
-require_relative "auth0/types/tenant_settings_error_page"
-require_relative "auth0/types/tenant_settings_flags"
-require_relative "auth0/types/tenant_settings_guardian_page"
-require_relative "auth0/types/tenant_settings_mtls"
-require_relative "auth0/types/xss_protection_mode"
-require_relative "auth0/types/xss_protection_config"
-require_relative "auth0/types/tenant_settings_nullable_security_headers"
-require_relative "auth0/types/tenant_settings_password_page"
-require_relative "auth0/types/tenant_settings_resource_parameter_profile"
-require_relative "auth0/types/tenant_settings_sessions"
-require_relative "auth0/types/get_tenant_settings_response_content"
-require_relative "auth0/types/get_token_exchange_profile_response_content"
-require_relative "auth0/types/get_universal_login_template"
-require_relative "auth0/types/get_universal_login_template_response_content"
-require_relative "auth0/types/get_user_attribute_profile_response_content"
-require_relative "auth0/types/user_attribute_profile_template"
-require_relative "auth0/types/get_user_attribute_profile_template_response_content"
-require_relative "auth0/types/get_user_authentication_method_response_content"
-require_relative "auth0/types/group"
-require_relative "auth0/types/user_groups_response_schema"
-require_relative "auth0/types/get_user_groups_paginated_response_content"
-require_relative "auth0/types/get_user_response_content"
-require_relative "auth0/types/get_verifiable_credential_template_response_content"
-require_relative "auth0/types/guardian_enrollment_factor_enum"
-require_relative "auth0/types/guardian_factor_name_enum"
-require_relative "auth0/types/guardian_factor_settings"
-require_relative "auth0/types/guardian_factor"
-require_relative "auth0/types/hook"
-require_relative "auth0/types/hook_trigger_id_enum"
-require_relative "auth0/types/identity_provider_enum"
-require_relative "auth0/types/identity"
-require_relative "auth0/types/import_encryption_key_response_content"
-require_relative "auth0/types/list_action_bindings_paginated_response_content"
-require_relative "auth0/types/list_action_triggers_response_content"
-require_relative "auth0/types/list_action_versions_paginated_response_content"
-require_relative "auth0/types/list_actions_paginated_response_content"
-require_relative "auth0/types/list_aculs_response_content_item"
-require_relative "auth0/types/list_aculs_offset_paginated_response_content"
-require_relative "auth0/types/list_agents_response_content"
-require_relative "auth0/types/phone_provider_schema_masked"
-require_relative "auth0/types/list_branding_phone_providers_response_content"
-require_relative "auth0/types/list_client_connections_response_content"
-require_relative "auth0/types/organization"
-require_relative "auth0/types/list_client_grant_organizations_paginated_response_content"
-require_relative "auth0/types/list_client_grant_paginated_response_content"
-require_relative "auth0/types/list_clients_offset_paginated_response_content"
-require_relative "auth0/types/list_connection_profile_template_response_content"
-require_relative "auth0/types/list_connection_profiles_paginated_response_content"
-require_relative "auth0/types/list_connections_checkpoint_paginated_response_content"
-require_relative "auth0/types/list_custom_domains_response_content"
-require_relative "auth0/types/list_device_credentials_offset_paginated_response_content"
-require_relative "auth0/types/list_directory_provisionings_response_content"
-require_relative "auth0/types/list_encryption_key_offset_paginated_response_content"
-require_relative "auth0/types/list_event_stream_deliveries_response_content"
-require_relative "auth0/types/list_event_streams_response_content"
-require_relative "auth0/types/list_flow_executions_paginated_response_content"
-require_relative "auth0/types/list_flows_offset_paginated_response_content"
-require_relative "auth0/types/list_flows_request_parameters_hydrate_enum"
-require_relative "auth0/types/list_flows_vault_connections_offset_paginated_response_content"
-require_relative "auth0/types/list_forms_offset_paginated_response_content"
-require_relative "auth0/types/role"
-require_relative "auth0/types/list_group_roles_response_content"
-require_relative "auth0/types/list_groups_paginated_response_content"
-require_relative "auth0/types/mfa_policy_enum"
-require_relative "auth0/types/list_guardian_policies_response_content"
-require_relative "auth0/types/list_hooks_offset_paginated_response_content"
-require_relative "auth0/types/log"
-require_relative "auth0/types/list_log_offset_paginated_response_content"
-require_relative "auth0/types/network_acls_response_content"
-require_relative "auth0/types/list_network_acls_offset_paginated_response_content"
-require_relative "auth0/types/organization_all_connection_post"
-require_relative "auth0/types/list_organization_all_connections_offset_paginated_response_content"
-require_relative "auth0/types/organization_client_grant"
-require_relative "auth0/types/list_organization_client_grants_offset_paginated_response_content"
-require_relative "auth0/types/list_organization_clients_response_content"
-require_relative "auth0/types/organization_connection"
-require_relative "auth0/types/list_organization_connections_offset_paginated_response_content"
-require_relative "auth0/types/organization_discovery_domain"
-require_relative "auth0/types/list_organization_discovery_domains_response_content"
-require_relative "auth0/types/list_organization_group_roles_response_content"
-require_relative "auth0/types/list_organization_groups_response_content"
-require_relative "auth0/types/organization_invitation"
-require_relative "auth0/types/list_organization_invitations_offset_paginated_response_content"
-require_relative "auth0/types/organization_member_effective_role_source"
-require_relative "auth0/types/organization_member_effective_role"
-require_relative "auth0/types/list_organization_member_effective_roles_response_content"
-require_relative "auth0/types/list_organization_member_role_source_groups_response_content"
-require_relative "auth0/types/list_organization_member_roles_offset_paginated_response_content"
-require_relative "auth0/types/organization_member_role"
-require_relative "auth0/types/organization_member"
-require_relative "auth0/types/list_organization_members_paginated_response_content"
-require_relative "auth0/types/role_group"
-require_relative "auth0/types/list_organization_role_groups_response_content"
-require_relative "auth0/types/role_member"
-require_relative "auth0/types/list_organization_role_members_response_content"
-require_relative "auth0/types/organization_deletion_behavior_enum"
-require_relative "auth0/types/organization_template_allowed_strategy_enum"
-require_relative "auth0/types/organization_template_role_visibility_enum"
-require_relative "auth0/types/organization_template_role_visibility_override"
-require_relative "auth0/types/organization_template_role_visibility_policy"
-require_relative "auth0/types/organization_template_use_for_organization_discovery"
-require_relative "auth0/types/organization_template"
-require_relative "auth0/types/list_organization_templates_paginated_response_content"
-require_relative "auth0/types/list_organizations_paginated_response_content"
-require_relative "auth0/types/phone_template"
-require_relative "auth0/types/list_phone_templates_response_content"
-require_relative "auth0/types/rate_limit_policy"
-require_relative "auth0/types/list_rate_limit_policies_paginated_response_content"
-require_relative "auth0/types/list_refresh_tokens_paginated_response_content"
-require_relative "auth0/types/resource_server"
-require_relative "auth0/types/list_resource_server_offset_paginated_response_content"
-require_relative "auth0/types/list_role_groups_response_content"
-require_relative "auth0/types/permissions_response_payload"
-require_relative "auth0/types/list_role_permissions_offset_paginated_response_content"
-require_relative "auth0/types/role_user"
-require_relative "auth0/types/list_role_users_paginated_response_content"
-require_relative "auth0/types/list_roles_offset_paginated_response_content"
-require_relative "auth0/types/rule"
-require_relative "auth0/types/list_rules_offset_paginated_response_content"
-require_relative "auth0/types/scim_configuration"
-require_relative "auth0/types/list_scim_configurations_response_content"
-require_relative "auth0/types/list_self_service_profile_custom_text_response_content"
-require_relative "auth0/types/self_service_profile"
-require_relative "auth0/types/list_self_service_profiles_paginated_response_content"
-require_relative "auth0/types/synchronized_group_payload"
-require_relative "auth0/types/list_synchronized_groups_response_content"
-require_relative "auth0/types/organization_template_assigned_organization"
-require_relative "auth0/types/list_template_organizations_paginated_response_content"
-require_relative "auth0/types/token_exchange_profile_response_content"
-require_relative "auth0/types/list_token_exchange_profile_response_content"
-require_relative "auth0/types/user_attribute_profile_template_item"
-require_relative "auth0/types/list_user_attribute_profile_template_response_content"
-require_relative "auth0/types/user_attribute_profile"
-require_relative "auth0/types/list_user_attribute_profiles_paginated_response_content"
-require_relative "auth0/types/user_authentication_method"
-require_relative "auth0/types/list_user_authentication_methods_offset_paginated_response_content"
-require_relative "auth0/types/user_block_identifier"
-require_relative "auth0/types/list_user_blocks_by_identifier_response_content"
-require_relative "auth0/types/list_user_blocks_response_content"
-require_relative "auth0/types/list_user_connected_accounts_response_content"
-require_relative "auth0/types/user_effective_permission_role_source_enum"
-require_relative "auth0/types/user_effective_permission_role_source_response_content"
-require_relative "auth0/types/list_user_effective_permission_role_sources_response_content"
-require_relative "auth0/types/user_effective_permission_source_enum"
-require_relative "auth0/types/user_effective_permission_response_content"
-require_relative "auth0/types/list_user_effective_permissions_response_content"
-require_relative "auth0/types/user_effective_role_source"
-require_relative "auth0/types/user_effective_role"
-require_relative "auth0/types/list_user_effective_roles_response_content"
-require_relative "auth0/types/user_grant"
-require_relative "auth0/types/list_user_grants_offset_paginated_response_content"
-require_relative "auth0/types/list_user_organizations_offset_paginated_response_content"
-require_relative "auth0/types/user_permission_schema"
-require_relative "auth0/types/list_user_permissions_offset_paginated_response_content"
-require_relative "auth0/types/list_user_role_source_groups_response_content"
-require_relative "auth0/types/list_user_roles_offset_paginated_response_content"
-require_relative "auth0/types/session_response_content"
-require_relative "auth0/types/list_user_sessions_paginated_response_content"
-require_relative "auth0/types/user_response_schema"
-require_relative "auth0/types/list_users_offset_paginated_response_content"
-require_relative "auth0/types/verifiable_credential_template_response"
-require_relative "auth0/types/list_verifiable_credential_templates_paginated_response_content"
-require_relative "auth0/types/log_stream_mixpanel_sink_patch"
-require_relative "auth0/types/log_stream_response_schema"
-require_relative "auth0/types/log_stream_segment_sink"
-require_relative "auth0/types/log_stream_sink_patch"
-require_relative "auth0/types/native_social_login_apple_patch"
-require_relative "auth0/types/native_social_login_facebook_patch"
-require_relative "auth0/types/native_social_login_google_patch"
-require_relative "auth0/types/native_social_login_patch"
-require_relative "auth0/types/not_found_schema_error"
-require_relative "auth0/types/not_found_schema"
-require_relative "auth0/types/organization_access_level_enum_with_null"
-require_relative "auth0/types/partial_groups_enum"
-require_relative "auth0/types/partial_phone_template_content"
-require_relative "auth0/types/patch_client_credential_response_content"
-require_relative "auth0/types/patch_phone_provider_protection_response_content"
-require_relative "auth0/types/patch_rate_limit_policy_configuration_request_content_zero_action"
-require_relative "auth0/types/patch_rate_limit_policy_configuration_request_content_zero"
-require_relative "auth0/types/patch_rate_limit_policy_configuration_request_content_one_action"
-require_relative "auth0/types/patch_rate_limit_policy_configuration_request_content_one"
-require_relative "auth0/types/patch_rate_limit_policy_configuration_request_content_action_action"
-require_relative "auth0/types/patch_rate_limit_policy_configuration_request_content_action"
-require_relative "auth0/types/patch_rate_limit_policy_configuration_request_content"
-require_relative "auth0/types/patch_supplemental_signals_response_content"
-require_relative "auth0/types/permission_request_payload"
-require_relative "auth0/types/twilio_provider_credentials"
-require_relative "auth0/types/phone_provider_credentials"
-require_relative "auth0/types/phone_provider_delivery_method_enum"
-require_relative "auth0/types/post_client_credential_response_content"
-require_relative "auth0/types/post_connection_keys_alg_enum"
-require_relative "auth0/types/post_connection_keys_request_content"
-require_relative "auth0/types/post_connections_keys_response_content_item"
-require_relative "auth0/types/post_connections_keys_response_content"
-require_relative "auth0/types/preview_cimd_metadata_response_content"
-require_relative "auth0/types/prompt_language_enum"
-require_relative "auth0/types/regenerate_users_recovery_code_response_content"
-require_relative "auth0/types/register_cimd_client_response_content"
-require_relative "auth0/types/reset_phone_template_request_content"
-require_relative "auth0/types/reset_phone_template_response_content"
-require_relative "auth0/types/resource_server_token_dialect_schema_enum"
-require_relative "auth0/types/resource_server_verification_key_pem_certificate"
-require_relative "auth0/types/revoked_signing_keys_response_content"
-require_relative "auth0/types/rollback_action_module_response_content"
-require_relative "auth0/types/rotate_client_secret_response_content"
-require_relative "auth0/types/rotate_connection_keys_signing_alg_enum"
-require_relative "auth0/types/rotate_connection_keys_request_content"
-require_relative "auth0/types/rotate_connections_keys_response_content"
-require_relative "auth0/types/rotate_signing_keys_response_content"
-require_relative "auth0/types/rules_config"
-require_relative "auth0/types/search_engine_versions_enum"
-require_relative "auth0/types/self_service_profile_branding"
-require_relative "auth0/types/self_service_profile_custom_text_language_enum"
-require_relative "auth0/types/self_service_profile_custom_text_page_enum"
-require_relative "auth0/types/self_service_profile_description"
-require_relative "auth0/types/self_service_profile_sso_ticket_idp_initiated_client_protocol_enum"
-require_relative "auth0/types/self_service_profile_sso_ticket_idp_initiated_options"
-require_relative "auth0/types/self_service_profile_sso_ticket_connection_options"
-require_relative "auth0/types/self_service_profile_sso_ticket_connection_config"
-require_relative "auth0/types/self_service_profile_sso_ticket_domain_verification_enum"
-require_relative "auth0/types/self_service_profile_sso_ticket_domain_aliases_config"
-require_relative "auth0/types/self_service_profile_sso_ticket_enabled_features"
-require_relative "auth0/types/self_service_profile_sso_ticket_enabled_organization"
-require_relative "auth0/types/self_service_profile_sso_ticket_google_workspace_config"
-require_relative "auth0/types/self_service_profile_sso_ticket_provisioning_scope_enum"
-require_relative "auth0/types/self_service_profile_sso_ticket_provisioning_config"
-require_relative "auth0/types/self_service_profile_user_attributes"
-require_relative "auth0/types/session_actor_claim_value"
-require_relative "auth0/types/set_custom_signing_keys_response_content"
-require_relative "auth0/types/set_email_template_response_content"
-require_relative "auth0/types/set_guardian_factor_duo_settings_response_content"
-require_relative "auth0/types/set_guardian_factor_phone_message_types_response_content"
-require_relative "auth0/types/set_guardian_factor_phone_templates_response_content"
-require_relative "auth0/types/set_guardian_factor_response_content"
-require_relative "auth0/types/set_guardian_factor_sms_templates_response_content"
-require_relative "auth0/types/set_guardian_factors_provider_phone_response_content"
-require_relative "auth0/types/set_guardian_factors_provider_phone_twilio_response_content"
-require_relative "auth0/types/set_guardian_factors_provider_push_notification_apns_response_content"
-require_relative "auth0/types/set_guardian_factors_provider_push_notification_fcm_response_content"
-require_relative "auth0/types/set_guardian_factors_provider_push_notification_fcmv1response_content"
-require_relative "auth0/types/set_guardian_factors_provider_push_notification_response_content"
-require_relative "auth0/types/set_guardian_factors_provider_push_notification_sns_response_content"
-require_relative "auth0/types/set_guardian_factors_provider_sms_response_content"
-require_relative "auth0/types/set_guardian_factors_provider_sms_twilio_response_content"
-require_relative "auth0/types/set_guardian_policies_request_content"
-require_relative "auth0/types/set_guardian_policies_response_content"
-require_relative "auth0/types/set_network_acls_response_content"
-require_relative "auth0/types/set_partials_request_content"
-require_relative "auth0/types/set_rules_config_response_content"
-require_relative "auth0/types/set_self_service_profile_custom_text_request_content"
-require_relative "auth0/types/set_self_service_profile_custom_text_response_content"
-require_relative "auth0/types/set_user_authentication_method_response_content"
-require_relative "auth0/types/set_user_authentication_methods"
-require_relative "auth0/types/set_user_authentication_methods_request_content"
-require_relative "auth0/types/sets_custom_texts_by_language_request_content"
-require_relative "auth0/types/signing_keys"
-require_relative "auth0/types/synchronized_group_selection_id"
-require_relative "auth0/types/tenant_settings_country_codes_mode"
-require_relative "auth0/types/tenant_settings_country_codes"
-require_relative "auth0/types/tenant_settings_supported_locales_enum"
-require_relative "auth0/types/test_action_payload"
-require_relative "auth0/types/test_action_result_payload"
-require_relative "auth0/types/test_action_response_content"
-require_relative "auth0/types/test_custom_domain_response_content"
-require_relative "auth0/types/test_event_data_content"
-require_relative "auth0/types/third_party_client_access_config"
-require_relative "auth0/types/too_many_requests_schema_error"
-require_relative "auth0/types/too_many_requests_schema"
-require_relative "auth0/types/unauthorized_schema_error"
-require_relative "auth0/types/unauthorized_schema"
-require_relative "auth0/types/update_action_bindings_response_content"
-require_relative "auth0/types/update_action_module_response_content"
-require_relative "auth0/types/update_action_response_content"
-require_relative "auth0/types/update_acul_response_content"
-require_relative "auth0/types/update_attack_protection_captcha_response_content"
-require_relative "auth0/types/update_bot_detection_settings_response_content"
-require_relative "auth0/types/update_branding_page_background"
-require_relative "auth0/types/update_branding_colors"
-require_relative "auth0/types/update_branding_font"
-require_relative "auth0/types/update_branding_phone_provider_response_content"
-require_relative "auth0/types/update_branding_response_content"
-require_relative "auth0/types/update_branding_theme_response_content"
-require_relative "auth0/types/update_breached_password_detection_settings_response_content"
-require_relative "auth0/types/update_brute_force_settings_response_content"
-require_relative "auth0/types/update_client_grant_response_content"
-require_relative "auth0/types/update_client_response_content"
-require_relative "auth0/types/update_connection_options"
-require_relative "auth0/types/update_connection_profile_response_content"
-require_relative "auth0/types/update_connection_request_content_ad"
-require_relative "auth0/types/update_connection_request_content_adfs"
-require_relative "auth0/types/update_connection_request_content_amazon"
-require_relative "auth0/types/update_connection_request_content_apple"
-require_relative "auth0/types/update_connection_request_content_auth0"
-require_relative "auth0/types/update_connection_request_content_auth0oidc"
-require_relative "auth0/types/update_connection_request_content_azure_ad"
-require_relative "auth0/types/update_connection_request_content_baidu"
-require_relative "auth0/types/update_connection_request_content_bitbucket"
-require_relative "auth0/types/update_connection_request_content_bitly"
-require_relative "auth0/types/update_connection_request_content_box"
-require_relative "auth0/types/update_connection_request_content_custom"
-require_relative "auth0/types/update_connection_request_content_daccount"
-require_relative "auth0/types/update_connection_request_content_dropbox"
-require_relative "auth0/types/update_connection_request_content_dwolla"
-require_relative "auth0/types/update_connection_request_content_email"
-require_relative "auth0/types/update_connection_request_content_evernote"
-require_relative "auth0/types/update_connection_request_content_evernote_sandbox"
-require_relative "auth0/types/update_connection_request_content_exact"
-require_relative "auth0/types/update_connection_request_content_facebook"
-require_relative "auth0/types/update_connection_request_content_fitbit"
-require_relative "auth0/types/update_connection_request_content_git_hub"
-require_relative "auth0/types/update_connection_request_content_google_apps"
-require_relative "auth0/types/update_connection_request_content_google_o_auth2"
-require_relative "auth0/types/update_connection_request_content_ip"
-require_relative "auth0/types/update_connection_request_content_instagram"
-require_relative "auth0/types/update_connection_request_content_line"
-require_relative "auth0/types/update_connection_request_content_linkedin"
-require_relative "auth0/types/update_connection_request_content_o_auth1"
-require_relative "auth0/types/update_connection_request_content_o_auth2"
-require_relative "auth0/types/update_connection_request_content_oidc"
-require_relative "auth0/types/update_connection_request_content_office365"
-require_relative "auth0/types/update_connection_request_content_okta"
-require_relative "auth0/types/update_connection_request_content_paypal"
-require_relative "auth0/types/update_connection_request_content_paypal_sandbox"
-require_relative "auth0/types/update_connection_request_content_ping_federate"
-require_relative "auth0/types/update_connection_request_content_planning_center"
-require_relative "auth0/types/update_connection_request_content_saml"
-require_relative "auth0/types/update_connection_request_content_sms"
-require_relative "auth0/types/update_connection_request_content_salesforce"
-require_relative "auth0/types/update_connection_request_content_salesforce_community"
-require_relative "auth0/types/update_connection_request_content_salesforce_sandbox"
-require_relative "auth0/types/update_connection_request_content_sharepoint"
-require_relative "auth0/types/update_connection_request_content_shop"
-require_relative "auth0/types/update_connection_request_content_shopify"
-require_relative "auth0/types/update_connection_request_content_soundcloud"
-require_relative "auth0/types/update_connection_request_content_thirty_seven_signals"
-require_relative "auth0/types/update_connection_request_content_twitter"
-require_relative "auth0/types/update_connection_request_content_untappd"
-require_relative "auth0/types/update_connection_request_content_vkontakte"
-require_relative "auth0/types/update_connection_request_content_weibo"
-require_relative "auth0/types/update_connection_request_content_windows_live"
-require_relative "auth0/types/update_connection_request_content_wordpress"
-require_relative "auth0/types/update_connection_request_content_yahoo"
-require_relative "auth0/types/update_connection_request_content_yandex"
-require_relative "auth0/types/update_connection_response_content"
-require_relative "auth0/types/update_cross_app_access_resource_app"
-require_relative "auth0/types/update_custom_domain_response_content"
-require_relative "auth0/types/update_default_canonical_domain_response_content"
-require_relative "auth0/types/update_default_custom_domain_response_content"
-require_relative "auth0/types/update_default_domain_response_content"
-require_relative "auth0/types/update_directory_provisioning_request_content"
-require_relative "auth0/types/update_directory_provisioning_response_content"
-require_relative "auth0/types/update_email_provider_response_content"
-require_relative "auth0/types/update_email_template_response_content"
-require_relative "auth0/types/update_enabled_client_connections_request_content_item"
-require_relative "auth0/types/update_enabled_client_connections_request_content"
-require_relative "auth0/types/update_event_stream_response_content"
-require_relative "auth0/types/update_flow_response_content"
-require_relative "auth0/types/update_flows_vault_connection_response_content"
-require_relative "auth0/types/update_flows_vault_connection_setup"
-require_relative "auth0/types/update_form_response_content"
-require_relative "auth0/types/update_guardian_factor_duo_settings_response_content"
-require_relative "auth0/types/update_guardian_factors_provider_push_notification_apns_response_content"
-require_relative "auth0/types/update_guardian_factors_provider_push_notification_fcm_response_content"
-require_relative "auth0/types/update_guardian_factors_provider_push_notification_fcmv1response_content"
-require_relative "auth0/types/update_guardian_factors_provider_push_notification_sns_response_content"
-require_relative "auth0/types/update_hook_response_content"
-require_relative "auth0/types/update_hook_secret_request_content"
-require_relative "auth0/types/update_identity_assertion_authorization_grant"
-require_relative "auth0/types/update_log_stream_response_content"
-require_relative "auth0/types/update_network_acl_response_content"
-require_relative "auth0/types/update_organization_all_connection_response_content"
-require_relative "auth0/types/update_organization_client_response_content"
-require_relative "auth0/types/update_organization_connection_response_content"
-require_relative "auth0/types/update_organization_discovery_domain_response_content"
-require_relative "auth0/types/update_organization_response_content"
-require_relative "auth0/types/update_phone_template_response_content"
-require_relative "auth0/types/update_rate_limit_policy_response_content"
-require_relative "auth0/types/update_refresh_token_response_content"
-require_relative "auth0/types/update_resource_server_response_content"
-require_relative "auth0/types/update_risk_assessments_settings_new_device_response_content"
-require_relative "auth0/types/update_risk_assessments_settings_response_content"
-require_relative "auth0/types/update_role_response_content"
-require_relative "auth0/types/update_rule_response_content"
-require_relative "auth0/types/update_scim_configuration_response_content"
-require_relative "auth0/types/update_self_service_profile_response_content"
-require_relative "auth0/types/update_session_response_content"
-require_relative "auth0/types/update_settings_response_content"
-require_relative "auth0/types/update_suspicious_ip_throttling_settings_response_content"
-require_relative "auth0/types/update_tenant_settings_response_content"
-require_relative "auth0/types/update_token_quota"
-require_relative "auth0/types/update_universal_login_template_request_content_template"
-require_relative "auth0/types/update_universal_login_template_request_content"
-require_relative "auth0/types/update_user_attribute_profile_response_content"
-require_relative "auth0/types/update_user_authentication_method_response_content"
-require_relative "auth0/types/update_user_response_content"
-require_relative "auth0/types/update_verifiable_credential_template_response_content"
-require_relative "auth0/types/user_attribute_profile_patch_user_id"
-require_relative "auth0/types/user_enrollment_auth_method_enum"
-require_relative "auth0/types/user_enrollment_status_enum"
-require_relative "auth0/types/user_identity"
-require_relative "auth0/types/user_list_log_offset_paginated_response_content"
-require_relative "auth0/types/user_multifactor_provider_enum"
-require_relative "auth0/types/users_enrollment"
-require_relative "auth0/types/verify_custom_domain_response_content"
-require_relative "auth0/types/verify_email_ticket_response_content"
+require_relative "auth0/errors/connection_error"
 require_relative "auth0/client"
 require_relative "auth0/actions/client"
 require_relative "auth0/actions/types/list_actions_request_parameters"
@@ -3809,12 +54,18 @@ require_relative "auth0/branding/types/update_branding_request_content"
 require_relative "auth0/client_grants/client"
 require_relative "auth0/client_grants/types/list_client_grants_request_parameters"
 require_relative "auth0/client_grants/types/create_client_grant_request_content"
+require_relative "auth0/client_grants/types/search_client_grants_request_parameters"
 require_relative "auth0/client_grants/types/update_client_grant_request_content"
+require_relative "auth0/client_profiles/client"
+require_relative "auth0/client_profiles/types/list_client_profiles_request_parameters"
+require_relative "auth0/client_profiles/types/create_client_profile_request_content"
+require_relative "auth0/client_profiles/types/update_client_profile_request_content"
 require_relative "auth0/clients/client"
 require_relative "auth0/clients/types/list_clients_request_parameters"
 require_relative "auth0/clients/types/create_client_request_content"
 require_relative "auth0/clients/types/preview_cimd_metadata_request_content"
 require_relative "auth0/clients/types/register_cimd_client_request_content"
+require_relative "auth0/clients/types/search_clients_request_parameters"
 require_relative "auth0/clients/types/get_client_request_parameters"
 require_relative "auth0/clients/types/update_client_request_content"
 require_relative "auth0/connection_profiles/client"
@@ -3859,6 +110,8 @@ require_relative "auth0/user_grants/types/list_user_grants_request_parameters"
 require_relative "auth0/user_grants/types/delete_user_grant_by_user_id_request_parameters"
 require_relative "auth0/groups/client"
 require_relative "auth0/groups/types/list_groups_request_parameters"
+require_relative "auth0/guardian/client"
+require_relative "auth0/guardian/types/set_guardian_settings_request_content"
 require_relative "auth0/hooks/client"
 require_relative "auth0/hooks/types/list_hooks_request_parameters"
 require_relative "auth0/hooks/types/create_hook_request_content"
@@ -3874,15 +127,14 @@ require_relative "auth0/network_acls/types/list_network_acls_request_parameters"
 require_relative "auth0/network_acls/types/create_network_acl_request_content"
 require_relative "auth0/network_acls/types/set_network_acl_request_content"
 require_relative "auth0/network_acls/types/update_network_acl_request_content"
-require_relative "auth0/organization_templates/client"
-require_relative "auth0/organization_templates/types/list_organization_templates_request_parameters"
-require_relative "auth0/organization_templates/types/create_organization_template_request_content"
-require_relative "auth0/organization_templates/types/update_organization_template_request_content"
-require_relative "auth0/organization_templates/types/list_template_organizations_request_parameters"
 require_relative "auth0/organizations/client"
 require_relative "auth0/organizations/types/list_organizations_request_parameters"
 require_relative "auth0/organizations/types/create_organization_request_content"
+require_relative "auth0/organizations/types/search_organizations_request_parameters"
 require_relative "auth0/organizations/types/update_organization_request_content"
+require_relative "auth0/portals/client"
+require_relative "auth0/portals/types/create_portal_request_content"
+require_relative "auth0/portals/types/update_portal_request_content"
 require_relative "auth0/prompts/client"
 require_relative "auth0/prompts/types/update_settings_request_content"
 require_relative "auth0/rate_limit_policies/client"
@@ -3896,6 +148,7 @@ require_relative "auth0/refresh_tokens/types/update_refresh_token_request_conten
 require_relative "auth0/resource_servers/client"
 require_relative "auth0/resource_servers/types/list_resource_server_request_parameters"
 require_relative "auth0/resource_servers/types/create_resource_server_request_content"
+require_relative "auth0/resource_servers/types/search_resource_servers_request_parameters"
 require_relative "auth0/resource_servers/types/get_resource_server_request_parameters"
 require_relative "auth0/resource_servers/types/update_resource_server_request_content"
 require_relative "auth0/roles/client"
@@ -4019,6 +272,23 @@ require_relative "auth0/event_streams/deliveries/client"
 require_relative "auth0/event_streams/deliveries/types/list_event_stream_deliveries_request_parameters"
 require_relative "auth0/event_streams/redeliveries/client"
 require_relative "auth0/event_streams/redeliveries/types/create_event_stream_redelivery_request_content"
+require_relative "auth0/experimentation/client"
+require_relative "auth0/experimentation/experiments/client"
+require_relative "auth0/experimentation/experiments/types/list_experiments_request_parameters"
+require_relative "auth0/experimentation/experiments/types/create_experiment_request_content"
+require_relative "auth0/experimentation/experiments/types/update_experiment_request_parameters"
+require_relative "auth0/experimentation/experiments/types/advance_ramp_request_content"
+require_relative "auth0/experimentation/feature_flags/client"
+require_relative "auth0/experimentation/feature_flags/types/list_feature_flags_request_parameters"
+require_relative "auth0/experimentation/feature_flags/types/create_feature_flag_request_content"
+require_relative "auth0/experimentation/feature_flags/types/update_feature_flag_request_content"
+require_relative "auth0/experimentation/segments/client"
+require_relative "auth0/experimentation/segments/types/list_segments_request_parameters"
+require_relative "auth0/experimentation/segments/types/create_segment_request_content"
+require_relative "auth0/experimentation/segments/types/update_segment_request_content"
+require_relative "auth0/experimentation/feature_flags/variations/client"
+require_relative "auth0/experimentation/feature_flags/variations/types/create_variation_request_content"
+require_relative "auth0/experimentation/feature_flags/variations/types/update_variation_request_content"
 require_relative "auth0/flows/executions/client"
 require_relative "auth0/flows/executions/types/list_flow_executions_request_parameters"
 require_relative "auth0/flows/executions/types/get_flow_execution_request_parameters"
@@ -4032,16 +302,18 @@ require_relative "auth0/groups/roles/client"
 require_relative "auth0/groups/roles/types/list_group_roles_request_parameters"
 require_relative "auth0/groups/roles/types/create_group_roles_request_parameters"
 require_relative "auth0/groups/roles/types/delete_group_roles_request_content"
-require_relative "auth0/guardian/client"
 require_relative "auth0/guardian/enrollments/client"
 require_relative "auth0/guardian/enrollments/types/create_guardian_enrollment_ticket_request_content"
 require_relative "auth0/guardian/factors/client"
 require_relative "auth0/guardian/factors/types/set_guardian_factor_request_content"
 require_relative "auth0/guardian/policies/client"
+require_relative "auth0/guardian/factors/email/client"
+require_relative "auth0/guardian/factors/email/types/set_email_factor_settings_request_content"
 require_relative "auth0/guardian/factors/phone/client"
 require_relative "auth0/guardian/factors/phone/types/set_guardian_factor_phone_message_types_request_content"
 require_relative "auth0/guardian/factors/phone/types/set_guardian_factors_provider_phone_twilio_request_content"
 require_relative "auth0/guardian/factors/phone/types/set_guardian_factors_provider_phone_request_content"
+require_relative "auth0/guardian/factors/phone/types/set_phone_factor_settings_request_content"
 require_relative "auth0/guardian/factors/phone/types/set_guardian_factor_phone_templates_request_content"
 require_relative "auth0/guardian/factors/push_notification/client"
 require_relative "auth0/guardian/factors/push_notification/types/set_guardian_factors_provider_push_notification_apns_request_content"
@@ -4107,7 +379,6 @@ require_relative "auth0/organizations/members/client"
 require_relative "auth0/organizations/members/types/list_organization_members_request_parameters"
 require_relative "auth0/organizations/members/types/create_organization_member_request_content"
 require_relative "auth0/organizations/members/types/delete_organization_members_request_content"
-require_relative "auth0/organizations/organization_template/client"
 require_relative "auth0/organizations/groups/client"
 require_relative "auth0/organizations/groups/types/list_organization_groups_request_parameters"
 require_relative "auth0/organizations/groups/roles/client"
@@ -4205,3 +476,3991 @@ require_relative "auth0/verifiable_credentials/verification/templates/types/list
 require_relative "auth0/verifiable_credentials/verification/templates/types/create_verifiable_credential_template_request_content"
 require_relative "auth0/verifiable_credentials/verification/templates/types/update_verifiable_credential_template_request_content"
 require_relative "auth0/environment"
+
+module Auth0
+  module Types
+    autoload :EventStreamActionConfiguration, ::File.join(__dir__, "auth0/types/event_stream_action_configuration")
+    autoload :EventStreamActionDestinationTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_action_destination_type_enum")
+    autoload :EventStreamActionDestination, ::File.join(__dir__, "auth0/types/event_stream_action_destination")
+    autoload :EventStreamStatusEnum, ::File.join(__dir__, "auth0/types/event_stream_status_enum")
+    autoload :EventStreamSubscription, ::File.join(__dir__, "auth0/types/event_stream_subscription")
+    autoload :CreateEventStreamActionRequestContent, ::File.join(__dir__, "auth0/types/create_event_stream_action_request_content")
+    autoload :EventStreamEventBridgeAwsRegionEnum, ::File.join(__dir__, "auth0/types/event_stream_event_bridge_aws_region_enum")
+    autoload :EventStreamEventBridgeConfiguration, ::File.join(__dir__, "auth0/types/event_stream_event_bridge_configuration")
+    autoload :EventStreamEventBridgeDestinationTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_event_bridge_destination_type_enum")
+    autoload :EventStreamEventBridgeDestination, ::File.join(__dir__, "auth0/types/event_stream_event_bridge_destination")
+    autoload :CreateEventStreamEventBridgeRequestContent, ::File.join(__dir__, "auth0/types/create_event_stream_event_bridge_request_content")
+    autoload :EventStreamWebhookBasicAuthMethodEnum, ::File.join(__dir__, "auth0/types/event_stream_webhook_basic_auth_method_enum")
+    autoload :EventStreamWebhookBasicAuth, ::File.join(__dir__, "auth0/types/event_stream_webhook_basic_auth")
+    autoload :EventStreamWebhookBearerAuthMethodEnum, ::File.join(__dir__, "auth0/types/event_stream_webhook_bearer_auth_method_enum")
+    autoload :EventStreamWebhookBearerAuth, ::File.join(__dir__, "auth0/types/event_stream_webhook_bearer_auth")
+    autoload :EventStreamWebhookCustomHeaderAuthMethodEnum, ::File.join(__dir__, "auth0/types/event_stream_webhook_custom_header_auth_method_enum")
+    autoload :EventStreamWebhookCustomHeaderAuth, ::File.join(__dir__, "auth0/types/event_stream_webhook_custom_header_auth")
+    autoload :EventStreamWebhookAuthorizationResponse, ::File.join(__dir__, "auth0/types/event_stream_webhook_authorization_response")
+    autoload :EventStreamWebhookConfiguration, ::File.join(__dir__, "auth0/types/event_stream_webhook_configuration")
+    autoload :EventStreamWebhookDestinationTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_webhook_destination_type_enum")
+    autoload :EventStreamWebhookDestination, ::File.join(__dir__, "auth0/types/event_stream_webhook_destination")
+    autoload :CreateEventStreamWebHookRequestContent, ::File.join(__dir__, "auth0/types/create_event_stream_web_hook_request_content")
+    autoload :GetJobImportUserError, ::File.join(__dir__, "auth0/types/get_job_import_user_error")
+    autoload :GetJobUserError, ::File.join(__dir__, "auth0/types/get_job_user_error")
+    autoload :GetJobErrorResponseContent, ::File.join(__dir__, "auth0/types/get_job_error_response_content")
+    autoload :GetJobGenericErrorResponseContent, ::File.join(__dir__, "auth0/types/get_job_generic_error_response_content")
+    autoload :OauthScope, ::File.join(__dir__, "auth0/types/oauth_scope")
+    autoload :NotFoundErrorBodyError, ::File.join(__dir__, "auth0/types/not_found_error_body_error")
+    autoload :NotFoundErrorBody, ::File.join(__dir__, "auth0/types/not_found_error_body")
+    autoload :TooManyRequestsErrorBodyError, ::File.join(__dir__, "auth0/types/too_many_requests_error_body_error")
+    autoload :TooManyRequestsErrorBody, ::File.join(__dir__, "auth0/types/too_many_requests_error_body")
+    autoload :InternalServerErrorBodyError, ::File.join(__dir__, "auth0/types/internal_server_error_body_error")
+    autoload :InternalServerErrorBody, ::File.join(__dir__, "auth0/types/internal_server_error_body")
+    autoload :ActionBindingTypeEnum, ::File.join(__dir__, "auth0/types/action_binding_type_enum")
+    autoload :ActionTriggerTypeEnum, ::File.join(__dir__, "auth0/types/action_trigger_type_enum")
+    autoload :ActionTriggerCompatibleTrigger, ::File.join(__dir__, "auth0/types/action_trigger_compatible_trigger")
+    autoload :ActionTrigger, ::File.join(__dir__, "auth0/types/action_trigger")
+    autoload :ActionBase, ::File.join(__dir__, "auth0/types/action_base")
+    autoload :ActionBuildStatusEnum, ::File.join(__dir__, "auth0/types/action_build_status_enum")
+    autoload :ActionError, ::File.join(__dir__, "auth0/types/action_error")
+    autoload :ActionModuleReference, ::File.join(__dir__, "auth0/types/action_module_reference")
+    autoload :ActionSecretResponse, ::File.join(__dir__, "auth0/types/action_secret_response")
+    autoload :ActionVersionBuildStatusEnum, ::File.join(__dir__, "auth0/types/action_version_build_status_enum")
+    autoload :ActionVersionDependency, ::File.join(__dir__, "auth0/types/action_version_dependency")
+    autoload :ActionDeployedVersion, ::File.join(__dir__, "auth0/types/action_deployed_version")
+    autoload :IntegrationFeatureTypeEnum, ::File.join(__dir__, "auth0/types/integration_feature_type_enum")
+    autoload :IntegrationRequiredParamOption, ::File.join(__dir__, "auth0/types/integration_required_param_option")
+    autoload :IntegrationRequiredParamTypeEnum, ::File.join(__dir__, "auth0/types/integration_required_param_type_enum")
+    autoload :IntegrationRequiredParam, ::File.join(__dir__, "auth0/types/integration_required_param")
+    autoload :IntegrationSemVer, ::File.join(__dir__, "auth0/types/integration_sem_ver")
+    autoload :IntegrationRelease, ::File.join(__dir__, "auth0/types/integration_release")
+    autoload :Integration, ::File.join(__dir__, "auth0/types/integration")
+    autoload :Action, ::File.join(__dir__, "auth0/types/action")
+    autoload :ActionBinding, ::File.join(__dir__, "auth0/types/action_binding")
+    autoload :ActionBindingRefTypeEnum, ::File.join(__dir__, "auth0/types/action_binding_ref_type_enum")
+    autoload :ActionBindingRef, ::File.join(__dir__, "auth0/types/action_binding_ref")
+    autoload :ActionSecretRequest, ::File.join(__dir__, "auth0/types/action_secret_request")
+    autoload :ActionBindingWithRef, ::File.join(__dir__, "auth0/types/action_binding_with_ref")
+    autoload :ActionExecutionResult, ::File.join(__dir__, "auth0/types/action_execution_result")
+    autoload :ActionExecutionStatusEnum, ::File.join(__dir__, "auth0/types/action_execution_status_enum")
+    autoload :ActionModuleAction, ::File.join(__dir__, "auth0/types/action_module_action")
+    autoload :ActionModuleDependency, ::File.join(__dir__, "auth0/types/action_module_dependency")
+    autoload :ActionModuleDependencyRequest, ::File.join(__dir__, "auth0/types/action_module_dependency_request")
+    autoload :ActionModuleSecret, ::File.join(__dir__, "auth0/types/action_module_secret")
+    autoload :ActionModuleListItem, ::File.join(__dir__, "auth0/types/action_module_list_item")
+    autoload :ActionModuleSecretRequest, ::File.join(__dir__, "auth0/types/action_module_secret_request")
+    autoload :ActionModuleVersion, ::File.join(__dir__, "auth0/types/action_module_version")
+    autoload :ActionModuleVersionReference, ::File.join(__dir__, "auth0/types/action_module_version_reference")
+    autoload :ActionVersion, ::File.join(__dir__, "auth0/types/action_version")
+    autoload :AculClientFilterByID, ::File.join(__dir__, "auth0/types/acul_client_filter_by_id")
+    autoload :AculClientMetadata, ::File.join(__dir__, "auth0/types/acul_client_metadata")
+    autoload :AculClientFilterByMetadata, ::File.join(__dir__, "auth0/types/acul_client_filter_by_metadata")
+    autoload :AculClientFilter, ::File.join(__dir__, "auth0/types/acul_client_filter")
+    autoload :AculContextEnum, ::File.join(__dir__, "auth0/types/acul_context_enum")
+    autoload :AculContextConfigurationItem, ::File.join(__dir__, "auth0/types/acul_context_configuration_item")
+    autoload :AculContextConfiguration, ::File.join(__dir__, "auth0/types/acul_context_configuration")
+    autoload :AculDomainFilterByID, ::File.join(__dir__, "auth0/types/acul_domain_filter_by_id")
+    autoload :AculDomainMetadata, ::File.join(__dir__, "auth0/types/acul_domain_metadata")
+    autoload :AculDomainFilterByMetadata, ::File.join(__dir__, "auth0/types/acul_domain_filter_by_metadata")
+    autoload :AculDomainFilter, ::File.join(__dir__, "auth0/types/acul_domain_filter")
+    autoload :AculMatchTypeEnum, ::File.join(__dir__, "auth0/types/acul_match_type_enum")
+    autoload :AculOrganizationFilterByID, ::File.join(__dir__, "auth0/types/acul_organization_filter_by_id")
+    autoload :AculOrganizationMetadata, ::File.join(__dir__, "auth0/types/acul_organization_metadata")
+    autoload :AculOrganizationFilterByMetadata, ::File.join(__dir__, "auth0/types/acul_organization_filter_by_metadata")
+    autoload :AculOrganizationFilter, ::File.join(__dir__, "auth0/types/acul_organization_filter")
+    autoload :AculFilters, ::File.join(__dir__, "auth0/types/acul_filters")
+    autoload :AculHeadTagAttributes, ::File.join(__dir__, "auth0/types/acul_head_tag_attributes")
+    autoload :AculHeadTagContent, ::File.join(__dir__, "auth0/types/acul_head_tag_content")
+    autoload :AculHeadTag, ::File.join(__dir__, "auth0/types/acul_head_tag")
+    autoload :AculRenderingModeEnum, ::File.join(__dir__, "auth0/types/acul_rendering_mode_enum")
+    autoload :PromptGroupNameEnum, ::File.join(__dir__, "auth0/types/prompt_group_name_enum")
+    autoload :ScreenGroupNameEnum, ::File.join(__dir__, "auth0/types/screen_group_name_enum")
+    autoload :AculConfigsItem, ::File.join(__dir__, "auth0/types/acul_configs_item")
+    autoload :AculConfigs, ::File.join(__dir__, "auth0/types/acul_configs")
+    autoload :OrganizationConnectionInformation, ::File.join(__dir__, "auth0/types/organization_connection_information")
+    autoload :AddOrganizationConnectionResponseContent, ::File.join(__dir__, "auth0/types/add_organization_connection_response_content")
+    autoload :AdvanceRampResponseContent, ::File.join(__dir__, "auth0/types/advance_ramp_response_content")
+    autoload :AgentMetadata, ::File.join(__dir__, "auth0/types/agent_metadata")
+    autoload :AgentResponseContent, ::File.join(__dir__, "auth0/types/agent_response_content")
+    autoload :AllocationItem, ::File.join(__dir__, "auth0/types/allocation_item")
+    autoload :AllocationRequestItem, ::File.join(__dir__, "auth0/types/allocation_request_item")
+    autoload :AllocationStrategyEnum, ::File.join(__dir__, "auth0/types/allocation_strategy_enum")
+    autoload :AnomalyIPFormat, ::File.join(__dir__, "auth0/types/anomaly_ip_format")
+    autoload :AnonymousSessions, ::File.join(__dir__, "auth0/types/anonymous_sessions")
+    autoload :AppMetadata, ::File.join(__dir__, "auth0/types/app_metadata")
+    autoload :AssessorsTypeEnum, ::File.join(__dir__, "auth0/types/assessors_type_enum")
+    autoload :OrganizationUsageEnum, ::File.join(__dir__, "auth0/types/organization_usage_enum")
+    autoload :AssociateOrganizationClientGrantResponseContent, ::File.join(__dir__, "auth0/types/associate_organization_client_grant_response_content")
+    autoload :AsyncApprovalNotificationsChannelsEnum, ::File.join(__dir__, "auth0/types/async_approval_notifications_channels_enum")
+    autoload :AttackProtectionCaptchaArkoseResponseContent, ::File.join(__dir__, "auth0/types/attack_protection_captcha_arkose_response_content")
+    autoload :AttackProtectionCaptchaAuthChallengeRequest, ::File.join(__dir__, "auth0/types/attack_protection_captcha_auth_challenge_request")
+    autoload :AttackProtectionCaptchaAuthChallengeResponseContent, ::File.join(__dir__, "auth0/types/attack_protection_captcha_auth_challenge_response_content")
+    autoload :AttackProtectionCaptchaFriendlyCaptchaResponseContent, ::File.join(__dir__, "auth0/types/attack_protection_captcha_friendly_captcha_response_content")
+    autoload :AttackProtectionCaptchaHcaptchaResponseContent, ::File.join(__dir__, "auth0/types/attack_protection_captcha_hcaptcha_response_content")
+    autoload :AttackProtectionCaptchaProviderID, ::File.join(__dir__, "auth0/types/attack_protection_captcha_provider_id")
+    autoload :AttackProtectionCaptchaRecaptchaEnterpriseResponseContent, ::File.join(__dir__, "auth0/types/attack_protection_captcha_recaptcha_enterprise_response_content")
+    autoload :AttackProtectionCaptchaRecaptchaV2ResponseContent, ::File.join(__dir__, "auth0/types/attack_protection_captcha_recaptcha_v2response_content")
+    autoload :AttackProtectionCaptchaSimpleCaptchaResponseContent, ::File.join(__dir__, "auth0/types/attack_protection_captcha_simple_captcha_response_content")
+    autoload :AttackProtectionUpdateCaptchaArkose, ::File.join(__dir__, "auth0/types/attack_protection_update_captcha_arkose")
+    autoload :AttackProtectionUpdateCaptchaFriendlyCaptcha, ::File.join(__dir__, "auth0/types/attack_protection_update_captcha_friendly_captcha")
+    autoload :AttackProtectionUpdateCaptchaHcaptcha, ::File.join(__dir__, "auth0/types/attack_protection_update_captcha_hcaptcha")
+    autoload :AttackProtectionUpdateCaptchaRecaptchaEnterprise, ::File.join(__dir__, "auth0/types/attack_protection_update_captcha_recaptcha_enterprise")
+    autoload :AttackProtectionUpdateCaptchaRecaptchaV2, ::File.join(__dir__, "auth0/types/attack_protection_update_captcha_recaptcha_v2")
+    autoload :AuthenticationFlowEnum, ::File.join(__dir__, "auth0/types/authentication_flow_enum")
+    autoload :AuthenticationMethodTypeEnum, ::File.join(__dir__, "auth0/types/authentication_method_type_enum")
+    autoload :AuthenticationTypeEnum, ::File.join(__dir__, "auth0/types/authentication_type_enum")
+    autoload :B2BIntegrationConfigurationIntegrationTypeEnum, ::File.join(__dir__, "auth0/types/b2b_integration_configuration_integration_type_enum")
+    autoload :B2BIntegrationConfiguration, ::File.join(__dir__, "auth0/types/b2b_integration_configuration")
+    autoload :BadRequestSchemaError, ::File.join(__dir__, "auth0/types/bad_request_schema_error")
+    autoload :BadRequestSchema, ::File.join(__dir__, "auth0/types/bad_request_schema")
+    autoload :BotDetectionIPAddressOrCidrBlock, ::File.join(__dir__, "auth0/types/bot_detection_ip_address_or_cidr_block")
+    autoload :BotDetectionAllowlist, ::File.join(__dir__, "auth0/types/bot_detection_allowlist")
+    autoload :BotDetectionChallengePolicyPasswordFlowEnum, ::File.join(__dir__, "auth0/types/bot_detection_challenge_policy_password_flow_enum")
+    autoload :BotDetectionChallengePolicyPasswordResetFlowEnum, ::File.join(__dir__, "auth0/types/bot_detection_challenge_policy_password_reset_flow_enum")
+    autoload :BotDetectionChallengePolicyPasswordlessFlowEnum, ::File.join(__dir__, "auth0/types/bot_detection_challenge_policy_passwordless_flow_enum")
+    autoload :BotDetectionCidrBlock, ::File.join(__dir__, "auth0/types/bot_detection_cidr_block")
+    autoload :BotDetectionIPv4, ::File.join(__dir__, "auth0/types/bot_detection_i_pv4")
+    autoload :BotDetectionIPv6, ::File.join(__dir__, "auth0/types/bot_detection_i_pv6")
+    autoload :BotDetectionIPv6CidrBlock, ::File.join(__dir__, "auth0/types/bot_detection_i_pv6cidr_block")
+    autoload :BotDetectionLevelEnum, ::File.join(__dir__, "auth0/types/bot_detection_level_enum")
+    autoload :BotDetectionMonitoringModeEnabled, ::File.join(__dir__, "auth0/types/bot_detection_monitoring_mode_enabled")
+    autoload :BrandingPageBackground, ::File.join(__dir__, "auth0/types/branding_page_background")
+    autoload :BrandingColors, ::File.join(__dir__, "auth0/types/branding_colors")
+    autoload :BrandingFont, ::File.join(__dir__, "auth0/types/branding_font")
+    autoload :BrandingThemeBordersButtonsStyleEnum, ::File.join(__dir__, "auth0/types/branding_theme_borders_buttons_style_enum")
+    autoload :BrandingThemeBordersInputsStyleEnum, ::File.join(__dir__, "auth0/types/branding_theme_borders_inputs_style_enum")
+    autoload :BrandingThemeBorders, ::File.join(__dir__, "auth0/types/branding_theme_borders")
+    autoload :BrandingThemeColorsCaptchaWidgetThemeEnum, ::File.join(__dir__, "auth0/types/branding_theme_colors_captcha_widget_theme_enum")
+    autoload :BrandingThemeColors, ::File.join(__dir__, "auth0/types/branding_theme_colors")
+    autoload :BrandingThemeFontBodyText, ::File.join(__dir__, "auth0/types/branding_theme_font_body_text")
+    autoload :BrandingThemeFontButtonsText, ::File.join(__dir__, "auth0/types/branding_theme_font_buttons_text")
+    autoload :BrandingThemeFontInputLabels, ::File.join(__dir__, "auth0/types/branding_theme_font_input_labels")
+    autoload :BrandingThemeFontLinks, ::File.join(__dir__, "auth0/types/branding_theme_font_links")
+    autoload :BrandingThemeFontLinksStyleEnum, ::File.join(__dir__, "auth0/types/branding_theme_font_links_style_enum")
+    autoload :BrandingThemeFontSubtitle, ::File.join(__dir__, "auth0/types/branding_theme_font_subtitle")
+    autoload :BrandingThemeFontTitle, ::File.join(__dir__, "auth0/types/branding_theme_font_title")
+    autoload :BrandingThemeFonts, ::File.join(__dir__, "auth0/types/branding_theme_fonts")
+    autoload :BrandingThemeIdentifiersLoginDisplayEnum, ::File.join(__dir__, "auth0/types/branding_theme_identifiers_login_display_enum")
+    autoload :BrandingThemeIdentifiersPhoneDisplayFormattingEnum, ::File.join(__dir__, "auth0/types/branding_theme_identifiers_phone_display_formatting_enum")
+    autoload :BrandingThemeIdentifiersPhoneDisplayMaskingEnum, ::File.join(__dir__, "auth0/types/branding_theme_identifiers_phone_display_masking_enum")
+    autoload :BrandingThemeIdentifiersPhoneDisplay, ::File.join(__dir__, "auth0/types/branding_theme_identifiers_phone_display")
+    autoload :BrandingThemeIdentifiers, ::File.join(__dir__, "auth0/types/branding_theme_identifiers")
+    autoload :BrandingThemePageBackgroundPageLayoutEnum, ::File.join(__dir__, "auth0/types/branding_theme_page_background_page_layout_enum")
+    autoload :BrandingThemePageBackground, ::File.join(__dir__, "auth0/types/branding_theme_page_background")
+    autoload :BrandingThemeWidgetHeaderTextAlignmentEnum, ::File.join(__dir__, "auth0/types/branding_theme_widget_header_text_alignment_enum")
+    autoload :BrandingThemeWidgetLogoPositionEnum, ::File.join(__dir__, "auth0/types/branding_theme_widget_logo_position_enum")
+    autoload :BrandingThemeWidgetSocialButtonsLayoutEnum, ::File.join(__dir__, "auth0/types/branding_theme_widget_social_buttons_layout_enum")
+    autoload :BrandingThemeWidget, ::File.join(__dir__, "auth0/types/branding_theme_widget")
+    autoload :BreachedPasswordDetectionAdminNotificationFrequencyEnum, ::File.join(__dir__, "auth0/types/breached_password_detection_admin_notification_frequency_enum")
+    autoload :BreachedPasswordDetectionMethodEnum, ::File.join(__dir__, "auth0/types/breached_password_detection_method_enum")
+    autoload :BreachedPasswordDetectionPreChangePasswordShieldsEnum, ::File.join(__dir__, "auth0/types/breached_password_detection_pre_change_password_shields_enum")
+    autoload :BreachedPasswordDetectionPreChangePasswordStage, ::File.join(__dir__, "auth0/types/breached_password_detection_pre_change_password_stage")
+    autoload :BreachedPasswordDetectionPreUserRegistrationShieldsEnum, ::File.join(__dir__, "auth0/types/breached_password_detection_pre_user_registration_shields_enum")
+    autoload :BreachedPasswordDetectionPreUserRegistrationStage, ::File.join(__dir__, "auth0/types/breached_password_detection_pre_user_registration_stage")
+    autoload :BreachedPasswordDetectionShieldsEnum, ::File.join(__dir__, "auth0/types/breached_password_detection_shields_enum")
+    autoload :BreachedPasswordDetectionStage, ::File.join(__dir__, "auth0/types/breached_password_detection_stage")
+    autoload :BruteForceProtectionFormSubmissionModeEnum, ::File.join(__dir__, "auth0/types/brute_force_protection_form_submission_mode_enum")
+    autoload :BruteForceProtectionModeEnum, ::File.join(__dir__, "auth0/types/brute_force_protection_mode_enum")
+    autoload :BruteForceProtectionShieldsEnum, ::File.join(__dir__, "auth0/types/brute_force_protection_shields_enum")
+    autoload :BulkUpdateAculResponseContent, ::File.join(__dir__, "auth0/types/bulk_update_acul_response_content")
+    autoload :CertificateSubjectDnCredentialTypeEnum, ::File.join(__dir__, "auth0/types/certificate_subject_dn_credential_type_enum")
+    autoload :CertificateSubjectDnCredential, ::File.join(__dir__, "auth0/types/certificate_subject_dn_credential")
+    autoload :IdentityProviderOnlyAuth0Enum, ::File.join(__dir__, "auth0/types/identity_provider_only_auth0enum")
+    autoload :ChangePasswordTicketIdentity, ::File.join(__dir__, "auth0/types/change_password_ticket_identity")
+    autoload :ChangePasswordTicketResponseContent, ::File.join(__dir__, "auth0/types/change_password_ticket_response_content")
+    autoload :CimdExternalMetadataCreatedByEnum, ::File.join(__dir__, "auth0/types/cimd_external_metadata_created_by_enum")
+    autoload :CimdMappedPrivateKeyJwtCredential, ::File.join(__dir__, "auth0/types/cimd_mapped_private_key_jwt_credential")
+    autoload :CimdMappedClientAuthenticationMethodsPrivateKeyJwt, ::File.join(__dir__, "auth0/types/cimd_mapped_client_authentication_methods_private_key_jwt")
+    autoload :CimdMappedClientAuthenticationMethods, ::File.join(__dir__, "auth0/types/cimd_mapped_client_authentication_methods")
+    autoload :CimdMappedClientFields, ::File.join(__dir__, "auth0/types/cimd_mapped_client_fields")
+    autoload :CimdValidationResult, ::File.join(__dir__, "auth0/types/cimd_validation_result")
+    autoload :ClientAddonAws, ::File.join(__dir__, "auth0/types/client_addon_aws")
+    autoload :ClientAddonAzureBlob, ::File.join(__dir__, "auth0/types/client_addon_azure_blob")
+    autoload :ClientAddonAzureSb, ::File.join(__dir__, "auth0/types/client_addon_azure_sb")
+    autoload :ClientAddonBox, ::File.join(__dir__, "auth0/types/client_addon_box")
+    autoload :ClientAddonCloudBees, ::File.join(__dir__, "auth0/types/client_addon_cloud_bees")
+    autoload :ClientAddonConcur, ::File.join(__dir__, "auth0/types/client_addon_concur")
+    autoload :ClientAddonDropbox, ::File.join(__dir__, "auth0/types/client_addon_dropbox")
+    autoload :ClientAddonEchoSign, ::File.join(__dir__, "auth0/types/client_addon_echo_sign")
+    autoload :ClientAddonEgnyte, ::File.join(__dir__, "auth0/types/client_addon_egnyte")
+    autoload :ClientAddonFirebase, ::File.join(__dir__, "auth0/types/client_addon_firebase")
+    autoload :ClientAddonLayer, ::File.join(__dir__, "auth0/types/client_addon_layer")
+    autoload :ClientAddonMscrm, ::File.join(__dir__, "auth0/types/client_addon_mscrm")
+    autoload :ClientAddonNewRelic, ::File.join(__dir__, "auth0/types/client_addon_new_relic")
+    autoload :ClientAddonOag, ::File.join(__dir__, "auth0/types/client_addon_oag")
+    autoload :ClientAddonOffice365, ::File.join(__dir__, "auth0/types/client_addon_office365")
+    autoload :ClientAddonRms, ::File.join(__dir__, "auth0/types/client_addon_rms")
+    autoload :ClientAddonSAMLMapping, ::File.join(__dir__, "auth0/types/client_addon_saml_mapping")
+    autoload :ClientAddonSAML, ::File.join(__dir__, "auth0/types/client_addon_saml")
+    autoload :ClientAddonSapapi, ::File.join(__dir__, "auth0/types/client_addon_sapapi")
+    autoload :ClientAddonSSOIntegration, ::File.join(__dir__, "auth0/types/client_addon_sso_integration")
+    autoload :ClientAddonSalesforce, ::File.join(__dir__, "auth0/types/client_addon_salesforce")
+    autoload :ClientAddonSalesforceAPI, ::File.join(__dir__, "auth0/types/client_addon_salesforce_api")
+    autoload :ClientAddonSalesforceSandboxAPI, ::File.join(__dir__, "auth0/types/client_addon_salesforce_sandbox_api")
+    autoload :ClientAddonSentry, ::File.join(__dir__, "auth0/types/client_addon_sentry")
+    autoload :ClientAddonSharePointExternalURL, ::File.join(__dir__, "auth0/types/client_addon_share_point_external_url")
+    autoload :ClientAddonSharePoint, ::File.join(__dir__, "auth0/types/client_addon_share_point")
+    autoload :ClientAddonSlack, ::File.join(__dir__, "auth0/types/client_addon_slack")
+    autoload :ClientAddonSpringCm, ::File.join(__dir__, "auth0/types/client_addon_spring_cm")
+    autoload :ClientAddonWams, ::File.join(__dir__, "auth0/types/client_addon_wams")
+    autoload :ClientAddonWsFed, ::File.join(__dir__, "auth0/types/client_addon_ws_fed")
+    autoload :ClientAddonZendesk, ::File.join(__dir__, "auth0/types/client_addon_zendesk")
+    autoload :ClientAddonZoom, ::File.join(__dir__, "auth0/types/client_addon_zoom")
+    autoload :ClientAddons, ::File.join(__dir__, "auth0/types/client_addons")
+    autoload :ClientAnonymousSessionTransferNetworkBindingEnum, ::File.join(__dir__, "auth0/types/client_anonymous_session_transfer_network_binding_enum")
+    autoload :ClientAppTypeEnum, ::File.join(__dir__, "auth0/types/client_app_type_enum")
+    autoload :ClientAsyncApprovalNotificationsChannelsAPIPostConfiguration, ::File.join(__dir__, "auth0/types/client_async_approval_notifications_channels_api_post_configuration")
+    autoload :CredentialID, ::File.join(__dir__, "auth0/types/credential_id")
+    autoload :ClientAuthenticationMethodPrivateKeyJwtCredentials, ::File.join(__dir__, "auth0/types/client_authentication_method_private_key_jwt_credentials")
+    autoload :ClientAuthenticationMethodPrivateKeyJwt, ::File.join(__dir__, "auth0/types/client_authentication_method_private_key_jwt")
+    autoload :ClientAuthenticationMethodSelfSignedTLSClientAuthCredentials, ::File.join(__dir__, "auth0/types/client_authentication_method_self_signed_tls_client_auth_credentials")
+    autoload :ClientAuthenticationMethodSelfSignedTLSClientAuth, ::File.join(__dir__, "auth0/types/client_authentication_method_self_signed_tls_client_auth")
+    autoload :ClientAuthenticationMethodTLSClientAuthCredentials, ::File.join(__dir__, "auth0/types/client_authentication_method_tls_client_auth_credentials")
+    autoload :ClientAuthenticationMethodTLSClientAuth, ::File.join(__dir__, "auth0/types/client_authentication_method_tls_client_auth")
+    autoload :ClientAuthenticationMethod, ::File.join(__dir__, "auth0/types/client_authentication_method")
+    autoload :ClientComplianceLevelEnum, ::File.join(__dir__, "auth0/types/client_compliance_level_enum")
+    autoload :ClientDefaultOrganizationFlowsEnum, ::File.join(__dir__, "auth0/types/client_default_organization_flows_enum")
+    autoload :ClientDefaultOrganization, ::File.join(__dir__, "auth0/types/client_default_organization")
+    autoload :ClientEncryptionKey, ::File.join(__dir__, "auth0/types/client_encryption_key")
+    autoload :ClientExternalMetadataCreatedByEnum, ::File.join(__dir__, "auth0/types/client_external_metadata_created_by_enum")
+    autoload :ClientExternalMetadataStatusEnum, ::File.join(__dir__, "auth0/types/client_external_metadata_status_enum")
+    autoload :ClientExternalMetadataTypeEnum, ::File.join(__dir__, "auth0/types/client_external_metadata_type_enum")
+    autoload :ClientJwtConfigurationScopes, ::File.join(__dir__, "auth0/types/client_jwt_configuration_scopes")
+    autoload :SigningAlgorithmEnum, ::File.join(__dir__, "auth0/types/signing_algorithm_enum")
+    autoload :ClientJwtConfiguration, ::File.join(__dir__, "auth0/types/client_jwt_configuration")
+    autoload :ClientMetadata, ::File.join(__dir__, "auth0/types/client_metadata")
+    autoload :ClientMobileAndroid, ::File.join(__dir__, "auth0/types/client_mobile_android")
+    autoload :ClientMobileiOs, ::File.join(__dir__, "auth0/types/client_mobilei_os")
+    autoload :ClientMobile, ::File.join(__dir__, "auth0/types/client_mobile")
+    autoload :ClientMyOrganizationConfigurationAllowedStrategiesEnum, ::File.join(__dir__, "auth0/types/client_my_organization_configuration_allowed_strategies_enum")
+    autoload :ClientMyOrganizationConfigurationThirdPartyClientAccessAllowedValuesEnum, ::File.join(__dir__, "auth0/types/client_my_organization_configuration_third_party_client_access_allowed_values_enum")
+    autoload :ClientMyOrganizationConfigurationThirdPartyClientAccessDefaultValueEnum, ::File.join(__dir__, "auth0/types/client_my_organization_configuration_third_party_client_access_default_value_enum")
+    autoload :ClientMyOrganizationDeletionBehaviorEnum, ::File.join(__dir__, "auth0/types/client_my_organization_deletion_behavior_enum")
+    autoload :ClientMyOrganizationThirdPartyClientAccessConfiguration, ::File.join(__dir__, "auth0/types/client_my_organization_third_party_client_access_configuration")
+    autoload :ClientMyOrganizationResponseConfiguration, ::File.join(__dir__, "auth0/types/client_my_organization_response_configuration")
+    autoload :ClientOidcBackchannelLogoutInitiatorsEnum, ::File.join(__dir__, "auth0/types/client_oidc_backchannel_logout_initiators_enum")
+    autoload :ClientOidcBackchannelLogoutInitiatorsModeEnum, ::File.join(__dir__, "auth0/types/client_oidc_backchannel_logout_initiators_mode_enum")
+    autoload :ClientOidcBackchannelLogoutInitiators, ::File.join(__dir__, "auth0/types/client_oidc_backchannel_logout_initiators")
+    autoload :ClientOidcBackchannelLogoutSessionMetadata, ::File.join(__dir__, "auth0/types/client_oidc_backchannel_logout_session_metadata")
+    autoload :ClientOidcBackchannelLogoutSettings, ::File.join(__dir__, "auth0/types/client_oidc_backchannel_logout_settings")
+    autoload :ClientOidcSupportAllowedScopesEnum, ::File.join(__dir__, "auth0/types/client_oidc_support_allowed_scopes_enum")
+    autoload :ClientOidcSupport, ::File.join(__dir__, "auth0/types/client_oidc_support")
+    autoload :ClientOrganizationDiscoveryEnum, ::File.join(__dir__, "auth0/types/client_organization_discovery_enum")
+    autoload :ClientOrganizationRequireBehaviorEnum, ::File.join(__dir__, "auth0/types/client_organization_require_behavior_enum")
+    autoload :ClientOrganizationUsageEnum, ::File.join(__dir__, "auth0/types/client_organization_usage_enum")
+    autoload :ClientRedirectionPolicyEnum, ::File.join(__dir__, "auth0/types/client_redirection_policy_enum")
+    autoload :ClientRefreshTokenPolicy, ::File.join(__dir__, "auth0/types/client_refresh_token_policy")
+    autoload :RefreshTokenExpirationTypeEnum, ::File.join(__dir__, "auth0/types/refresh_token_expiration_type_enum")
+    autoload :RefreshTokenRotationTypeEnum, ::File.join(__dir__, "auth0/types/refresh_token_rotation_type_enum")
+    autoload :ClientRefreshTokenConfiguration, ::File.join(__dir__, "auth0/types/client_refresh_token_configuration")
+    autoload :ClientSessionTransferAllowedAuthenticationMethodsEnum, ::File.join(__dir__, "auth0/types/client_session_transfer_allowed_authentication_methods_enum")
+    autoload :ClientSessionTransferDelegationDeviceBindingEnum, ::File.join(__dir__, "auth0/types/client_session_transfer_delegation_device_binding_enum")
+    autoload :ClientSessionTransferDelegationConfiguration, ::File.join(__dir__, "auth0/types/client_session_transfer_delegation_configuration")
+    autoload :ClientSessionTransferDeviceBindingEnum, ::File.join(__dir__, "auth0/types/client_session_transfer_device_binding_enum")
+    autoload :ClientSessionTransferConfiguration, ::File.join(__dir__, "auth0/types/client_session_transfer_configuration")
+    autoload :ClientSignedRequestObjectWithCredentialID, ::File.join(__dir__, "auth0/types/client_signed_request_object_with_credential_id")
+    autoload :ClientSigningKey, ::File.join(__dir__, "auth0/types/client_signing_key")
+    autoload :ClientSigningKeys, ::File.join(__dir__, "auth0/types/client_signing_keys")
+    autoload :ClientThirdPartySecurityModeEnum, ::File.join(__dir__, "auth0/types/client_third_party_security_mode_enum")
+    autoload :ClientTokenEndpointAuthMethodEnum, ::File.join(__dir__, "auth0/types/client_token_endpoint_auth_method_enum")
+    autoload :ClientTokenExchangeTypeEnum, ::File.join(__dir__, "auth0/types/client_token_exchange_type_enum")
+    autoload :ClientTokenExchangeConfiguration, ::File.join(__dir__, "auth0/types/client_token_exchange_configuration")
+    autoload :TokenVaultPrivilegedAccessGrant, ::File.join(__dir__, "auth0/types/token_vault_privileged_access_grant")
+    autoload :TokenVaultPrivilegedAccessIPAllowlistEntry, ::File.join(__dir__, "auth0/types/token_vault_privileged_access_ip_allowlist_entry")
+    autoload :ClientTokenVaultPrivilegedAccessWithCredentialID, ::File.join(__dir__, "auth0/types/client_token_vault_privileged_access_with_credential_id")
+    autoload :LinkedClientConfiguration, ::File.join(__dir__, "auth0/types/linked_client_configuration")
+    autoload :ExpressConfiguration, ::File.join(__dir__, "auth0/types/express_configuration")
+    autoload :FedCmLoginGoogle, ::File.join(__dir__, "auth0/types/fed_cm_login_google")
+    autoload :FedCmLogin, ::File.join(__dir__, "auth0/types/fed_cm_login")
+    autoload :GoogleAccountLinkingConfiguration, ::File.join(__dir__, "auth0/types/google_account_linking_configuration")
+    autoload :IdentityAssertionAuthorizationGrant, ::File.join(__dir__, "auth0/types/identity_assertion_authorization_grant")
+    autoload :NativeSocialLoginApple, ::File.join(__dir__, "auth0/types/native_social_login_apple")
+    autoload :NativeSocialLoginFacebook, ::File.join(__dir__, "auth0/types/native_social_login_facebook")
+    autoload :NativeSocialLoginGoogle, ::File.join(__dir__, "auth0/types/native_social_login_google")
+    autoload :NativeSocialLogin, ::File.join(__dir__, "auth0/types/native_social_login")
+    autoload :TokenQuotaClientCredentials, ::File.join(__dir__, "auth0/types/token_quota_client_credentials")
+    autoload :TokenQuota, ::File.join(__dir__, "auth0/types/token_quota")
+    autoload :Client, ::File.join(__dir__, "auth0/types/client")
+    autoload :ClientAsyncApprovalNotificationsChannelsAPIPatchConfiguration, ::File.join(__dir__, "auth0/types/client_async_approval_notifications_channels_api_patch_configuration")
+    autoload :PublicKeyCredentialAlgorithmEnum, ::File.join(__dir__, "auth0/types/public_key_credential_algorithm_enum")
+    autoload :PublicKeyCredentialTypeEnum, ::File.join(__dir__, "auth0/types/public_key_credential_type_enum")
+    autoload :PublicKeyCredential, ::File.join(__dir__, "auth0/types/public_key_credential")
+    autoload :ClientCreateAuthenticationMethodPrivateKeyJwtCredentials, ::File.join(__dir__, "auth0/types/client_create_authentication_method_private_key_jwt_credentials")
+    autoload :ClientCreateAuthenticationMethodPrivateKeyJwt, ::File.join(__dir__, "auth0/types/client_create_authentication_method_private_key_jwt")
+    autoload :ClientCreateAuthenticationMethodTLSClientAuthCredentials, ::File.join(__dir__, "auth0/types/client_create_authentication_method_tls_client_auth_credentials")
+    autoload :ClientCreateAuthenticationMethodTLSClientAuth, ::File.join(__dir__, "auth0/types/client_create_authentication_method_tls_client_auth")
+    autoload :X509CertificateCredentialTypeEnum, ::File.join(__dir__, "auth0/types/x509certificate_credential_type_enum")
+    autoload :X509CertificateCredential, ::File.join(__dir__, "auth0/types/x509certificate_credential")
+    autoload :CreateClientAuthenticationMethodSelfSignedTLSClientAuthCredentials, ::File.join(__dir__, "auth0/types/create_client_authentication_method_self_signed_tls_client_auth_credentials")
+    autoload :CreateClientAuthenticationMethodSelfSignedTLSClientAuth, ::File.join(__dir__, "auth0/types/create_client_authentication_method_self_signed_tls_client_auth")
+    autoload :ClientCreateAuthenticationMethod, ::File.join(__dir__, "auth0/types/client_create_authentication_method")
+    autoload :ClientCredentialAlgorithmEnum, ::File.join(__dir__, "auth0/types/client_credential_algorithm_enum")
+    autoload :ClientCredentialTypeEnum, ::File.join(__dir__, "auth0/types/client_credential_type_enum")
+    autoload :ClientCredential, ::File.join(__dir__, "auth0/types/client_credential")
+    autoload :ClientGrantAllowAnyOrganizationEnum, ::File.join(__dir__, "auth0/types/client_grant_allow_any_organization_enum")
+    autoload :ClientGrantDefaultForEnum, ::File.join(__dir__, "auth0/types/client_grant_default_for_enum")
+    autoload :ClientGrantOrganizationNullableUsageEnum, ::File.join(__dir__, "auth0/types/client_grant_organization_nullable_usage_enum")
+    autoload :ClientGrantOrganizationUsageEnum, ::File.join(__dir__, "auth0/types/client_grant_organization_usage_enum")
+    autoload :ClientGrantSubjectTypeEnum, ::File.join(__dir__, "auth0/types/client_grant_subject_type_enum")
+    autoload :ClientGrantResponseContent, ::File.join(__dir__, "auth0/types/client_grant_response_content")
+    autoload :ClientGrantSortFieldEnum, ::File.join(__dir__, "auth0/types/client_grant_sort_field_enum")
+    autoload :ClientMyOrganizationPatchConfiguration, ::File.join(__dir__, "auth0/types/client_my_organization_patch_configuration")
+    autoload :ClientMyOrganizationPostConfiguration, ::File.join(__dir__, "auth0/types/client_my_organization_post_configuration")
+    autoload :ClientOidcSupportPatch, ::File.join(__dir__, "auth0/types/client_oidc_support_patch")
+    autoload :ClientOidcSupportPost, ::File.join(__dir__, "auth0/types/client_oidc_support_post")
+    autoload :ClientOrganizationRequireBehaviorPatchEnum, ::File.join(__dir__, "auth0/types/client_organization_require_behavior_patch_enum")
+    autoload :ClientOrganizationUsagePatchEnum, ::File.join(__dir__, "auth0/types/client_organization_usage_patch_enum")
+    autoload :ClientProfileApplyPolicyExternalMetadataCreatedByEnum, ::File.join(__dir__, "auth0/types/client_profile_apply_policy_external_metadata_created_by_enum")
+    autoload :ClientProfileApplyPolicyExternalMetadataTypeEnum, ::File.join(__dir__, "auth0/types/client_profile_apply_policy_external_metadata_type_enum")
+    autoload :ClientProfileApplyPolicy, ::File.join(__dir__, "auth0/types/client_profile_apply_policy")
+    autoload :ClientProfileClientConfigurationOidcSupportAllowedScopesEnum, ::File.join(__dir__, "auth0/types/client_profile_client_configuration_oidc_support_allowed_scopes_enum")
+    autoload :ClientProfileClientConfigurationOidcSupportDefaultValue, ::File.join(__dir__, "auth0/types/client_profile_client_configuration_oidc_support_default_value")
+    autoload :ClientProfileClientConfigurationOidcSupport, ::File.join(__dir__, "auth0/types/client_profile_client_configuration_oidc_support")
+    autoload :ClientProfileClientConfigurationOrganizationDiscoveryMethodEnum, ::File.join(__dir__, "auth0/types/client_profile_client_configuration_organization_discovery_method_enum")
+    autoload :ClientProfileClientConfigurationOrganizationDiscoveryMethods, ::File.join(__dir__, "auth0/types/client_profile_client_configuration_organization_discovery_methods")
+    autoload :ClientProfileClientConfigurationOrganizationRequireBehaviorEnum, ::File.join(__dir__, "auth0/types/client_profile_client_configuration_organization_require_behavior_enum")
+    autoload :ClientProfileClientConfigurationOrganizationRequireBehavior, ::File.join(__dir__, "auth0/types/client_profile_client_configuration_organization_require_behavior")
+    autoload :ClientProfileClientConfigurationOrganizationUsageEnum, ::File.join(__dir__, "auth0/types/client_profile_client_configuration_organization_usage_enum")
+    autoload :ClientProfileClientConfigurationOrganizationUsage, ::File.join(__dir__, "auth0/types/client_profile_client_configuration_organization_usage")
+    autoload :ClientProfileRefreshTokenIdleTokenLifetime, ::File.join(__dir__, "auth0/types/client_profile_refresh_token_idle_token_lifetime")
+    autoload :ClientProfileRefreshTokenLeeway, ::File.join(__dir__, "auth0/types/client_profile_refresh_token_leeway")
+    autoload :ClientProfileRefreshTokenTokenLifetime, ::File.join(__dir__, "auth0/types/client_profile_refresh_token_token_lifetime")
+    autoload :ClientProfileClientConfigurationRefreshToken, ::File.join(__dir__, "auth0/types/client_profile_client_configuration_refresh_token")
+    autoload :ClientProfileClientConfigurationRequireProofOfPossession, ::File.join(__dir__, "auth0/types/client_profile_client_configuration_require_proof_of_possession")
+    autoload :ClientProfileClientConfiguration, ::File.join(__dir__, "auth0/types/client_profile_client_configuration")
+    autoload :ClientProfileDescription, ::File.join(__dir__, "auth0/types/client_profile_description")
+    autoload :ClientProfileID, ::File.join(__dir__, "auth0/types/client_profile_id")
+    autoload :ClientProfileName, ::File.join(__dir__, "auth0/types/client_profile_name")
+    autoload :ClientProfile, ::File.join(__dir__, "auth0/types/client_profile")
+    autoload :ClientSearchResponse, ::File.join(__dir__, "auth0/types/client_search_response")
+    autoload :ClientSignedRequestObjectWithPublicKey, ::File.join(__dir__, "auth0/types/client_signed_request_object_with_public_key")
+    autoload :ClientSortFieldEnum, ::File.join(__dir__, "auth0/types/client_sort_field_enum")
+    autoload :ClientTokenEndpointAuthMethodOrNullEnum, ::File.join(__dir__, "auth0/types/client_token_endpoint_auth_method_or_null_enum")
+    autoload :ClientTokenExchangeConfigurationOrNull, ::File.join(__dir__, "auth0/types/client_token_exchange_configuration_or_null")
+    autoload :ClientTokenVaultPrivilegedAccessWithPublicKey, ::File.join(__dir__, "auth0/types/client_token_vault_privileged_access_with_public_key")
+    autoload :ConflictSchemaError, ::File.join(__dir__, "auth0/types/conflict_schema_error")
+    autoload :ConflictSchema, ::File.join(__dir__, "auth0/types/conflict_schema")
+    autoload :ConnectedAccountAccessTypeEnum, ::File.join(__dir__, "auth0/types/connected_account_access_type_enum")
+    autoload :ConnectedAccount, ::File.join(__dir__, "auth0/types/connected_account")
+    autoload :ConnectionHttpsUrlWithHttpFallback255, ::File.join(__dir__, "auth0/types/connection_https_url_with_http_fallback255")
+    autoload :ConnectionAccessTokenUrloAuth1, ::File.join(__dir__, "auth0/types/connection_access_token_urlo_auth1")
+    autoload :ConnectionAcrValuesSupported, ::File.join(__dir__, "auth0/types/connection_acr_values_supported")
+    autoload :ConnectionAdminAccessTokenExpiresInGoogleApps, ::File.join(__dir__, "auth0/types/connection_admin_access_token_expires_in_google_apps")
+    autoload :ConnectionAdminAccessTokenGoogleApps, ::File.join(__dir__, "auth0/types/connection_admin_access_token_google_apps")
+    autoload :ConnectionAdminRefreshTokenGoogleApps, ::File.join(__dir__, "auth0/types/connection_admin_refresh_token_google_apps")
+    autoload :ConnectionAgentIpad, ::File.join(__dir__, "auth0/types/connection_agent_ipad")
+    autoload :ConnectionAgentModeAd, ::File.join(__dir__, "auth0/types/connection_agent_mode_ad")
+    autoload :ConnectionAgentVersionAd, ::File.join(__dir__, "auth0/types/connection_agent_version_ad")
+    autoload :ConnectionAllowedAudiencesGoogleOAuth2, ::File.join(__dir__, "auth0/types/connection_allowed_audiences_google_o_auth2")
+    autoload :ConnectionAPIBehaviorEnum, ::File.join(__dir__, "auth0/types/connection_api_behavior_enum")
+    autoload :ConnectionAPIEnableGroups, ::File.join(__dir__, "auth0/types/connection_api_enable_groups")
+    autoload :ConnectionAPIEnableGroupsGoogleApps, ::File.join(__dir__, "auth0/types/connection_api_enable_groups_google_apps")
+    autoload :ConnectionAPIEnableUsers, ::File.join(__dir__, "auth0/types/connection_api_enable_users")
+    autoload :ConnectionAPIEnableUsersGoogleApps, ::File.join(__dir__, "auth0/types/connection_api_enable_users_google_apps")
+    autoload :ConnectionAppDomainAzureAd, ::File.join(__dir__, "auth0/types/connection_app_domain_azure_ad")
+    autoload :ConnectionAssertionDecryptionAlgorithmProfileEnum, ::File.join(__dir__, "auth0/types/connection_assertion_decryption_algorithm_profile_enum")
+    autoload :ConnectionAssertionDecryptionSettings, ::File.join(__dir__, "auth0/types/connection_assertion_decryption_settings")
+    autoload :ConnectionAttributeMapAttributes, ::File.join(__dir__, "auth0/types/connection_attribute_map_attributes")
+    autoload :ConnectionAttributeMapUserinfoScope, ::File.join(__dir__, "auth0/types/connection_attribute_map_userinfo_scope")
+    autoload :ConnectionMappingModeEnumOidc, ::File.join(__dir__, "auth0/types/connection_mapping_mode_enum_oidc")
+    autoload :ConnectionAttributeMapOidc, ::File.join(__dir__, "auth0/types/connection_attribute_map_oidc")
+    autoload :ConnectionMappingModeEnumOkta, ::File.join(__dir__, "auth0/types/connection_mapping_mode_enum_okta")
+    autoload :ConnectionAttributeMapOkta, ::File.join(__dir__, "auth0/types/connection_attribute_map_okta")
+    autoload :DefaultMethodEmailIdentifierEnum, ::File.join(__dir__, "auth0/types/default_method_email_identifier_enum")
+    autoload :DefaultMethodPhoneNumberIdentifierEnum, ::File.join(__dir__, "auth0/types/default_method_phone_number_identifier_enum")
+    autoload :EmailAttributeIdentifier, ::File.join(__dir__, "auth0/types/email_attribute_identifier")
+    autoload :SignupStatusEnum, ::File.join(__dir__, "auth0/types/signup_status_enum")
+    autoload :SignupVerification, ::File.join(__dir__, "auth0/types/signup_verification")
+    autoload :SignupVerified, ::File.join(__dir__, "auth0/types/signup_verified")
+    autoload :VerificationMethodEnum, ::File.join(__dir__, "auth0/types/verification_method_enum")
+    autoload :EmailAttribute, ::File.join(__dir__, "auth0/types/email_attribute")
+    autoload :PhoneAttributeIdentifier, ::File.join(__dir__, "auth0/types/phone_attribute_identifier")
+    autoload :PhoneAttribute, ::File.join(__dir__, "auth0/types/phone_attribute")
+    autoload :SignupSchema, ::File.join(__dir__, "auth0/types/signup_schema")
+    autoload :UsernameAllowedTypes, ::File.join(__dir__, "auth0/types/username_allowed_types")
+    autoload :UsernameAttributeIdentifier, ::File.join(__dir__, "auth0/types/username_attribute_identifier")
+    autoload :UsernameValidation, ::File.join(__dir__, "auth0/types/username_validation")
+    autoload :UsernameAttribute, ::File.join(__dir__, "auth0/types/username_attribute")
+    autoload :ConnectionAttributes, ::File.join(__dir__, "auth0/types/connection_attributes")
+    autoload :ConnectionAuthParamsAdditionalPropertiesOAuth2, ::File.join(__dir__, "auth0/types/connection_auth_params_additional_properties_o_auth2")
+    autoload :ConnectionAuthParamsEmail, ::File.join(__dir__, "auth0/types/connection_auth_params_email")
+    autoload :ConnectionAuthParamsMap, ::File.join(__dir__, "auth0/types/connection_auth_params_map")
+    autoload :ConnectionAuthParamsOAuth2, ::File.join(__dir__, "auth0/types/connection_auth_params_o_auth2")
+    autoload :ConnectionEmailOtpAuthenticationMethod, ::File.join(__dir__, "auth0/types/connection_email_otp_authentication_method")
+    autoload :ConnectionSignupBehaviorEnum, ::File.join(__dir__, "auth0/types/connection_signup_behavior_enum")
+    autoload :ConnectionPasskeyAuthenticationMethod, ::File.join(__dir__, "auth0/types/connection_passkey_authentication_method")
+    autoload :ConnectionPasswordAuthenticationMethod, ::File.join(__dir__, "auth0/types/connection_password_authentication_method")
+    autoload :ConnectionPhoneOtpAuthenticationMethod, ::File.join(__dir__, "auth0/types/connection_phone_otp_authentication_method")
+    autoload :ConnectionAuthenticationMethods, ::File.join(__dir__, "auth0/types/connection_authentication_methods")
+    autoload :ConnectionAuthenticationPurpose, ::File.join(__dir__, "auth0/types/connection_authentication_purpose")
+    autoload :ConnectionAuthorizationEndpoint, ::File.join(__dir__, "auth0/types/connection_authorization_endpoint")
+    autoload :ConnectionBaseURLExact, ::File.join(__dir__, "auth0/types/connection_base_url_exact")
+    autoload :ConnectionBruteForceProtection, ::File.join(__dir__, "auth0/types/connection_brute_force_protection")
+    autoload :ConnectionSha1Thumbprint, ::File.join(__dir__, "auth0/types/connection_sha1thumbprint")
+    autoload :ConnectionCalculatedThumbprintSAML, ::File.join(__dir__, "auth0/types/connection_calculated_thumbprint_saml")
+    autoload :ConnectionCertsAd, ::File.join(__dir__, "auth0/types/connection_certs_ad")
+    autoload :ConnectionClaimTypesSupported, ::File.join(__dir__, "auth0/types/connection_claim_types_supported")
+    autoload :ConnectionClaimsLocalesSupported, ::File.join(__dir__, "auth0/types/connection_claims_locales_supported")
+    autoload :ConnectionClaimsParameterSupported, ::File.join(__dir__, "auth0/types/connection_claims_parameter_supported")
+    autoload :ConnectionClaimsSupported, ::File.join(__dir__, "auth0/types/connection_claims_supported")
+    autoload :ConnectionClientIDBitbucket, ::File.join(__dir__, "auth0/types/connection_client_id_bitbucket")
+    autoload :ConnectionClientID, ::File.join(__dir__, "auth0/types/connection_client_id")
+    autoload :ConnectionClientIDAmazon, ::File.join(__dir__, "auth0/types/connection_client_id_amazon")
+    autoload :ConnectionClientIDAzureAd, ::File.join(__dir__, "auth0/types/connection_client_id_azure_ad")
+    autoload :ConnectionClientIDExact, ::File.join(__dir__, "auth0/types/connection_client_id_exact")
+    autoload :ConnectionClientIDFacebook, ::File.join(__dir__, "auth0/types/connection_client_id_facebook")
+    autoload :ConnectionClientIDGoogleApps, ::File.join(__dir__, "auth0/types/connection_client_id_google_apps")
+    autoload :ConnectionClientIDGoogleOAuth2, ::File.join(__dir__, "auth0/types/connection_client_id_google_o_auth2")
+    autoload :ConnectionClientIDLine, ::File.join(__dir__, "auth0/types/connection_client_id_line")
+    autoload :ConnectionClientIDLinkedin, ::File.join(__dir__, "auth0/types/connection_client_id_linkedin")
+    autoload :ConnectionClientIDOAuth1, ::File.join(__dir__, "auth0/types/connection_client_id_o_auth1")
+    autoload :ConnectionClientIDOAuth2, ::File.join(__dir__, "auth0/types/connection_client_id_o_auth2")
+    autoload :ConnectionClientIDOidc, ::File.join(__dir__, "auth0/types/connection_client_id_oidc")
+    autoload :ConnectionClientIDPaypal, ::File.join(__dir__, "auth0/types/connection_client_id_paypal")
+    autoload :ConnectionClientIDSamlxaaRequestingApp, ::File.join(__dir__, "auth0/types/connection_client_id_samlxaa_requesting_app")
+    autoload :ConnectionClientIDSalesforce, ::File.join(__dir__, "auth0/types/connection_client_id_salesforce")
+    autoload :ConnectionClientIDWindowsLive, ::File.join(__dir__, "auth0/types/connection_client_id_windows_live")
+    autoload :ConnectionOptionsIdpInitiatedClientProtocolEnumSAML, ::File.join(__dir__, "auth0/types/connection_options_idp_initiated_client_protocol_enum_saml")
+    autoload :ConnectionClientProtocolSAML, ::File.join(__dir__, "auth0/types/connection_client_protocol_saml")
+    autoload :ConnectionClientSecret, ::File.join(__dir__, "auth0/types/connection_client_secret")
+    autoload :ConnectionClientSecretAmazon, ::File.join(__dir__, "auth0/types/connection_client_secret_amazon")
+    autoload :ConnectionClientSecretAzureAd, ::File.join(__dir__, "auth0/types/connection_client_secret_azure_ad")
+    autoload :ConnectionClientSecretBitbucket, ::File.join(__dir__, "auth0/types/connection_client_secret_bitbucket")
+    autoload :ConnectionClientSecretExact, ::File.join(__dir__, "auth0/types/connection_client_secret_exact")
+    autoload :ConnectionClientSecretFacebook, ::File.join(__dir__, "auth0/types/connection_client_secret_facebook")
+    autoload :ConnectionClientSecretGoogleApps, ::File.join(__dir__, "auth0/types/connection_client_secret_google_apps")
+    autoload :ConnectionClientSecretGoogleOAuth2, ::File.join(__dir__, "auth0/types/connection_client_secret_google_o_auth2")
+    autoload :ConnectionClientSecretLine, ::File.join(__dir__, "auth0/types/connection_client_secret_line")
+    autoload :ConnectionClientSecretLinkedin, ::File.join(__dir__, "auth0/types/connection_client_secret_linkedin")
+    autoload :ConnectionClientSecretOAuth1, ::File.join(__dir__, "auth0/types/connection_client_secret_o_auth1")
+    autoload :ConnectionClientSecretOAuth2, ::File.join(__dir__, "auth0/types/connection_client_secret_o_auth2")
+    autoload :ConnectionClientSecretOidc, ::File.join(__dir__, "auth0/types/connection_client_secret_oidc")
+    autoload :ConnectionClientSecretPaypal, ::File.join(__dir__, "auth0/types/connection_client_secret_paypal")
+    autoload :ConnectionClientSecretSamlxaaRequestingApp, ::File.join(__dir__, "auth0/types/connection_client_secret_samlxaa_requesting_app")
+    autoload :ConnectionClientSecretSalesforce, ::File.join(__dir__, "auth0/types/connection_client_secret_salesforce")
+    autoload :ConnectionClientSecretWindowsLive, ::File.join(__dir__, "auth0/types/connection_client_secret_windows_live")
+    autoload :ConnectionDisplayName, ::File.join(__dir__, "auth0/types/connection_display_name")
+    autoload :ConnectionEnabledClients, ::File.join(__dir__, "auth0/types/connection_enabled_clients")
+    autoload :ConnectionIsDomainConnection, ::File.join(__dir__, "auth0/types/connection_is_domain_connection")
+    autoload :ConnectionsMetadata, ::File.join(__dir__, "auth0/types/connections_metadata")
+    autoload :ConnectionCommon, ::File.join(__dir__, "auth0/types/connection_common")
+    autoload :ConnectionHttpsUrlWithHttpFallback, ::File.join(__dir__, "auth0/types/connection_https_url_with_http_fallback")
+    autoload :ConnectionCommunityBaseURLSalesforce, ::File.join(__dir__, "auth0/types/connection_community_base_url_salesforce")
+    autoload :ConnectionConfiguration, ::File.join(__dir__, "auth0/types/connection_configuration")
+    autoload :ConnectionConnectedAccountsPurpose, ::File.join(__dir__, "auth0/types/connection_connected_accounts_purpose")
+    autoload :ConnectionConnectedAccountsPurposeXaa, ::File.join(__dir__, "auth0/types/connection_connected_accounts_purpose_xaa")
+    autoload :ConnectionConnectionSettingsPkceEnum, ::File.join(__dir__, "auth0/types/connection_connection_settings_pkce_enum")
+    autoload :ConnectionConnectionSettings, ::File.join(__dir__, "auth0/types/connection_connection_settings")
+    autoload :ConnectionCrossAppAccessResourceAppStatusEnum, ::File.join(__dir__, "auth0/types/connection_cross_app_access_resource_app_status_enum")
+    autoload :ConnectionCrossAppAccessResourceApp, ::File.join(__dir__, "auth0/types/connection_cross_app_access_resource_app")
+    autoload :ConnectionCustomHeadersOAuth2, ::File.join(__dir__, "auth0/types/connection_custom_headers_o_auth2")
+    autoload :ConnectionCustomScripts, ::File.join(__dir__, "auth0/types/connection_custom_scripts")
+    autoload :ConnectionDebugSAML, ::File.join(__dir__, "auth0/types/connection_debug_saml")
+    autoload :ConnectionDecryptionKeySAMLCert, ::File.join(__dir__, "auth0/types/connection_decryption_key_saml_cert")
+    autoload :ConnectionDecryptionKeySAML, ::File.join(__dir__, "auth0/types/connection_decryption_key_saml")
+    autoload :ConnectionDestinationUrlSaml, ::File.join(__dir__, "auth0/types/connection_destination_url_saml")
+    autoload :ConnectionDigestAlgorithmEnumSAML, ::File.join(__dir__, "auth0/types/connection_digest_algorithm_enum_saml")
+    autoload :ConnectionDigestAlgorithmSAML, ::File.join(__dir__, "auth0/types/connection_digest_algorithm_saml")
+    autoload :ConnectionDisableSelfServiceChangePassword, ::File.join(__dir__, "auth0/types/connection_disable_self_service_change_password")
+    autoload :ConnectionDisableSignup, ::File.join(__dir__, "auth0/types/connection_disable_signup")
+    autoload :ConnectionDisableSignupSms, ::File.join(__dir__, "auth0/types/connection_disable_signup_sms")
+    autoload :ConnectionDiscoveryURL, ::File.join(__dir__, "auth0/types/connection_discovery_url")
+    autoload :ConnectionDisplayValuesSupported, ::File.join(__dir__, "auth0/types/connection_display_values_supported")
+    autoload :ConnectionDomainAliasesItemsOne, ::File.join(__dir__, "auth0/types/connection_domain_aliases_items_one")
+    autoload :ConnectionDomainAliases, ::File.join(__dir__, "auth0/types/connection_domain_aliases")
+    autoload :ConnectionDomainAliasesAd, ::File.join(__dir__, "auth0/types/connection_domain_aliases_ad")
+    autoload :ConnectionDomainAliasesAzureAd, ::File.join(__dir__, "auth0/types/connection_domain_aliases_azure_ad")
+    autoload :ConnectionDomainAliasesSAML, ::File.join(__dir__, "auth0/types/connection_domain_aliases_saml")
+    autoload :ConnectionDomainGoogleApps, ::File.join(__dir__, "auth0/types/connection_domain_google_apps")
+    autoload :ConnectionDomainOkta, ::File.join(__dir__, "auth0/types/connection_domain_okta")
+    autoload :ConnectionDpopSigningAlgEnum, ::File.join(__dir__, "auth0/types/connection_dpop_signing_alg_enum")
+    autoload :ConnectionDpopSigningAlgValuesSupported, ::File.join(__dir__, "auth0/types/connection_dpop_signing_alg_values_supported")
+    autoload :ConnectionEmailBodyEmail, ::File.join(__dir__, "auth0/types/connection_email_body_email")
+    autoload :ConnectionEmailEmailSyntax, ::File.join(__dir__, "auth0/types/connection_email_email_syntax")
+    autoload :ConnectionEmailFromEmail, ::File.join(__dir__, "auth0/types/connection_email_from_email")
+    autoload :ConnectionEmailSubjectEmail, ::File.join(__dir__, "auth0/types/connection_email_subject_email")
+    autoload :ConnectionEmailEmail, ::File.join(__dir__, "auth0/types/connection_email_email")
+    autoload :ConnectionEnablePushedAuthorizationRequests, ::File.join(__dir__, "auth0/types/connection_enable_pushed_authorization_requests")
+    autoload :ConnectionEnableScriptContext, ::File.join(__dir__, "auth0/types/connection_enable_script_context")
+    autoload :ConnectionEnabledClient, ::File.join(__dir__, "auth0/types/connection_enabled_client")
+    autoload :ConnectionEnabledDatabaseCustomization, ::File.join(__dir__, "auth0/types/connection_enabled_database_customization")
+    autoload :ConnectionEndSessionEndpoint, ::File.join(__dir__, "auth0/types/connection_end_session_endpoint")
+    autoload :ConnectionEntityIdSaml, ::File.join(__dir__, "auth0/types/connection_entity_id_saml")
+    autoload :ConnectionExtAdmin, ::File.join(__dir__, "auth0/types/connection_ext_admin")
+    autoload :ConnectionExtAgreedTerms, ::File.join(__dir__, "auth0/types/connection_ext_agreed_terms")
+    autoload :ConnectionExtAgreedTermsGoogleApps, ::File.join(__dir__, "auth0/types/connection_ext_agreed_terms_google_apps")
+    autoload :ConnectionExtAssignedPlans, ::File.join(__dir__, "auth0/types/connection_ext_assigned_plans")
+    autoload :ConnectionExtGroups, ::File.join(__dir__, "auth0/types/connection_ext_groups")
+    autoload :ConnectionExtGroupsAzureAd, ::File.join(__dir__, "auth0/types/connection_ext_groups_azure_ad")
+    autoload :ConnectionExtGroupsGoogleApps, ::File.join(__dir__, "auth0/types/connection_ext_groups_google_apps")
+    autoload :ConnectionExtIsAdminGoogleApps, ::File.join(__dir__, "auth0/types/connection_ext_is_admin_google_apps")
+    autoload :ConnectionExtIsSuspended, ::File.join(__dir__, "auth0/types/connection_ext_is_suspended")
+    autoload :ConnectionExtIsSuspendedGoogleApps, ::File.join(__dir__, "auth0/types/connection_ext_is_suspended_google_apps")
+    autoload :ConnectionExtProfile, ::File.join(__dir__, "auth0/types/connection_ext_profile")
+    autoload :ConnectionFieldsMap, ::File.join(__dir__, "auth0/types/connection_fields_map")
+    autoload :ConnectionFieldsMapSAMLValue, ::File.join(__dir__, "auth0/types/connection_fields_map_saml_value")
+    autoload :ConnectionFieldsMapSAML, ::File.join(__dir__, "auth0/types/connection_fields_map_saml")
+    autoload :ConnectionOptions, ::File.join(__dir__, "auth0/types/connection_options")
+    autoload :CrossAppAccessRequestingApp, ::File.join(__dir__, "auth0/types/cross_app_access_requesting_app")
+    autoload :CrossAppAccessResourceAppStatusEnum, ::File.join(__dir__, "auth0/types/cross_app_access_resource_app_status_enum")
+    autoload :CrossAppAccessResourceApp, ::File.join(__dir__, "auth0/types/cross_app_access_resource_app")
+    autoload :ConnectionForList, ::File.join(__dir__, "auth0/types/connection_for_list")
+    autoload :ConnectionForOrganization, ::File.join(__dir__, "auth0/types/connection_for_organization")
+    autoload :ConnectionForwardReqInfoSms, ::File.join(__dir__, "auth0/types/connection_forward_req_info_sms")
+    autoload :ConnectionScopeItem, ::File.join(__dir__, "auth0/types/connection_scope_item")
+    autoload :ConnectionScopeArray, ::File.join(__dir__, "auth0/types/connection_scope_array")
+    autoload :ConnectionFreeformScopesAmazon, ::File.join(__dir__, "auth0/types/connection_freeform_scopes_amazon")
+    autoload :ConnectionFreeformScopesGoogleOAuth2, ::File.join(__dir__, "auth0/types/connection_freeform_scopes_google_o_auth2")
+    autoload :ConnectionFreeformScopesLinkedin, ::File.join(__dir__, "auth0/types/connection_freeform_scopes_linkedin")
+    autoload :ConnectionFreeformScopesPaypal, ::File.join(__dir__, "auth0/types/connection_freeform_scopes_paypal")
+    autoload :ConnectionFreeformScopesSalesforce, ::File.join(__dir__, "auth0/types/connection_freeform_scopes_salesforce")
+    autoload :ConnectionFreeformScopesWindowsLive, ::File.join(__dir__, "auth0/types/connection_freeform_scopes_windows_live")
+    autoload :ConnectionFromSms, ::File.join(__dir__, "auth0/types/connection_from_sms")
+    autoload :ConnectionGatewayAuthentication, ::File.join(__dir__, "auth0/types/connection_gateway_authentication")
+    autoload :ConnectionGatewayAuthenticationAudienceSms, ::File.join(__dir__, "auth0/types/connection_gateway_authentication_audience_sms")
+    autoload :ConnectionGatewayAuthenticationMethodSms, ::File.join(__dir__, "auth0/types/connection_gateway_authentication_method_sms")
+    autoload :ConnectionGatewayAuthenticationSubjectSms, ::File.join(__dir__, "auth0/types/connection_gateway_authentication_subject_sms")
+    autoload :ConnectionGatewayAuthenticationSms, ::File.join(__dir__, "auth0/types/connection_gateway_authentication_sms")
+    autoload :ConnectionGatewayURLSms, ::File.join(__dir__, "auth0/types/connection_gateway_url_sms")
+    autoload :ConnectionGlobalTokenRevocationJwtIssSAML, ::File.join(__dir__, "auth0/types/connection_global_token_revocation_jwt_iss_saml")
+    autoload :ConnectionGlobalTokenRevocationJwtSubSAML, ::File.join(__dir__, "auth0/types/connection_global_token_revocation_jwt_sub_saml")
+    autoload :ConnectionGrantTypesSupported, ::File.join(__dir__, "auth0/types/connection_grant_types_supported")
+    autoload :ConnectionHandleLoginFromSocialGoogleApps, ::File.join(__dir__, "auth0/types/connection_handle_login_from_social_google_apps")
+    autoload :ConnectionHttpsUrlWithHttpFallback2048, ::File.join(__dir__, "auth0/types/connection_https_url_with_http_fallback2048")
+    autoload :ConnectionIconURL, ::File.join(__dir__, "auth0/types/connection_icon_url")
+    autoload :ConnectionIconURLAdfs, ::File.join(__dir__, "auth0/types/connection_icon_url_adfs")
+    autoload :ConnectionIconURLAzureAd, ::File.join(__dir__, "auth0/types/connection_icon_url_azure_ad")
+    autoload :ConnectionIconURLGoogleApps, ::File.join(__dir__, "auth0/types/connection_icon_url_google_apps")
+    autoload :ConnectionIconURLGoogleOAuth2, ::File.join(__dir__, "auth0/types/connection_icon_url_google_o_auth2")
+    autoload :ConnectionIconUrlSaml, ::File.join(__dir__, "auth0/types/connection_icon_url_saml")
+    autoload :ConnectionID, ::File.join(__dir__, "auth0/types/connection_id")
+    autoload :ConnectionIDTokenEncryptionAlgValuesSupported, ::File.join(__dir__, "auth0/types/connection_id_token_encryption_alg_values_supported")
+    autoload :ConnectionIDTokenEncryptionEncValuesSupported, ::File.join(__dir__, "auth0/types/connection_id_token_encryption_enc_values_supported")
+    autoload :ConnectionIDTokenSessionExpirySupported, ::File.join(__dir__, "auth0/types/connection_id_token_session_expiry_supported")
+    autoload :ConnectionIDTokenSignedResponseAlgEnum, ::File.join(__dir__, "auth0/types/connection_id_token_signed_response_alg_enum")
+    autoload :ConnectionIDTokenSignedResponseAlgs, ::File.join(__dir__, "auth0/types/connection_id_token_signed_response_algs")
+    autoload :ConnectionIDTokenSigningAlgValuesSupported, ::File.join(__dir__, "auth0/types/connection_id_token_signing_alg_values_supported")
+    autoload :ConnectionIdentifierPrecedenceEnum, ::File.join(__dir__, "auth0/types/connection_identifier_precedence_enum")
+    autoload :ConnectionIdentifierPrecedence, ::File.join(__dir__, "auth0/types/connection_identifier_precedence")
+    autoload :ConnectionIdentityAPIEnumAzureAd, ::File.join(__dir__, "auth0/types/connection_identity_api_enum_azure_ad")
+    autoload :ConnectionIdentityAPIAzureAd, ::File.join(__dir__, "auth0/types/connection_identity_api_azure_ad")
+    autoload :ConnectionIdentityProviderEnum, ::File.join(__dir__, "auth0/types/connection_identity_provider_enum")
+    autoload :ConnectionImportMode, ::File.join(__dir__, "auth0/types/connection_import_mode")
+    autoload :ConnectionIpsAd, ::File.join(__dir__, "auth0/types/connection_ips_ad")
+    autoload :ConnectionIssuer, ::File.join(__dir__, "auth0/types/connection_issuer")
+    autoload :ConnectionJwksURI, ::File.join(__dir__, "auth0/types/connection_jwks_uri")
+    autoload :ConnectionKeyUseEnum, ::File.join(__dir__, "auth0/types/connection_key_use_enum")
+    autoload :ConnectionKey, ::File.join(__dir__, "auth0/types/connection_key")
+    autoload :ConnectionMaxGroupsToRetrieve, ::File.join(__dir__, "auth0/types/connection_max_groups_to_retrieve")
+    autoload :ConnectionMessagingServiceSidSms, ::File.join(__dir__, "auth0/types/connection_messaging_service_sid_sms")
+    autoload :ConnectionMetadataUrlSaml, ::File.join(__dir__, "auth0/types/connection_metadata_url_saml")
+    autoload :ConnectionMetadataXML, ::File.join(__dir__, "auth0/types/connection_metadata_xml")
+    autoload :ConnectionMetadataXMLAdfs, ::File.join(__dir__, "auth0/types/connection_metadata_xml_adfs")
+    autoload :ConnectionMetadataXmlSaml, ::File.join(__dir__, "auth0/types/connection_metadata_xml_saml")
+    autoload :ConnectionMfa, ::File.join(__dir__, "auth0/types/connection_mfa")
+    autoload :ConnectionName, ::File.join(__dir__, "auth0/types/connection_name")
+    autoload :ConnectionNamePrefixTemplate, ::File.join(__dir__, "auth0/types/connection_name_prefix_template")
+    autoload :ConnectionNonPersistentAttrs, ::File.join(__dir__, "auth0/types/connection_non_persistent_attrs")
+    autoload :ConnectionOpPolicyURI, ::File.join(__dir__, "auth0/types/connection_op_policy_uri")
+    autoload :ConnectionOpTosURI, ::File.join(__dir__, "auth0/types/connection_op_tos_uri")
+    autoload :ConnectionOptionsCommon, ::File.join(__dir__, "auth0/types/connection_options_common")
+    autoload :ConnectionSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/connection_set_user_root_attributes_enum")
+    autoload :ConnectionSignInEndpointAd, ::File.join(__dir__, "auth0/types/connection_sign_in_endpoint_ad")
+    autoload :ConnectionTenantDomainAd, ::File.join(__dir__, "auth0/types/connection_tenant_domain_ad")
+    autoload :ConnectionThumbprintsAd, ::File.join(__dir__, "auth0/types/connection_thumbprints_ad")
+    autoload :ConnectionThumbprintsSha384Ad, ::File.join(__dir__, "auth0/types/connection_thumbprints_sha384ad")
+    autoload :ConnectionUpstreamAliasEnum, ::File.join(__dir__, "auth0/types/connection_upstream_alias_enum")
+    autoload :ConnectionUpstreamAlias, ::File.join(__dir__, "auth0/types/connection_upstream_alias")
+    autoload :ConnectionUpstreamValue, ::File.join(__dir__, "auth0/types/connection_upstream_value")
+    autoload :ConnectionUpstreamAdditionalProperties, ::File.join(__dir__, "auth0/types/connection_upstream_additional_properties")
+    autoload :ConnectionUpstreamParams, ::File.join(__dir__, "auth0/types/connection_upstream_params")
+    autoload :ConnectionOptionsAd, ::File.join(__dir__, "auth0/types/connection_options_ad")
+    autoload :ConnectionShouldTrustEmailVerifiedConnectionEnum, ::File.join(__dir__, "auth0/types/connection_should_trust_email_verified_connection_enum")
+    autoload :ConnectionSignInEndpointAdfs, ::File.join(__dir__, "auth0/types/connection_sign_in_endpoint_adfs")
+    autoload :ConnectionTenantDomain, ::File.join(__dir__, "auth0/types/connection_tenant_domain")
+    autoload :ConnectionThumbprints, ::File.join(__dir__, "auth0/types/connection_thumbprints")
+    autoload :ConnectionThumbprintsSha384, ::File.join(__dir__, "auth0/types/connection_thumbprints_sha384")
+    autoload :ConnectionOptionsAdfs, ::File.join(__dir__, "auth0/types/connection_options_adfs")
+    autoload :ConnectionScopeAmazon, ::File.join(__dir__, "auth0/types/connection_scope_amazon")
+    autoload :ConnectionOptionsAmazon, ::File.join(__dir__, "auth0/types/connection_options_amazon")
+    autoload :ConnectionOptionsApple, ::File.join(__dir__, "auth0/types/connection_options_apple")
+    autoload :ConnectionOtpChannelSettings, ::File.join(__dir__, "auth0/types/connection_otp_channel_settings")
+    autoload :ConnectionOtpSettings, ::File.join(__dir__, "auth0/types/connection_otp_settings")
+    autoload :ConnectionPasskeyChallengeUIEnum, ::File.join(__dir__, "auth0/types/connection_passkey_challenge_ui_enum")
+    autoload :ConnectionPasskeyOptions, ::File.join(__dir__, "auth0/types/connection_passkey_options")
+    autoload :ConnectionPasswordComplexityOptions, ::File.join(__dir__, "auth0/types/connection_password_complexity_options")
+    autoload :ConnectionPasswordDictionaryOptions, ::File.join(__dir__, "auth0/types/connection_password_dictionary_options")
+    autoload :ConnectionPasswordHistoryOptions, ::File.join(__dir__, "auth0/types/connection_password_history_options")
+    autoload :ConnectionPasswordNoPersonalInfoOptions, ::File.join(__dir__, "auth0/types/connection_password_no_personal_info_options")
+    autoload :PasswordCharacterTypeEnum, ::File.join(__dir__, "auth0/types/password_character_type_enum")
+    autoload :PasswordCharacterTypeRulePolicyEnum, ::File.join(__dir__, "auth0/types/password_character_type_rule_policy_enum")
+    autoload :PasswordIdenticalCharactersPolicyEnum, ::File.join(__dir__, "auth0/types/password_identical_characters_policy_enum")
+    autoload :PasswordMaxLengthExceededPolicyEnum, ::File.join(__dir__, "auth0/types/password_max_length_exceeded_policy_enum")
+    autoload :PasswordSequentialCharactersPolicyEnum, ::File.join(__dir__, "auth0/types/password_sequential_characters_policy_enum")
+    autoload :ConnectionPasswordOptionsComplexity, ::File.join(__dir__, "auth0/types/connection_password_options_complexity")
+    autoload :PasswordDefaultDictionariesEnum, ::File.join(__dir__, "auth0/types/password_default_dictionaries_enum")
+    autoload :PasswordDictionaryMatchTypeEnum, ::File.join(__dir__, "auth0/types/password_dictionary_match_type_enum")
+    autoload :ConnectionPasswordOptionsDictionary, ::File.join(__dir__, "auth0/types/connection_password_options_dictionary")
+    autoload :ConnectionPasswordOptionsHistory, ::File.join(__dir__, "auth0/types/connection_password_options_history")
+    autoload :ConnectionPasswordOptionsProfileData, ::File.join(__dir__, "auth0/types/connection_password_options_profile_data")
+    autoload :ConnectionPasswordOptions, ::File.join(__dir__, "auth0/types/connection_password_options")
+    autoload :ConnectionPasswordPolicyEnum, ::File.join(__dir__, "auth0/types/connection_password_policy_enum")
+    autoload :ConnectionRealmFallback, ::File.join(__dir__, "auth0/types/connection_realm_fallback")
+    autoload :ConnectionRequiresUsername, ::File.join(__dir__, "auth0/types/connection_requires_username")
+    autoload :ConnectionUsernameValidationOptions, ::File.join(__dir__, "auth0/types/connection_username_validation_options")
+    autoload :ConnectionValidationOptions, ::File.join(__dir__, "auth0/types/connection_validation_options")
+    autoload :ConnectionOptionsAuth0, ::File.join(__dir__, "auth0/types/connection_options_auth0")
+    autoload :ConnectionOptionsAuth0Oidc, ::File.join(__dir__, "auth0/types/connection_options_auth0oidc")
+    autoload :ConnectionScopeAzureAd, ::File.join(__dir__, "auth0/types/connection_scope_azure_ad")
+    autoload :ConnectionTenantDomainAzureAdOne, ::File.join(__dir__, "auth0/types/connection_tenant_domain_azure_ad_one")
+    autoload :ConnectionTenantIDAzureAd, ::File.join(__dir__, "auth0/types/connection_tenant_id_azure_ad")
+    autoload :ConnectionUseCommonEndpointAzureAd, ::File.join(__dir__, "auth0/types/connection_use_common_endpoint_azure_ad")
+    autoload :ConnectionUseridAttributeEnumAzureAd, ::File.join(__dir__, "auth0/types/connection_userid_attribute_enum_azure_ad")
+    autoload :ConnectionUseridAttributeAzureAd, ::File.join(__dir__, "auth0/types/connection_userid_attribute_azure_ad")
+    autoload :ConnectionWaadProtocolEnumAzureAd, ::File.join(__dir__, "auth0/types/connection_waad_protocol_enum_azure_ad")
+    autoload :ConnectionWaadProtocol, ::File.join(__dir__, "auth0/types/connection_waad_protocol")
+    autoload :ConnectionOptionsAzureAd, ::File.join(__dir__, "auth0/types/connection_options_azure_ad")
+    autoload :ConnectionScopeOAuth2, ::File.join(__dir__, "auth0/types/connection_scope_o_auth2")
+    autoload :ConnectionOptionsOAuth2Common, ::File.join(__dir__, "auth0/types/connection_options_o_auth2common")
+    autoload :ConnectionOptionsBaidu, ::File.join(__dir__, "auth0/types/connection_options_baidu")
+    autoload :ConnectionProfileBitbucket, ::File.join(__dir__, "auth0/types/connection_profile_bitbucket")
+    autoload :ConnectionOptionsBitbucket, ::File.join(__dir__, "auth0/types/connection_options_bitbucket")
+    autoload :ConnectionOptionsBitly, ::File.join(__dir__, "auth0/types/connection_options_bitly")
+    autoload :ConnectionOptionsBox, ::File.join(__dir__, "auth0/types/connection_options_box")
+    autoload :ConnectionOptionsClientIDGithub, ::File.join(__dir__, "auth0/types/connection_options_client_id_github")
+    autoload :ConnectionOptionsClientIDTwitter, ::File.join(__dir__, "auth0/types/connection_options_client_id_twitter")
+    autoload :ConnectionOptionsClientSecretGithub, ::File.join(__dir__, "auth0/types/connection_options_client_secret_github")
+    autoload :ConnectionOptionsClientSecretTwitter, ::File.join(__dir__, "auth0/types/connection_options_client_secret_twitter")
+    autoload :ConnectionPushedAuthorizationRequestEndpoint, ::File.join(__dir__, "auth0/types/connection_pushed_authorization_request_endpoint")
+    autoload :ConnectionRegistrationEndpoint, ::File.join(__dir__, "auth0/types/connection_registration_endpoint")
+    autoload :ConnectionRequestObjectEncryptionAlgValuesSupported, ::File.join(__dir__, "auth0/types/connection_request_object_encryption_alg_values_supported")
+    autoload :ConnectionRequestObjectEncryptionEncValuesSupported, ::File.join(__dir__, "auth0/types/connection_request_object_encryption_enc_values_supported")
+    autoload :ConnectionRequestObjectSigningAlgValuesSupported, ::File.join(__dir__, "auth0/types/connection_request_object_signing_alg_values_supported")
+    autoload :ConnectionRequestParameterSupported, ::File.join(__dir__, "auth0/types/connection_request_parameter_supported")
+    autoload :ConnectionRequestURIParameterSupported, ::File.join(__dir__, "auth0/types/connection_request_uri_parameter_supported")
+    autoload :ConnectionRequirePushedAuthorizationRequests, ::File.join(__dir__, "auth0/types/connection_require_pushed_authorization_requests")
+    autoload :ConnectionRequireRequestURIRegistration, ::File.join(__dir__, "auth0/types/connection_require_request_uri_registration")
+    autoload :ConnectionResponseModesSupported, ::File.join(__dir__, "auth0/types/connection_response_modes_supported")
+    autoload :ConnectionResponseTypesSupported, ::File.join(__dir__, "auth0/types/connection_response_types_supported")
+    autoload :ConnectionScopesSupported, ::File.join(__dir__, "auth0/types/connection_scopes_supported")
+    autoload :ConnectionServiceDocumentation, ::File.join(__dir__, "auth0/types/connection_service_documentation")
+    autoload :ConnectionSubjectTypesSupported, ::File.join(__dir__, "auth0/types/connection_subject_types_supported")
+    autoload :ConnectionTokenEndpoint, ::File.join(__dir__, "auth0/types/connection_token_endpoint")
+    autoload :ConnectionTokenEndpointAuthMethodsSupported, ::File.join(__dir__, "auth0/types/connection_token_endpoint_auth_methods_supported")
+    autoload :ConnectionTokenEndpointAuthSigningAlgValuesSupported, ::File.join(__dir__, "auth0/types/connection_token_endpoint_auth_signing_alg_values_supported")
+    autoload :ConnectionUILocalesSupported, ::File.join(__dir__, "auth0/types/connection_ui_locales_supported")
+    autoload :ConnectionUserinfoEncryptionAlgValuesSupported, ::File.join(__dir__, "auth0/types/connection_userinfo_encryption_alg_values_supported")
+    autoload :ConnectionUserinfoEncryptionEncValuesSupported, ::File.join(__dir__, "auth0/types/connection_userinfo_encryption_enc_values_supported")
+    autoload :ConnectionUserinfoEndpoint, ::File.join(__dir__, "auth0/types/connection_userinfo_endpoint")
+    autoload :ConnectionUserinfoSigningAlgValuesSupported, ::File.join(__dir__, "auth0/types/connection_userinfo_signing_alg_values_supported")
+    autoload :ConnectionOptionsOidcMetadata, ::File.join(__dir__, "auth0/types/connection_options_oidc_metadata")
+    autoload :ConnectionScopeOidc, ::File.join(__dir__, "auth0/types/connection_scope_oidc")
+    autoload :ConnectionSendBackChannelNonce, ::File.join(__dir__, "auth0/types/connection_send_back_channel_nonce")
+    autoload :ConnectionTokenEndpointAuthMethodEnum, ::File.join(__dir__, "auth0/types/connection_token_endpoint_auth_method_enum")
+    autoload :ConnectionTokenEndpointAuthSigningAlgEnum, ::File.join(__dir__, "auth0/types/connection_token_endpoint_auth_signing_alg_enum")
+    autoload :ConnectionTokenEndpointJwtcaAudFormatEnumOidc, ::File.join(__dir__, "auth0/types/connection_token_endpoint_jwtca_aud_format_enum_oidc")
+    autoload :ConnectionUseOauthSpecScope, ::File.join(__dir__, "auth0/types/connection_use_oauth_spec_scope")
+    autoload :ConnectionOptionsCommonOidc, ::File.join(__dir__, "auth0/types/connection_options_common_oidc")
+    autoload :ConnectionOptionsIdpinitiatedSAML, ::File.join(__dir__, "auth0/types/connection_options_idpinitiated_saml")
+    autoload :ConnectionProtocolBindingEnumSAML, ::File.join(__dir__, "auth0/types/connection_protocol_binding_enum_saml")
+    autoload :ConnectionProtocolBindingSAML, ::File.join(__dir__, "auth0/types/connection_protocol_binding_saml")
+    autoload :ConnectionSignInEndpointSAML, ::File.join(__dir__, "auth0/types/connection_sign_in_endpoint_saml")
+    autoload :ConnectionSignSAMLRequestSAML, ::File.join(__dir__, "auth0/types/connection_sign_saml_request_saml")
+    autoload :ConnectionSignatureAlgorithmEnumSAML, ::File.join(__dir__, "auth0/types/connection_signature_algorithm_enum_saml")
+    autoload :ConnectionSignatureAlgorithmSAML, ::File.join(__dir__, "auth0/types/connection_signature_algorithm_saml")
+    autoload :ConnectionSigningCertificateDerSAML, ::File.join(__dir__, "auth0/types/connection_signing_certificate_der_saml")
+    autoload :ConnectionTenantDomainSAML, ::File.join(__dir__, "auth0/types/connection_tenant_domain_saml")
+    autoload :ConnectionThumbprintsSAML, ::File.join(__dir__, "auth0/types/connection_thumbprints_saml")
+    autoload :ConnectionThumbprintsSha384SAML, ::File.join(__dir__, "auth0/types/connection_thumbprints_sha384saml")
+    autoload :ConnectionOptionsCommonSAML, ::File.join(__dir__, "auth0/types/connection_options_common_saml")
+    autoload :ConnectionOptionsCustom, ::File.join(__dir__, "auth0/types/connection_options_custom")
+    autoload :ConnectionOptionsDaccount, ::File.join(__dir__, "auth0/types/connection_options_daccount")
+    autoload :ConnectionOptionsDeflateSAML, ::File.join(__dir__, "auth0/types/connection_options_deflate_saml")
+    autoload :ConnectionOptionsDropbox, ::File.join(__dir__, "auth0/types/connection_options_dropbox")
+    autoload :ConnectionOptionsDwolla, ::File.join(__dir__, "auth0/types/connection_options_dwolla")
+    autoload :ConnectionTotpLengthPasswordless, ::File.join(__dir__, "auth0/types/connection_totp_length_passwordless")
+    autoload :ConnectionTotpLengthEmail, ::File.join(__dir__, "auth0/types/connection_totp_length_email")
+    autoload :ConnectionTotpTimeStepPasswordless, ::File.join(__dir__, "auth0/types/connection_totp_time_step_passwordless")
+    autoload :ConnectionTotpTimeStepEmail, ::File.join(__dir__, "auth0/types/connection_totp_time_step_email")
+    autoload :ConnectionTotpEmail, ::File.join(__dir__, "auth0/types/connection_totp_email")
+    autoload :ConnectionOptionsEmail, ::File.join(__dir__, "auth0/types/connection_options_email")
+    autoload :ConnectionOptionsOAuth1Common, ::File.join(__dir__, "auth0/types/connection_options_o_auth1common")
+    autoload :ConnectionOptionsEvernote, ::File.join(__dir__, "auth0/types/connection_options_evernote")
+    autoload :ConnectionOptionsExact, ::File.join(__dir__, "auth0/types/connection_options_exact")
+    autoload :ConnectionScopeArrayFacebook, ::File.join(__dir__, "auth0/types/connection_scope_array_facebook")
+    autoload :ConnectionScopeFacebook, ::File.join(__dir__, "auth0/types/connection_scope_facebook")
+    autoload :ConnectionUpstreamParamsFacebook, ::File.join(__dir__, "auth0/types/connection_upstream_params_facebook")
+    autoload :ConnectionOptionsFacebook, ::File.join(__dir__, "auth0/types/connection_options_facebook")
+    autoload :ConnectionOptionsFitbit, ::File.join(__dir__, "auth0/types/connection_options_fitbit")
+    autoload :ConnectionOptionsFreeformScopesGithub, ::File.join(__dir__, "auth0/types/connection_options_freeform_scopes_github")
+    autoload :ConnectionOptionsScopeGithub, ::File.join(__dir__, "auth0/types/connection_options_scope_github")
+    autoload :ConnectionOptionsGitHub, ::File.join(__dir__, "auth0/types/connection_options_git_hub")
+    autoload :ConnectionScopeItemGoogleApps, ::File.join(__dir__, "auth0/types/connection_scope_item_google_apps")
+    autoload :ConnectionScopeGoogleApps, ::File.join(__dir__, "auth0/types/connection_scope_google_apps")
+    autoload :ConnectionTenantDomainGoogleApps, ::File.join(__dir__, "auth0/types/connection_tenant_domain_google_apps")
+    autoload :ConnectionOptionsGoogleApps, ::File.join(__dir__, "auth0/types/connection_options_google_apps")
+    autoload :ConnectionScopeGoogleOAuth2, ::File.join(__dir__, "auth0/types/connection_scope_google_o_auth2")
+    autoload :ConnectionOptionsGoogleOAuth2, ::File.join(__dir__, "auth0/types/connection_options_google_o_auth2")
+    autoload :ConnectionOptionsIP, ::File.join(__dir__, "auth0/types/connection_options_ip")
+    autoload :ConnectionOptionsInstagram, ::File.join(__dir__, "auth0/types/connection_options_instagram")
+    autoload :ConnectionOptionsLine, ::File.join(__dir__, "auth0/types/connection_options_line")
+    autoload :ConnectionScopeLinkedin, ::File.join(__dir__, "auth0/types/connection_scope_linkedin")
+    autoload :ConnectionStrategyVersionEnumLinkedin, ::File.join(__dir__, "auth0/types/connection_strategy_version_enum_linkedin")
+    autoload :ConnectionOptionsLinkedin, ::File.join(__dir__, "auth0/types/connection_options_linkedin")
+    autoload :ConnectionRequestTokenUrloAuth1, ::File.join(__dir__, "auth0/types/connection_request_token_urlo_auth1")
+    autoload :ConnectionScriptsOAuth1, ::File.join(__dir__, "auth0/types/connection_scripts_o_auth1")
+    autoload :ConnectionSignatureMethodOAuth1, ::File.join(__dir__, "auth0/types/connection_signature_method_o_auth1")
+    autoload :ConnectionUserAuthorizationUrloAuth1, ::File.join(__dir__, "auth0/types/connection_user_authorization_urlo_auth1")
+    autoload :ConnectionOptionsOAuth1, ::File.join(__dir__, "auth0/types/connection_options_o_auth1")
+    autoload :ConnectionScriptsOAuth2, ::File.join(__dir__, "auth0/types/connection_scripts_o_auth2")
+    autoload :ConnectionOptionsOAuth2, ::File.join(__dir__, "auth0/types/connection_options_o_auth2")
+    autoload :ConnectionTypeEnumOidc, ::File.join(__dir__, "auth0/types/connection_type_enum_oidc")
+    autoload :ConnectionOptionsOidc, ::File.join(__dir__, "auth0/types/connection_options_oidc")
+    autoload :ConnectionOptionsOffice365, ::File.join(__dir__, "auth0/types/connection_options_office365")
+    autoload :ConnectionTypeEnumOkta, ::File.join(__dir__, "auth0/types/connection_type_enum_okta")
+    autoload :ConnectionOptionsOkta, ::File.join(__dir__, "auth0/types/connection_options_okta")
+    autoload :ConnectionScopePaypal, ::File.join(__dir__, "auth0/types/connection_scope_paypal")
+    autoload :ConnectionOptionsPaypal, ::File.join(__dir__, "auth0/types/connection_options_paypal")
+    autoload :ConnectionPingFederateBaseURLPingFederate, ::File.join(__dir__, "auth0/types/connection_ping_federate_base_url_ping_federate")
+    autoload :ConnectionPingFederateBaseURL, ::File.join(__dir__, "auth0/types/connection_ping_federate_base_url")
+    autoload :ConnectionSigningCertificatePemPingFederate, ::File.join(__dir__, "auth0/types/connection_signing_certificate_pem_ping_federate")
+    autoload :ConnectionOptionsPingFederate, ::File.join(__dir__, "auth0/types/connection_options_ping_federate")
+    autoload :ConnectionOptionsPlanningCenter, ::File.join(__dir__, "auth0/types/connection_options_planning_center")
+    autoload :ConnectionOptionsProtocolEnumTwitter, ::File.join(__dir__, "auth0/types/connection_options_protocol_enum_twitter")
+    autoload :ConnectionRecipientUrlSaml, ::File.join(__dir__, "auth0/types/connection_recipient_url_saml")
+    autoload :ConnectionRequestTemplateSAML, ::File.join(__dir__, "auth0/types/connection_request_template_saml")
+    autoload :ConnectionSignOutEndpointSAML, ::File.join(__dir__, "auth0/types/connection_sign_out_endpoint_saml")
+    autoload :ConnectionSigningCertificatePemSAML, ::File.join(__dir__, "auth0/types/connection_signing_certificate_pem_saml")
+    autoload :ConnectionSigningCertSAML, ::File.join(__dir__, "auth0/types/connection_signing_cert_saml")
+    autoload :ConnectionSigningKeySAML, ::File.join(__dir__, "auth0/types/connection_signing_key_saml")
+    autoload :ConnectionUserIDAttributeSAML, ::File.join(__dir__, "auth0/types/connection_user_id_attribute_saml")
+    autoload :ConnectionOptionsSAML, ::File.join(__dir__, "auth0/types/connection_options_saml")
+    autoload :ConnectionProviderEnumSms, ::File.join(__dir__, "auth0/types/connection_provider_enum_sms")
+    autoload :ConnectionProviderSms, ::File.join(__dir__, "auth0/types/connection_provider_sms")
+    autoload :ConnectionTemplateSms, ::File.join(__dir__, "auth0/types/connection_template_sms")
+    autoload :ConnectionTemplateSyntaxEnumSms, ::File.join(__dir__, "auth0/types/connection_template_syntax_enum_sms")
+    autoload :ConnectionTotpLengthSms, ::File.join(__dir__, "auth0/types/connection_totp_length_sms")
+    autoload :ConnectionTotpTimeStepSms, ::File.join(__dir__, "auth0/types/connection_totp_time_step_sms")
+    autoload :ConnectionTotpSms, ::File.join(__dir__, "auth0/types/connection_totp_sms")
+    autoload :ConnectionTwilioSidSms, ::File.join(__dir__, "auth0/types/connection_twilio_sid_sms")
+    autoload :ConnectionTwilioTokenSms, ::File.join(__dir__, "auth0/types/connection_twilio_token_sms")
+    autoload :ConnectionOptionsSms, ::File.join(__dir__, "auth0/types/connection_options_sms")
+    autoload :ConnectionScopeSalesforce, ::File.join(__dir__, "auth0/types/connection_scope_salesforce")
+    autoload :ConnectionOptionsSalesforce, ::File.join(__dir__, "auth0/types/connection_options_salesforce")
+    autoload :ConnectionOptionsSalesforceCommunity, ::File.join(__dir__, "auth0/types/connection_options_salesforce_community")
+    autoload :ConnectionOptionsScopeTwitter, ::File.join(__dir__, "auth0/types/connection_options_scope_twitter")
+    autoload :ConnectionOptionsSharepoint, ::File.join(__dir__, "auth0/types/connection_options_sharepoint")
+    autoload :ConnectionOptionsShop, ::File.join(__dir__, "auth0/types/connection_options_shop")
+    autoload :ConnectionOptionsShopify, ::File.join(__dir__, "auth0/types/connection_options_shopify")
+    autoload :ConnectionOptionsSoundcloud, ::File.join(__dir__, "auth0/types/connection_options_soundcloud")
+    autoload :ConnectionOptionsThirtySevenSignals, ::File.join(__dir__, "auth0/types/connection_options_thirty_seven_signals")
+    autoload :ConnectionOptionsTwitter, ::File.join(__dir__, "auth0/types/connection_options_twitter")
+    autoload :ConnectionOptionsUntappd, ::File.join(__dir__, "auth0/types/connection_options_untappd")
+    autoload :ConnectionOptionsVkontakte, ::File.join(__dir__, "auth0/types/connection_options_vkontakte")
+    autoload :ConnectionOptionsWeibo, ::File.join(__dir__, "auth0/types/connection_options_weibo")
+    autoload :ConnectionScopeArrayWindowsLive, ::File.join(__dir__, "auth0/types/connection_scope_array_windows_live")
+    autoload :ConnectionStrategyVersionEnumWindowsLive, ::File.join(__dir__, "auth0/types/connection_strategy_version_enum_windows_live")
+    autoload :ConnectionOptionsWindowsLive, ::File.join(__dir__, "auth0/types/connection_options_windows_live")
+    autoload :ConnectionOptionsWordpress, ::File.join(__dir__, "auth0/types/connection_options_wordpress")
+    autoload :ConnectionOptionsYahoo, ::File.join(__dir__, "auth0/types/connection_options_yahoo")
+    autoload :ConnectionOptionsYandex, ::File.join(__dir__, "auth0/types/connection_options_yandex")
+    autoload :ConnectionProfileConfig, ::File.join(__dir__, "auth0/types/connection_profile_config")
+    autoload :ConnectionProfileCrossAppAccessResourceAppStatusValueEnum, ::File.join(__dir__, "auth0/types/connection_profile_cross_app_access_resource_app_status_value_enum")
+    autoload :ConnectionProfileCrossAppAccessResourceAppStatusAllowedValuesEnum, ::File.join(__dir__, "auth0/types/connection_profile_cross_app_access_resource_app_status_allowed_values_enum")
+    autoload :ConnectionProfileCrossAppAccessResourceAppStatusDefaultValueEnum, ::File.join(__dir__, "auth0/types/connection_profile_cross_app_access_resource_app_status_default_value_enum")
+    autoload :ConnectionProfileCrossAppAccessResourceAppStatus, ::File.join(__dir__, "auth0/types/connection_profile_cross_app_access_resource_app_status")
+    autoload :ConnectionProfileCrossAppAccessResourceApp, ::File.join(__dir__, "auth0/types/connection_profile_cross_app_access_resource_app")
+    autoload :EnabledFeaturesEnum, ::File.join(__dir__, "auth0/types/enabled_features_enum")
+    autoload :ConnectionProfileEnabledFeatures, ::File.join(__dir__, "auth0/types/connection_profile_enabled_features")
+    autoload :ConnectionProfileID, ::File.join(__dir__, "auth0/types/connection_profile_id")
+    autoload :ConnectionProfileName, ::File.join(__dir__, "auth0/types/connection_profile_name")
+    autoload :ConnectionProfileOrganizationAssignMembershipOnLoginEnum, ::File.join(__dir__, "auth0/types/connection_profile_organization_assign_membership_on_login_enum")
+    autoload :ConnectionProfileOrganizationShowAsButtonEnum, ::File.join(__dir__, "auth0/types/connection_profile_organization_show_as_button_enum")
+    autoload :ConnectionProfileOrganization, ::File.join(__dir__, "auth0/types/connection_profile_organization")
+    autoload :ConnectionProfileProvisioningGoogleWorkspaceSyncUsers, ::File.join(__dir__, "auth0/types/connection_profile_provisioning_google_workspace_sync_users")
+    autoload :ConnectionProfileProvisioningGoogleWorkspace, ::File.join(__dir__, "auth0/types/connection_profile_provisioning_google_workspace")
+    autoload :ConnectionProfileProvisioningSCIMTokenDefaultExpiry, ::File.join(__dir__, "auth0/types/connection_profile_provisioning_scim_token_default_expiry")
+    autoload :ConnectionProfileProvisioningSCIMTokenMaxAllowedExpiry, ::File.join(__dir__, "auth0/types/connection_profile_provisioning_scim_token_max_allowed_expiry")
+    autoload :ConnectionProfileProvisioningSCIMTokenScopeEnum, ::File.join(__dir__, "auth0/types/connection_profile_provisioning_scim_token_scope_enum")
+    autoload :ConnectionProfileProvisioningSCIMTokenScopes, ::File.join(__dir__, "auth0/types/connection_profile_provisioning_scim_token_scopes")
+    autoload :ConnectionProfileProvisioningSCIMTokens, ::File.join(__dir__, "auth0/types/connection_profile_provisioning_scim_tokens")
+    autoload :ConnectionProfileProvisioningSCIM, ::File.join(__dir__, "auth0/types/connection_profile_provisioning_scim")
+    autoload :ConnectionProfileProvisioning, ::File.join(__dir__, "auth0/types/connection_profile_provisioning")
+    autoload :ConnectionProfileStrategyOverridesConnectionConfig, ::File.join(__dir__, "auth0/types/connection_profile_strategy_overrides_connection_config")
+    autoload :ConnectionProfileStrategyOverridesEnabledFeatures, ::File.join(__dir__, "auth0/types/connection_profile_strategy_overrides_enabled_features")
+    autoload :ConnectionProfileStrategyOverridesProvisioning, ::File.join(__dir__, "auth0/types/connection_profile_strategy_overrides_provisioning")
+    autoload :ConnectionProfileStrategyOverride, ::File.join(__dir__, "auth0/types/connection_profile_strategy_override")
+    autoload :ConnectionProfileStrategyOverrides, ::File.join(__dir__, "auth0/types/connection_profile_strategy_overrides")
+    autoload :ConnectionProfile, ::File.join(__dir__, "auth0/types/connection_profile")
+    autoload :ConnectionProfileTemplate, ::File.join(__dir__, "auth0/types/connection_profile_template")
+    autoload :ConnectionProfileTemplateItem, ::File.join(__dir__, "auth0/types/connection_profile_template_item")
+    autoload :ConnectionsDiscoveryURL, ::File.join(__dir__, "auth0/types/connections_discovery_url")
+    autoload :ConnectionsOidcMetadata, ::File.join(__dir__, "auth0/types/connections_oidc_metadata")
+    autoload :ConnectionPropertiesOptions, ::File.join(__dir__, "auth0/types/connection_properties_options")
+    autoload :ConnectionProvisioningTicketURL, ::File.join(__dir__, "auth0/types/connection_provisioning_ticket_url")
+    autoload :ConnectionPurposes, ::File.join(__dir__, "auth0/types/connection_purposes")
+    autoload :ConnectionRealms, ::File.join(__dir__, "auth0/types/connection_realms")
+    autoload :ConnectionResponseCommon, ::File.join(__dir__, "auth0/types/connection_response_common")
+    autoload :ConnectionResponseContentAdStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_ad_strategy")
+    autoload :ConnectionResponseContentAd, ::File.join(__dir__, "auth0/types/connection_response_content_ad")
+    autoload :ConnectionResponseContentAdfsStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_adfs_strategy")
+    autoload :ConnectionShowAsButton, ::File.join(__dir__, "auth0/types/connection_show_as_button")
+    autoload :ConnectionResponseContentAdfs, ::File.join(__dir__, "auth0/types/connection_response_content_adfs")
+    autoload :ConnectionResponseContentAmazonStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_amazon_strategy")
+    autoload :ConnectionResponseContentAmazon, ::File.join(__dir__, "auth0/types/connection_response_content_amazon")
+    autoload :ConnectionResponseContentAppleStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_apple_strategy")
+    autoload :ConnectionResponseContentApple, ::File.join(__dir__, "auth0/types/connection_response_content_apple")
+    autoload :ConnectionResponseContentAuth0Strategy, ::File.join(__dir__, "auth0/types/connection_response_content_auth0strategy")
+    autoload :ConnectionResponseContentAuth0, ::File.join(__dir__, "auth0/types/connection_response_content_auth0")
+    autoload :ConnectionResponseContentAuth0OidcStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_auth0oidc_strategy")
+    autoload :ConnectionResponseContentAuth0Oidc, ::File.join(__dir__, "auth0/types/connection_response_content_auth0oidc")
+    autoload :ConnectionResponseContentAzureAdStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_azure_ad_strategy")
+    autoload :ConnectionResponseContentAzureAd, ::File.join(__dir__, "auth0/types/connection_response_content_azure_ad")
+    autoload :ConnectionResponseContentBaiduStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_baidu_strategy")
+    autoload :ConnectionResponseContentBaidu, ::File.join(__dir__, "auth0/types/connection_response_content_baidu")
+    autoload :ConnectionResponseContentBitbucketStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_bitbucket_strategy")
+    autoload :ConnectionResponseContentBitbucket, ::File.join(__dir__, "auth0/types/connection_response_content_bitbucket")
+    autoload :ConnectionResponseContentBitlyStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_bitly_strategy")
+    autoload :ConnectionResponseContentBitly, ::File.join(__dir__, "auth0/types/connection_response_content_bitly")
+    autoload :ConnectionResponseContentBoxStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_box_strategy")
+    autoload :ConnectionResponseContentBox, ::File.join(__dir__, "auth0/types/connection_response_content_box")
+    autoload :ConnectionResponseContentCustomStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_custom_strategy")
+    autoload :ConnectionResponseContentCustom, ::File.join(__dir__, "auth0/types/connection_response_content_custom")
+    autoload :ConnectionResponseContentDaccountStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_daccount_strategy")
+    autoload :ConnectionResponseContentDaccount, ::File.join(__dir__, "auth0/types/connection_response_content_daccount")
+    autoload :ConnectionResponseContentDropboxStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_dropbox_strategy")
+    autoload :ConnectionResponseContentDropbox, ::File.join(__dir__, "auth0/types/connection_response_content_dropbox")
+    autoload :ConnectionResponseContentDwollaStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_dwolla_strategy")
+    autoload :ConnectionResponseContentDwolla, ::File.join(__dir__, "auth0/types/connection_response_content_dwolla")
+    autoload :ConnectionResponseContentEmailStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_email_strategy")
+    autoload :ConnectionResponseContentEmail, ::File.join(__dir__, "auth0/types/connection_response_content_email")
+    autoload :ConnectionResponseContentEvernoteStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_evernote_strategy")
+    autoload :ConnectionResponseContentEvernote, ::File.join(__dir__, "auth0/types/connection_response_content_evernote")
+    autoload :ConnectionResponseContentEvernoteSandboxStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_evernote_sandbox_strategy")
+    autoload :ConnectionResponseContentEvernoteSandbox, ::File.join(__dir__, "auth0/types/connection_response_content_evernote_sandbox")
+    autoload :ConnectionResponseContentExactStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_exact_strategy")
+    autoload :ConnectionResponseContentExact, ::File.join(__dir__, "auth0/types/connection_response_content_exact")
+    autoload :ConnectionResponseContentFacebookStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_facebook_strategy")
+    autoload :ConnectionResponseContentFacebook, ::File.join(__dir__, "auth0/types/connection_response_content_facebook")
+    autoload :ConnectionResponseContentFitbitStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_fitbit_strategy")
+    autoload :ConnectionResponseContentFitbit, ::File.join(__dir__, "auth0/types/connection_response_content_fitbit")
+    autoload :ConnectionResponseContentGitHubStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_git_hub_strategy")
+    autoload :ConnectionResponseContentGitHub, ::File.join(__dir__, "auth0/types/connection_response_content_git_hub")
+    autoload :ConnectionResponseContentGoogleAppsStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_google_apps_strategy")
+    autoload :ConnectionResponseContentGoogleApps, ::File.join(__dir__, "auth0/types/connection_response_content_google_apps")
+    autoload :ConnectionResponseContentGoogleOAuth2Strategy, ::File.join(__dir__, "auth0/types/connection_response_content_google_o_auth2strategy")
+    autoload :ConnectionResponseContentGoogleOAuth2, ::File.join(__dir__, "auth0/types/connection_response_content_google_o_auth2")
+    autoload :ConnectionResponseContentIPStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_ip_strategy")
+    autoload :ConnectionResponseContentIP, ::File.join(__dir__, "auth0/types/connection_response_content_ip")
+    autoload :ConnectionResponseContentInstagramStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_instagram_strategy")
+    autoload :ConnectionResponseContentInstagram, ::File.join(__dir__, "auth0/types/connection_response_content_instagram")
+    autoload :ConnectionResponseContentLineStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_line_strategy")
+    autoload :ConnectionResponseContentLine, ::File.join(__dir__, "auth0/types/connection_response_content_line")
+    autoload :ConnectionResponseContentLinkedinStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_linkedin_strategy")
+    autoload :ConnectionResponseContentLinkedin, ::File.join(__dir__, "auth0/types/connection_response_content_linkedin")
+    autoload :ConnectionResponseContentOAuth1Strategy, ::File.join(__dir__, "auth0/types/connection_response_content_o_auth1strategy")
+    autoload :ConnectionResponseContentOAuth1, ::File.join(__dir__, "auth0/types/connection_response_content_o_auth1")
+    autoload :ConnectionResponseContentOAuth2Strategy, ::File.join(__dir__, "auth0/types/connection_response_content_o_auth2strategy")
+    autoload :ConnectionResponseContentOAuth2, ::File.join(__dir__, "auth0/types/connection_response_content_o_auth2")
+    autoload :ConnectionResponseContentOidcStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_oidc_strategy")
+    autoload :ConnectionResponseContentOidc, ::File.join(__dir__, "auth0/types/connection_response_content_oidc")
+    autoload :ConnectionResponseContentOffice365Strategy, ::File.join(__dir__, "auth0/types/connection_response_content_office365strategy")
+    autoload :ConnectionResponseContentOffice365, ::File.join(__dir__, "auth0/types/connection_response_content_office365")
+    autoload :ConnectionResponseContentOktaStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_okta_strategy")
+    autoload :ConnectionResponseContentOkta, ::File.join(__dir__, "auth0/types/connection_response_content_okta")
+    autoload :ConnectionResponseContentPaypalStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_paypal_strategy")
+    autoload :ConnectionResponseContentPaypal, ::File.join(__dir__, "auth0/types/connection_response_content_paypal")
+    autoload :ConnectionResponseContentPaypalSandboxStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_paypal_sandbox_strategy")
+    autoload :ConnectionResponseContentPaypalSandbox, ::File.join(__dir__, "auth0/types/connection_response_content_paypal_sandbox")
+    autoload :ConnectionResponseContentPingFederateStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_ping_federate_strategy")
+    autoload :ConnectionResponseContentPingFederate, ::File.join(__dir__, "auth0/types/connection_response_content_ping_federate")
+    autoload :ConnectionResponseContentPlanningCenterStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_planning_center_strategy")
+    autoload :ConnectionResponseContentPlanningCenter, ::File.join(__dir__, "auth0/types/connection_response_content_planning_center")
+    autoload :ConnectionResponseContentSAMLStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_saml_strategy")
+    autoload :ConnectionResponseContentSAML, ::File.join(__dir__, "auth0/types/connection_response_content_saml")
+    autoload :ConnectionResponseContentSmsStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_sms_strategy")
+    autoload :ConnectionResponseContentSms, ::File.join(__dir__, "auth0/types/connection_response_content_sms")
+    autoload :ConnectionResponseContentSalesforceStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_salesforce_strategy")
+    autoload :ConnectionResponseContentSalesforce, ::File.join(__dir__, "auth0/types/connection_response_content_salesforce")
+    autoload :ConnectionResponseContentSalesforceCommunityStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_salesforce_community_strategy")
+    autoload :ConnectionResponseContentSalesforceCommunity, ::File.join(__dir__, "auth0/types/connection_response_content_salesforce_community")
+    autoload :ConnectionResponseContentSalesforceSandboxStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_salesforce_sandbox_strategy")
+    autoload :ConnectionResponseContentSalesforceSandbox, ::File.join(__dir__, "auth0/types/connection_response_content_salesforce_sandbox")
+    autoload :ConnectionResponseContentSharepointStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_sharepoint_strategy")
+    autoload :ConnectionResponseContentSharepoint, ::File.join(__dir__, "auth0/types/connection_response_content_sharepoint")
+    autoload :ConnectionResponseContentShopStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_shop_strategy")
+    autoload :ConnectionResponseContentShop, ::File.join(__dir__, "auth0/types/connection_response_content_shop")
+    autoload :ConnectionResponseContentShopifyStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_shopify_strategy")
+    autoload :ConnectionResponseContentShopify, ::File.join(__dir__, "auth0/types/connection_response_content_shopify")
+    autoload :ConnectionResponseContentSoundcloudStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_soundcloud_strategy")
+    autoload :ConnectionResponseContentSoundcloud, ::File.join(__dir__, "auth0/types/connection_response_content_soundcloud")
+    autoload :ConnectionResponseContentThirtySevenSignalsStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_thirty_seven_signals_strategy")
+    autoload :ConnectionResponseContentThirtySevenSignals, ::File.join(__dir__, "auth0/types/connection_response_content_thirty_seven_signals")
+    autoload :ConnectionResponseContentTwitterStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_twitter_strategy")
+    autoload :ConnectionResponseContentTwitter, ::File.join(__dir__, "auth0/types/connection_response_content_twitter")
+    autoload :ConnectionResponseContentUntappdStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_untappd_strategy")
+    autoload :ConnectionResponseContentUntappd, ::File.join(__dir__, "auth0/types/connection_response_content_untappd")
+    autoload :ConnectionResponseContentVkontakteStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_vkontakte_strategy")
+    autoload :ConnectionResponseContentVkontakte, ::File.join(__dir__, "auth0/types/connection_response_content_vkontakte")
+    autoload :ConnectionResponseContentWeiboStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_weibo_strategy")
+    autoload :ConnectionResponseContentWeibo, ::File.join(__dir__, "auth0/types/connection_response_content_weibo")
+    autoload :ConnectionResponseContentWindowsLiveStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_windows_live_strategy")
+    autoload :ConnectionResponseContentWindowsLive, ::File.join(__dir__, "auth0/types/connection_response_content_windows_live")
+    autoload :ConnectionResponseContentWordpressStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_wordpress_strategy")
+    autoload :ConnectionResponseContentWordpress, ::File.join(__dir__, "auth0/types/connection_response_content_wordpress")
+    autoload :ConnectionResponseContentYahooStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_yahoo_strategy")
+    autoload :ConnectionResponseContentYahoo, ::File.join(__dir__, "auth0/types/connection_response_content_yahoo")
+    autoload :ConnectionResponseContentYandexStrategy, ::File.join(__dir__, "auth0/types/connection_response_content_yandex_strategy")
+    autoload :ConnectionResponseContentYandex, ::File.join(__dir__, "auth0/types/connection_response_content_yandex")
+    autoload :ConnectionStrategyEnum, ::File.join(__dir__, "auth0/types/connection_strategy_enum")
+    autoload :ConsentSigningKey, ::File.join(__dir__, "auth0/types/consent_signing_key")
+    autoload :CspDirectives, ::File.join(__dir__, "auth0/types/csp_directives")
+    autoload :CspFlag, ::File.join(__dir__, "auth0/types/csp_flag")
+    autoload :CspFlags, ::File.join(__dir__, "auth0/types/csp_flags")
+    autoload :CspPolicyMode, ::File.join(__dir__, "auth0/types/csp_policy_mode")
+    autoload :CspPolicyReporting, ::File.join(__dir__, "auth0/types/csp_policy_reporting")
+    autoload :CspPolicy, ::File.join(__dir__, "auth0/types/csp_policy")
+    autoload :CspPolicies, ::File.join(__dir__, "auth0/types/csp_policies")
+    autoload :CspReportToEndpoint, ::File.join(__dir__, "auth0/types/csp_report_to_endpoint")
+    autoload :CspReportToEndpoints, ::File.join(__dir__, "auth0/types/csp_report_to_endpoints")
+    autoload :CspReportTo, ::File.join(__dir__, "auth0/types/csp_report_to")
+    autoload :CspReportingEndpoints, ::File.join(__dir__, "auth0/types/csp_reporting_endpoints")
+    autoload :CspReportingInfrastructure, ::File.join(__dir__, "auth0/types/csp_reporting_infrastructure")
+    autoload :ContentSecurityPolicyConfig, ::File.join(__dir__, "auth0/types/content_security_policy_config")
+    autoload :CreateActionModuleResponseContent, ::File.join(__dir__, "auth0/types/create_action_module_response_content")
+    autoload :CreateActionModuleVersionResponseContent, ::File.join(__dir__, "auth0/types/create_action_module_version_response_content")
+    autoload :CreateActionResponseContent, ::File.join(__dir__, "auth0/types/create_action_response_content")
+    autoload :CreateAnonymousSessions, ::File.join(__dir__, "auth0/types/create_anonymous_sessions")
+    autoload :CustomProviderDeliveryMethodEnum, ::File.join(__dir__, "auth0/types/custom_provider_delivery_method_enum")
+    autoload :CustomProviderConfiguration, ::File.join(__dir__, "auth0/types/custom_provider_configuration")
+    autoload :PhoneProviderChannelEnum, ::File.join(__dir__, "auth0/types/phone_provider_channel_enum")
+    autoload :TwilioProviderDeliveryMethodEnum, ::File.join(__dir__, "auth0/types/twilio_provider_delivery_method_enum")
+    autoload :TwilioProviderConfiguration, ::File.join(__dir__, "auth0/types/twilio_provider_configuration")
+    autoload :PhoneProviderConfiguration, ::File.join(__dir__, "auth0/types/phone_provider_configuration")
+    autoload :PhoneProviderNameEnum, ::File.join(__dir__, "auth0/types/phone_provider_name_enum")
+    autoload :CreateBrandingPhoneProviderResponseContent, ::File.join(__dir__, "auth0/types/create_branding_phone_provider_response_content")
+    autoload :CreateBrandingThemeResponseContent, ::File.join(__dir__, "auth0/types/create_branding_theme_response_content")
+    autoload :CreateClientGrantResponseContent, ::File.join(__dir__, "auth0/types/create_client_grant_response_content")
+    autoload :CreateClientResponseContent, ::File.join(__dir__, "auth0/types/create_client_response_content")
+    autoload :CreateConnectionCommon, ::File.join(__dir__, "auth0/types/create_connection_common")
+    autoload :CreateConnectionProfileResponseContent, ::File.join(__dir__, "auth0/types/create_connection_profile_response_content")
+    autoload :CreateConnectionRequestContentAdStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_ad_strategy")
+    autoload :CreateConnectionRequestContentAd, ::File.join(__dir__, "auth0/types/create_connection_request_content_ad")
+    autoload :CreateConnectionRequestContentAdfsStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_adfs_strategy")
+    autoload :CreateConnectionRequestContentAdfs, ::File.join(__dir__, "auth0/types/create_connection_request_content_adfs")
+    autoload :CreateConnectionRequestContentAmazonStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_amazon_strategy")
+    autoload :CreateConnectionRequestContentAmazon, ::File.join(__dir__, "auth0/types/create_connection_request_content_amazon")
+    autoload :CreateConnectionRequestContentAppleStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_apple_strategy")
+    autoload :CreateConnectionRequestContentApple, ::File.join(__dir__, "auth0/types/create_connection_request_content_apple")
+    autoload :CreateConnectionRequestContentAuth0Strategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_auth0strategy")
+    autoload :CreateConnectionRequestContentAuth0, ::File.join(__dir__, "auth0/types/create_connection_request_content_auth0")
+    autoload :CreateConnectionRequestContentAuth0OidcStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_auth0oidc_strategy")
+    autoload :CreateConnectionRequestContentAuth0Oidc, ::File.join(__dir__, "auth0/types/create_connection_request_content_auth0oidc")
+    autoload :CreateConnectionRequestContentAzureAdStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_azure_ad_strategy")
+    autoload :CreateConnectionRequestContentAzureAd, ::File.join(__dir__, "auth0/types/create_connection_request_content_azure_ad")
+    autoload :CreateConnectionRequestContentBaiduStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_baidu_strategy")
+    autoload :CreateConnectionRequestContentBaidu, ::File.join(__dir__, "auth0/types/create_connection_request_content_baidu")
+    autoload :CreateConnectionRequestContentBitbucketStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_bitbucket_strategy")
+    autoload :CreateConnectionRequestContentBitbucket, ::File.join(__dir__, "auth0/types/create_connection_request_content_bitbucket")
+    autoload :CreateConnectionRequestContentBitlyStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_bitly_strategy")
+    autoload :CreateConnectionRequestContentBitly, ::File.join(__dir__, "auth0/types/create_connection_request_content_bitly")
+    autoload :CreateConnectionRequestContentBoxStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_box_strategy")
+    autoload :CreateConnectionRequestContentBox, ::File.join(__dir__, "auth0/types/create_connection_request_content_box")
+    autoload :CreateConnectionRequestContentCustomStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_custom_strategy")
+    autoload :CreateConnectionRequestContentCustom, ::File.join(__dir__, "auth0/types/create_connection_request_content_custom")
+    autoload :CreateConnectionRequestContentDaccountStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_daccount_strategy")
+    autoload :CreateConnectionRequestContentDaccount, ::File.join(__dir__, "auth0/types/create_connection_request_content_daccount")
+    autoload :CreateConnectionRequestContentDropboxStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_dropbox_strategy")
+    autoload :CreateConnectionRequestContentDropbox, ::File.join(__dir__, "auth0/types/create_connection_request_content_dropbox")
+    autoload :CreateConnectionRequestContentDwollaStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_dwolla_strategy")
+    autoload :CreateConnectionRequestContentDwolla, ::File.join(__dir__, "auth0/types/create_connection_request_content_dwolla")
+    autoload :CreateConnectionRequestContentEmailStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_email_strategy")
+    autoload :CreateConnectionRequestContentEmail, ::File.join(__dir__, "auth0/types/create_connection_request_content_email")
+    autoload :CreateConnectionRequestContentEvernoteStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_evernote_strategy")
+    autoload :CreateConnectionRequestContentEvernote, ::File.join(__dir__, "auth0/types/create_connection_request_content_evernote")
+    autoload :CreateConnectionRequestContentEvernoteSandboxStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_evernote_sandbox_strategy")
+    autoload :CreateConnectionRequestContentEvernoteSandbox, ::File.join(__dir__, "auth0/types/create_connection_request_content_evernote_sandbox")
+    autoload :CreateConnectionRequestContentExactStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_exact_strategy")
+    autoload :CreateConnectionRequestContentExact, ::File.join(__dir__, "auth0/types/create_connection_request_content_exact")
+    autoload :CreateConnectionRequestContentFacebookStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_facebook_strategy")
+    autoload :CreateConnectionRequestContentFacebook, ::File.join(__dir__, "auth0/types/create_connection_request_content_facebook")
+    autoload :CreateConnectionRequestContentFitbitStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_fitbit_strategy")
+    autoload :CreateConnectionRequestContentFitbit, ::File.join(__dir__, "auth0/types/create_connection_request_content_fitbit")
+    autoload :CreateConnectionRequestContentGitHubStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_git_hub_strategy")
+    autoload :CreateConnectionRequestContentGitHub, ::File.join(__dir__, "auth0/types/create_connection_request_content_git_hub")
+    autoload :CreateConnectionRequestContentGoogleAppsStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_google_apps_strategy")
+    autoload :CreateConnectionRequestContentGoogleApps, ::File.join(__dir__, "auth0/types/create_connection_request_content_google_apps")
+    autoload :CreateConnectionRequestContentGoogleOAuth2Strategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_google_o_auth2strategy")
+    autoload :CreateConnectionRequestContentGoogleOAuth2, ::File.join(__dir__, "auth0/types/create_connection_request_content_google_o_auth2")
+    autoload :CreateConnectionRequestContentIPStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_ip_strategy")
+    autoload :CreateConnectionRequestContentIP, ::File.join(__dir__, "auth0/types/create_connection_request_content_ip")
+    autoload :CreateConnectionRequestContentInstagramStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_instagram_strategy")
+    autoload :CreateConnectionRequestContentInstagram, ::File.join(__dir__, "auth0/types/create_connection_request_content_instagram")
+    autoload :CreateConnectionRequestContentLineStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_line_strategy")
+    autoload :CreateConnectionRequestContentLine, ::File.join(__dir__, "auth0/types/create_connection_request_content_line")
+    autoload :CreateConnectionRequestContentLinkedinStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_linkedin_strategy")
+    autoload :CreateConnectionRequestContentLinkedin, ::File.join(__dir__, "auth0/types/create_connection_request_content_linkedin")
+    autoload :CreateConnectionRequestContentOAuth1Strategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_o_auth1strategy")
+    autoload :CreateConnectionRequestContentOAuth1, ::File.join(__dir__, "auth0/types/create_connection_request_content_o_auth1")
+    autoload :CreateConnectionRequestContentOAuth2Strategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_o_auth2strategy")
+    autoload :CreateConnectionRequestContentOAuth2, ::File.join(__dir__, "auth0/types/create_connection_request_content_o_auth2")
+    autoload :CreateConnectionRequestContentOidcStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_oidc_strategy")
+    autoload :CreateConnectionRequestContentOidc, ::File.join(__dir__, "auth0/types/create_connection_request_content_oidc")
+    autoload :CreateConnectionRequestContentOffice365Strategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_office365strategy")
+    autoload :CreateConnectionRequestContentOffice365, ::File.join(__dir__, "auth0/types/create_connection_request_content_office365")
+    autoload :CreateConnectionRequestContentOktaStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_okta_strategy")
+    autoload :CreateConnectionRequestContentOkta, ::File.join(__dir__, "auth0/types/create_connection_request_content_okta")
+    autoload :CreateConnectionRequestContentPaypalStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_paypal_strategy")
+    autoload :CreateConnectionRequestContentPaypal, ::File.join(__dir__, "auth0/types/create_connection_request_content_paypal")
+    autoload :CreateConnectionRequestContentPaypalSandboxStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_paypal_sandbox_strategy")
+    autoload :CreateConnectionRequestContentPaypalSandbox, ::File.join(__dir__, "auth0/types/create_connection_request_content_paypal_sandbox")
+    autoload :CreateConnectionRequestContentPingFederateStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_ping_federate_strategy")
+    autoload :CreateConnectionRequestContentPingFederate, ::File.join(__dir__, "auth0/types/create_connection_request_content_ping_federate")
+    autoload :CreateConnectionRequestContentPlanningCenterStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_planning_center_strategy")
+    autoload :CreateConnectionRequestContentPlanningCenter, ::File.join(__dir__, "auth0/types/create_connection_request_content_planning_center")
+    autoload :CreateConnectionRequestContentSAMLStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_saml_strategy")
+    autoload :CreateConnectionRequestContentSAML, ::File.join(__dir__, "auth0/types/create_connection_request_content_saml")
+    autoload :CreateConnectionRequestContentSmsStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_sms_strategy")
+    autoload :CreateConnectionRequestContentSms, ::File.join(__dir__, "auth0/types/create_connection_request_content_sms")
+    autoload :CreateConnectionRequestContentSalesforceStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_salesforce_strategy")
+    autoload :CreateConnectionRequestContentSalesforce, ::File.join(__dir__, "auth0/types/create_connection_request_content_salesforce")
+    autoload :CreateConnectionRequestContentSalesforceCommunityStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_salesforce_community_strategy")
+    autoload :CreateConnectionRequestContentSalesforceCommunity, ::File.join(__dir__, "auth0/types/create_connection_request_content_salesforce_community")
+    autoload :CreateConnectionRequestContentSalesforceSandboxStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_salesforce_sandbox_strategy")
+    autoload :CreateConnectionRequestContentSalesforceSandbox, ::File.join(__dir__, "auth0/types/create_connection_request_content_salesforce_sandbox")
+    autoload :CreateConnectionRequestContentSharepointStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_sharepoint_strategy")
+    autoload :CreateConnectionRequestContentSharepoint, ::File.join(__dir__, "auth0/types/create_connection_request_content_sharepoint")
+    autoload :CreateConnectionRequestContentShopStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_shop_strategy")
+    autoload :CreateConnectionRequestContentShop, ::File.join(__dir__, "auth0/types/create_connection_request_content_shop")
+    autoload :CreateConnectionRequestContentShopifyStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_shopify_strategy")
+    autoload :CreateConnectionRequestContentShopify, ::File.join(__dir__, "auth0/types/create_connection_request_content_shopify")
+    autoload :CreateConnectionRequestContentSoundcloudStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_soundcloud_strategy")
+    autoload :CreateConnectionRequestContentSoundcloud, ::File.join(__dir__, "auth0/types/create_connection_request_content_soundcloud")
+    autoload :CreateConnectionRequestContentThirtySevenSignalsStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_thirty_seven_signals_strategy")
+    autoload :CreateConnectionRequestContentThirtySevenSignals, ::File.join(__dir__, "auth0/types/create_connection_request_content_thirty_seven_signals")
+    autoload :CreateConnectionRequestContentTwitterStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_twitter_strategy")
+    autoload :CreateConnectionRequestContentTwitter, ::File.join(__dir__, "auth0/types/create_connection_request_content_twitter")
+    autoload :CreateConnectionRequestContentUntappdStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_untappd_strategy")
+    autoload :CreateConnectionRequestContentUntappd, ::File.join(__dir__, "auth0/types/create_connection_request_content_untappd")
+    autoload :CreateConnectionRequestContentVkontakteStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_vkontakte_strategy")
+    autoload :CreateConnectionRequestContentVkontakte, ::File.join(__dir__, "auth0/types/create_connection_request_content_vkontakte")
+    autoload :CreateConnectionRequestContentWeiboStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_weibo_strategy")
+    autoload :CreateConnectionRequestContentWeibo, ::File.join(__dir__, "auth0/types/create_connection_request_content_weibo")
+    autoload :CreateConnectionRequestContentWindowsLiveStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_windows_live_strategy")
+    autoload :CreateConnectionRequestContentWindowsLive, ::File.join(__dir__, "auth0/types/create_connection_request_content_windows_live")
+    autoload :CreateConnectionRequestContentWordpressStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_wordpress_strategy")
+    autoload :CreateConnectionRequestContentWordpress, ::File.join(__dir__, "auth0/types/create_connection_request_content_wordpress")
+    autoload :CreateConnectionRequestContentYahooStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_yahoo_strategy")
+    autoload :CreateConnectionRequestContentYahoo, ::File.join(__dir__, "auth0/types/create_connection_request_content_yahoo")
+    autoload :CreateConnectionRequestContentYandexStrategy, ::File.join(__dir__, "auth0/types/create_connection_request_content_yandex_strategy")
+    autoload :CreateConnectionRequestContentYandex, ::File.join(__dir__, "auth0/types/create_connection_request_content_yandex")
+    autoload :CreateConnectionResponseContent, ::File.join(__dir__, "auth0/types/create_connection_response_content")
+    autoload :CreateCrossAppAccessResourceApp, ::File.join(__dir__, "auth0/types/create_cross_app_access_resource_app")
+    autoload :CustomDomainStatusFilterEnum, ::File.join(__dir__, "auth0/types/custom_domain_status_filter_enum")
+    autoload :CustomDomainTypeEnum, ::File.join(__dir__, "auth0/types/custom_domain_type_enum")
+    autoload :DomainCertificateAuthorityEnum, ::File.join(__dir__, "auth0/types/domain_certificate_authority_enum")
+    autoload :DomainCertificateStatusEnum, ::File.join(__dir__, "auth0/types/domain_certificate_status_enum")
+    autoload :DomainCertificate, ::File.join(__dir__, "auth0/types/domain_certificate")
+    autoload :DomainMetadata, ::File.join(__dir__, "auth0/types/domain_metadata")
+    autoload :DomainVerificationMethodNameEnum, ::File.join(__dir__, "auth0/types/domain_verification_method_name_enum")
+    autoload :DomainVerificationMethod, ::File.join(__dir__, "auth0/types/domain_verification_method")
+    autoload :DomainVerificationStatusEnum, ::File.join(__dir__, "auth0/types/domain_verification_status_enum")
+    autoload :DomainVerification, ::File.join(__dir__, "auth0/types/domain_verification")
+    autoload :CreateCustomDomainResponseContent, ::File.join(__dir__, "auth0/types/create_custom_domain_response_content")
+    autoload :DirectoryProvisioningMappingItem, ::File.join(__dir__, "auth0/types/directory_provisioning_mapping_item")
+    autoload :SynchronizeGroupsEnum, ::File.join(__dir__, "auth0/types/synchronize_groups_enum")
+    autoload :CreateDirectoryProvisioningRequestContent, ::File.join(__dir__, "auth0/types/create_directory_provisioning_request_content")
+    autoload :CreateDirectoryProvisioningResponseContent, ::File.join(__dir__, "auth0/types/create_directory_provisioning_response_content")
+    autoload :CreateDirectorySynchronizationResponseContent, ::File.join(__dir__, "auth0/types/create_directory_synchronization_response_content")
+    autoload :EmailProviderCredentials, ::File.join(__dir__, "auth0/types/email_provider_credentials")
+    autoload :EmailProviderSettings, ::File.join(__dir__, "auth0/types/email_provider_settings")
+    autoload :CreateEmailProviderResponseContent, ::File.join(__dir__, "auth0/types/create_email_provider_response_content")
+    autoload :EmailTemplateNameEnum, ::File.join(__dir__, "auth0/types/email_template_name_enum")
+    autoload :CreateEmailTemplateResponseContent, ::File.join(__dir__, "auth0/types/create_email_template_response_content")
+    autoload :EncryptionKeyPublicWrappingAlgorithm, ::File.join(__dir__, "auth0/types/encryption_key_public_wrapping_algorithm")
+    autoload :CreateEncryptionKeyPublicWrappingResponseContent, ::File.join(__dir__, "auth0/types/create_encryption_key_public_wrapping_response_content")
+    autoload :EncryptionKeyState, ::File.join(__dir__, "auth0/types/encryption_key_state")
+    autoload :EncryptionKeyType, ::File.join(__dir__, "auth0/types/encryption_key_type")
+    autoload :CreateEncryptionKeyResponseContent, ::File.join(__dir__, "auth0/types/create_encryption_key_response_content")
+    autoload :CreateEncryptionKeyType, ::File.join(__dir__, "auth0/types/create_encryption_key_type")
+    autoload :EventStreamDeliveryStatusEnum, ::File.join(__dir__, "auth0/types/event_stream_delivery_status_enum")
+    autoload :EventStreamEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_event_type_enum")
+    autoload :CreateEventStreamRedeliveryResponseContent, ::File.join(__dir__, "auth0/types/create_event_stream_redelivery_response_content")
+    autoload :EventStreamActionResponseContent, ::File.join(__dir__, "auth0/types/event_stream_action_response_content")
+    autoload :EventStreamEventBridgeResponseContent, ::File.join(__dir__, "auth0/types/event_stream_event_bridge_response_content")
+    autoload :EventStreamWebhookResponseContent, ::File.join(__dir__, "auth0/types/event_stream_webhook_response_content")
+    autoload :CreateEventStreamResponseContent, ::File.join(__dir__, "auth0/types/create_event_stream_response_content")
+    autoload :EventStreamCloudEventData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_data")
+    autoload :EventStreamCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event")
+    autoload :EventStreamDeliveryAttempt, ::File.join(__dir__, "auth0/types/event_stream_delivery_attempt")
+    autoload :EventStreamDeliveryEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_delivery_event_type_enum")
+    autoload :CreateEventStreamTestEventResponseContent, ::File.join(__dir__, "auth0/types/create_event_stream_test_event_response_content")
+    autoload :DefaultConfigEnum, ::File.join(__dir__, "auth0/types/default_config_enum")
+    autoload :ExperimentStatusEnum, ::File.join(__dir__, "auth0/types/experiment_status_enum")
+    autoload :CreateExperimentResponseContent, ::File.join(__dir__, "auth0/types/create_experiment_response_content")
+    autoload :CreateExportUsersFields, ::File.join(__dir__, "auth0/types/create_export_users_fields")
+    autoload :JobFileFormatEnum, ::File.join(__dir__, "auth0/types/job_file_format_enum")
+    autoload :CreateExportUsersResponseContent, ::File.join(__dir__, "auth0/types/create_export_users_response_content")
+    autoload :FeatureFlagConfigParamTypeEnum, ::File.join(__dir__, "auth0/types/feature_flag_config_param_type_enum")
+    autoload :FeatureFlagConfigParam, ::File.join(__dir__, "auth0/types/feature_flag_config_param")
+    autoload :CreateFeatureFlagParameters, ::File.join(__dir__, "auth0/types/create_feature_flag_parameters")
+    autoload :FeatureFlagConfigParams, ::File.join(__dir__, "auth0/types/feature_flag_config_params")
+    autoload :FeatureFlagStatusEnum, ::File.join(__dir__, "auth0/types/feature_flag_status_enum")
+    autoload :FeatureFlagTypeEnum, ::File.join(__dir__, "auth0/types/feature_flag_type_enum")
+    autoload :CreateFeatureFlagResponseContent, ::File.join(__dir__, "auth0/types/create_feature_flag_response_content")
+    autoload :FlowActionActivecampaignListContactsType, ::File.join(__dir__, "auth0/types/flow_action_activecampaign_list_contacts_type")
+    autoload :FlowActionActivecampaignListContactsAction, ::File.join(__dir__, "auth0/types/flow_action_activecampaign_list_contacts_action")
+    autoload :FlowActionActivecampaignListContactsParams, ::File.join(__dir__, "auth0/types/flow_action_activecampaign_list_contacts_params")
+    autoload :FlowActionActivecampaignListContacts, ::File.join(__dir__, "auth0/types/flow_action_activecampaign_list_contacts")
+    autoload :FlowActionActivecampaignUpsertContactType, ::File.join(__dir__, "auth0/types/flow_action_activecampaign_upsert_contact_type")
+    autoload :FlowActionActivecampaignUpsertContactAction, ::File.join(__dir__, "auth0/types/flow_action_activecampaign_upsert_contact_action")
+    autoload :FlowActionActivecampaignUpsertContactParamsCustomFields, ::File.join(__dir__, "auth0/types/flow_action_activecampaign_upsert_contact_params_custom_fields")
+    autoload :FlowActionActivecampaignUpsertContactParams, ::File.join(__dir__, "auth0/types/flow_action_activecampaign_upsert_contact_params")
+    autoload :FlowActionActivecampaignUpsertContact, ::File.join(__dir__, "auth0/types/flow_action_activecampaign_upsert_contact")
+    autoload :FlowActionActivecampaign, ::File.join(__dir__, "auth0/types/flow_action_activecampaign")
+    autoload :FlowActionAirtableCreateRecordType, ::File.join(__dir__, "auth0/types/flow_action_airtable_create_record_type")
+    autoload :FlowActionAirtableCreateRecordAction, ::File.join(__dir__, "auth0/types/flow_action_airtable_create_record_action")
+    autoload :FlowActionAirtableCreateRecordParamsFields, ::File.join(__dir__, "auth0/types/flow_action_airtable_create_record_params_fields")
+    autoload :FlowActionAirtableCreateRecordParams, ::File.join(__dir__, "auth0/types/flow_action_airtable_create_record_params")
+    autoload :FlowActionAirtableCreateRecord, ::File.join(__dir__, "auth0/types/flow_action_airtable_create_record")
+    autoload :FlowActionAirtableListRecordsType, ::File.join(__dir__, "auth0/types/flow_action_airtable_list_records_type")
+    autoload :FlowActionAirtableListRecordsAction, ::File.join(__dir__, "auth0/types/flow_action_airtable_list_records_action")
+    autoload :FlowActionAirtableListRecordsParams, ::File.join(__dir__, "auth0/types/flow_action_airtable_list_records_params")
+    autoload :FlowActionAirtableListRecords, ::File.join(__dir__, "auth0/types/flow_action_airtable_list_records")
+    autoload :FlowActionAirtableUpdateRecordType, ::File.join(__dir__, "auth0/types/flow_action_airtable_update_record_type")
+    autoload :FlowActionAirtableUpdateRecordAction, ::File.join(__dir__, "auth0/types/flow_action_airtable_update_record_action")
+    autoload :FlowActionAirtableUpdateRecordParamsFields, ::File.join(__dir__, "auth0/types/flow_action_airtable_update_record_params_fields")
+    autoload :FlowActionAirtableUpdateRecordParams, ::File.join(__dir__, "auth0/types/flow_action_airtable_update_record_params")
+    autoload :FlowActionAirtableUpdateRecord, ::File.join(__dir__, "auth0/types/flow_action_airtable_update_record")
+    autoload :FlowActionAirtable, ::File.join(__dir__, "auth0/types/flow_action_airtable")
+    autoload :FlowActionAuth0CreateUserType, ::File.join(__dir__, "auth0/types/flow_action_auth0create_user_type")
+    autoload :FlowActionAuth0CreateUserAction, ::File.join(__dir__, "auth0/types/flow_action_auth0create_user_action")
+    autoload :FlowActionAuth0CreateUserParamsPayload, ::File.join(__dir__, "auth0/types/flow_action_auth0create_user_params_payload")
+    autoload :FlowActionAuth0CreateUserParams, ::File.join(__dir__, "auth0/types/flow_action_auth0create_user_params")
+    autoload :FlowActionAuth0CreateUser, ::File.join(__dir__, "auth0/types/flow_action_auth0create_user")
+    autoload :FlowActionAuth0GetUserType, ::File.join(__dir__, "auth0/types/flow_action_auth0get_user_type")
+    autoload :FlowActionAuth0GetUserAction, ::File.join(__dir__, "auth0/types/flow_action_auth0get_user_action")
+    autoload :FlowActionAuth0GetUserParams, ::File.join(__dir__, "auth0/types/flow_action_auth0get_user_params")
+    autoload :FlowActionAuth0GetUser, ::File.join(__dir__, "auth0/types/flow_action_auth0get_user")
+    autoload :FlowActionAuth0MakeCallType, ::File.join(__dir__, "auth0/types/flow_action_auth0make_call_type")
+    autoload :FlowActionAuth0MakeCallAction, ::File.join(__dir__, "auth0/types/flow_action_auth0make_call_action")
+    autoload :FlowActionAuth0MakeCallParamsCustomVars, ::File.join(__dir__, "auth0/types/flow_action_auth0make_call_params_custom_vars")
+    autoload :FlowActionAuth0MakeCallParams, ::File.join(__dir__, "auth0/types/flow_action_auth0make_call_params")
+    autoload :FlowActionAuth0MakeCall, ::File.join(__dir__, "auth0/types/flow_action_auth0make_call")
+    autoload :FlowActionAuth0SendEmailType, ::File.join(__dir__, "auth0/types/flow_action_auth0send_email_type")
+    autoload :FlowActionAuth0SendEmailAction, ::File.join(__dir__, "auth0/types/flow_action_auth0send_email_action")
+    autoload :FlowActionAuth0SendEmailParamsFromEmail, ::File.join(__dir__, "auth0/types/flow_action_auth0send_email_params_from_email")
+    autoload :FlowActionAuth0SendEmailParamsFrom, ::File.join(__dir__, "auth0/types/flow_action_auth0send_email_params_from")
+    autoload :FlowActionAuth0SendEmailParamsTo, ::File.join(__dir__, "auth0/types/flow_action_auth0send_email_params_to")
+    autoload :FlowActionAuth0SendRequestParamsCustomVars, ::File.join(__dir__, "auth0/types/flow_action_auth0send_request_params_custom_vars")
+    autoload :FlowActionAuth0SendEmailParams, ::File.join(__dir__, "auth0/types/flow_action_auth0send_email_params")
+    autoload :FlowActionAuth0SendEmail, ::File.join(__dir__, "auth0/types/flow_action_auth0send_email")
+    autoload :FlowActionAuth0SendRequestType, ::File.join(__dir__, "auth0/types/flow_action_auth0send_request_type")
+    autoload :FlowActionAuth0SendRequestAction, ::File.join(__dir__, "auth0/types/flow_action_auth0send_request_action")
+    autoload :FlowActionAuth0SendRequestParamsMethod, ::File.join(__dir__, "auth0/types/flow_action_auth0send_request_params_method")
+    autoload :FlowActionAuth0SendRequestParamsHeaders, ::File.join(__dir__, "auth0/types/flow_action_auth0send_request_params_headers")
+    autoload :FlowActionAuth0SendRequestParamsPayloadObject, ::File.join(__dir__, "auth0/types/flow_action_auth0send_request_params_payload_object")
+    autoload :FlowActionAuth0SendRequestParamsPayload, ::File.join(__dir__, "auth0/types/flow_action_auth0send_request_params_payload")
+    autoload :FlowActionAuth0SendRequestParamsQueryParamsValue, ::File.join(__dir__, "auth0/types/flow_action_auth0send_request_params_query_params_value")
+    autoload :FlowActionAuth0SendRequestParamsQueryParams, ::File.join(__dir__, "auth0/types/flow_action_auth0send_request_params_query_params")
+    autoload :FlowActionAuth0SendRequestParams, ::File.join(__dir__, "auth0/types/flow_action_auth0send_request_params")
+    autoload :FlowActionAuth0SendRequest, ::File.join(__dir__, "auth0/types/flow_action_auth0send_request")
+    autoload :FlowActionAuth0SendSmsType, ::File.join(__dir__, "auth0/types/flow_action_auth0send_sms_type")
+    autoload :FlowActionAuth0SendSmsAction, ::File.join(__dir__, "auth0/types/flow_action_auth0send_sms_action")
+    autoload :FlowActionAuth0SendSmsParamsCustomVars, ::File.join(__dir__, "auth0/types/flow_action_auth0send_sms_params_custom_vars")
+    autoload :FlowActionAuth0SendSmsParams, ::File.join(__dir__, "auth0/types/flow_action_auth0send_sms_params")
+    autoload :FlowActionAuth0SendSms, ::File.join(__dir__, "auth0/types/flow_action_auth0send_sms")
+    autoload :FlowActionAuth0UpdateUserType, ::File.join(__dir__, "auth0/types/flow_action_auth0update_user_type")
+    autoload :FlowActionAuth0UpdateUserAction, ::File.join(__dir__, "auth0/types/flow_action_auth0update_user_action")
+    autoload :FlowActionAuth0UpdateUserParamsChanges, ::File.join(__dir__, "auth0/types/flow_action_auth0update_user_params_changes")
+    autoload :FlowActionAuth0UpdateUserParams, ::File.join(__dir__, "auth0/types/flow_action_auth0update_user_params")
+    autoload :FlowActionAuth0UpdateUser, ::File.join(__dir__, "auth0/types/flow_action_auth0update_user")
+    autoload :FlowActionAuth0, ::File.join(__dir__, "auth0/types/flow_action_auth0")
+    autoload :FlowActionBigqueryInsertRowsType, ::File.join(__dir__, "auth0/types/flow_action_bigquery_insert_rows_type")
+    autoload :FlowActionBigqueryInsertRowsAction, ::File.join(__dir__, "auth0/types/flow_action_bigquery_insert_rows_action")
+    autoload :FlowActionBigqueryInsertRowsParamsData, ::File.join(__dir__, "auth0/types/flow_action_bigquery_insert_rows_params_data")
+    autoload :FlowActionBigqueryInsertRowsParams, ::File.join(__dir__, "auth0/types/flow_action_bigquery_insert_rows_params")
+    autoload :FlowActionBigqueryInsertRows, ::File.join(__dir__, "auth0/types/flow_action_bigquery_insert_rows")
+    autoload :FlowActionBigquery, ::File.join(__dir__, "auth0/types/flow_action_bigquery")
+    autoload :FlowActionClearbitFindCompanyType, ::File.join(__dir__, "auth0/types/flow_action_clearbit_find_company_type")
+    autoload :FlowActionClearbitFindCompanyAction, ::File.join(__dir__, "auth0/types/flow_action_clearbit_find_company_action")
+    autoload :FlowActionClearbitFindCompanyParams, ::File.join(__dir__, "auth0/types/flow_action_clearbit_find_company_params")
+    autoload :FlowActionClearbitFindCompany, ::File.join(__dir__, "auth0/types/flow_action_clearbit_find_company")
+    autoload :FlowActionClearbitFindPersonType, ::File.join(__dir__, "auth0/types/flow_action_clearbit_find_person_type")
+    autoload :FlowActionClearbitFindPersonAction, ::File.join(__dir__, "auth0/types/flow_action_clearbit_find_person_action")
+    autoload :FlowActionClearbitFindPersonParams, ::File.join(__dir__, "auth0/types/flow_action_clearbit_find_person_params")
+    autoload :FlowActionClearbitFindPerson, ::File.join(__dir__, "auth0/types/flow_action_clearbit_find_person")
+    autoload :FlowActionClearbit, ::File.join(__dir__, "auth0/types/flow_action_clearbit")
+    autoload :FlowActionEmailVerifyEmailType, ::File.join(__dir__, "auth0/types/flow_action_email_verify_email_type")
+    autoload :FlowActionEmailVerifyEmailAction, ::File.join(__dir__, "auth0/types/flow_action_email_verify_email_action")
+    autoload :FlowActionEmailVerifyEmailParamsRules, ::File.join(__dir__, "auth0/types/flow_action_email_verify_email_params_rules")
+    autoload :FlowActionEmailVerifyEmailParams, ::File.join(__dir__, "auth0/types/flow_action_email_verify_email_params")
+    autoload :FlowActionEmailVerifyEmail, ::File.join(__dir__, "auth0/types/flow_action_email_verify_email")
+    autoload :FlowActionEmail, ::File.join(__dir__, "auth0/types/flow_action_email")
+    autoload :FlowActionFlowBooleanConditionType, ::File.join(__dir__, "auth0/types/flow_action_flow_boolean_condition_type")
+    autoload :FlowActionFlowBooleanConditionAction, ::File.join(__dir__, "auth0/types/flow_action_flow_boolean_condition_action")
+    autoload :FlowActionFlowDelayFlowType, ::File.join(__dir__, "auth0/types/flow_action_flow_delay_flow_type")
+    autoload :FlowActionFlowDelayFlowAction, ::File.join(__dir__, "auth0/types/flow_action_flow_delay_flow_action")
+    autoload :FlowActionFlowDelayFlowParamsUnits, ::File.join(__dir__, "auth0/types/flow_action_flow_delay_flow_params_units")
+    autoload :FlowActionFlowDelayFlowParamsNumber, ::File.join(__dir__, "auth0/types/flow_action_flow_delay_flow_params_number")
+    autoload :FlowActionFlowDelayFlowParams, ::File.join(__dir__, "auth0/types/flow_action_flow_delay_flow_params")
+    autoload :FlowActionFlowDelayFlow, ::File.join(__dir__, "auth0/types/flow_action_flow_delay_flow")
+    autoload :FlowActionFlowDoNothingType, ::File.join(__dir__, "auth0/types/flow_action_flow_do_nothing_type")
+    autoload :FlowActionFlowDoNothingAction, ::File.join(__dir__, "auth0/types/flow_action_flow_do_nothing_action")
+    autoload :FlowActionFlowDoNothingParams, ::File.join(__dir__, "auth0/types/flow_action_flow_do_nothing_params")
+    autoload :FlowActionFlowDoNothing, ::File.join(__dir__, "auth0/types/flow_action_flow_do_nothing")
+    autoload :FlowActionFlowErrorMessageType, ::File.join(__dir__, "auth0/types/flow_action_flow_error_message_type")
+    autoload :FlowActionFlowErrorMessageAction, ::File.join(__dir__, "auth0/types/flow_action_flow_error_message_action")
+    autoload :FlowActionFlowErrorMessageParams, ::File.join(__dir__, "auth0/types/flow_action_flow_error_message_params")
+    autoload :FlowActionFlowErrorMessage, ::File.join(__dir__, "auth0/types/flow_action_flow_error_message")
+    autoload :FlowActionFlowMapValueType, ::File.join(__dir__, "auth0/types/flow_action_flow_map_value_type")
+    autoload :FlowActionFlowMapValueAction, ::File.join(__dir__, "auth0/types/flow_action_flow_map_value_action")
+    autoload :FlowActionFlowMapValueParamsCases, ::File.join(__dir__, "auth0/types/flow_action_flow_map_value_params_cases")
+    autoload :FlowActionFlowMapValueParamsFallbackObject, ::File.join(__dir__, "auth0/types/flow_action_flow_map_value_params_fallback_object")
+    autoload :FlowActionFlowMapValueParamsFallback, ::File.join(__dir__, "auth0/types/flow_action_flow_map_value_params_fallback")
+    autoload :FlowActionFlowMapValueParamsInput, ::File.join(__dir__, "auth0/types/flow_action_flow_map_value_params_input")
+    autoload :FlowActionFlowMapValueParams, ::File.join(__dir__, "auth0/types/flow_action_flow_map_value_params")
+    autoload :FlowActionFlowMapValue, ::File.join(__dir__, "auth0/types/flow_action_flow_map_value")
+    autoload :FlowActionFlowReturnJSONType, ::File.join(__dir__, "auth0/types/flow_action_flow_return_json_type")
+    autoload :FlowActionFlowReturnJSONAction, ::File.join(__dir__, "auth0/types/flow_action_flow_return_json_action")
+    autoload :FlowActionFlowReturnJSONParamsPayloadObject, ::File.join(__dir__, "auth0/types/flow_action_flow_return_json_params_payload_object")
+    autoload :FlowActionFlowReturnJSONParamsPayload, ::File.join(__dir__, "auth0/types/flow_action_flow_return_json_params_payload")
+    autoload :FlowActionFlowReturnJSONParams, ::File.join(__dir__, "auth0/types/flow_action_flow_return_json_params")
+    autoload :FlowActionFlowReturnJSON, ::File.join(__dir__, "auth0/types/flow_action_flow_return_json")
+    autoload :FlowActionFlowStoreVarsType, ::File.join(__dir__, "auth0/types/flow_action_flow_store_vars_type")
+    autoload :FlowActionFlowStoreVarsAction, ::File.join(__dir__, "auth0/types/flow_action_flow_store_vars_action")
+    autoload :FlowActionFlowStoreVarsParamsVars, ::File.join(__dir__, "auth0/types/flow_action_flow_store_vars_params_vars")
+    autoload :FlowActionFlowStoreVarsParams, ::File.join(__dir__, "auth0/types/flow_action_flow_store_vars_params")
+    autoload :FlowActionFlowStoreVars, ::File.join(__dir__, "auth0/types/flow_action_flow_store_vars")
+    autoload :FlowActionGoogleSheetsAddRowType, ::File.join(__dir__, "auth0/types/flow_action_google_sheets_add_row_type")
+    autoload :FlowActionGoogleSheetsAddRowAction, ::File.join(__dir__, "auth0/types/flow_action_google_sheets_add_row_action")
+    autoload :FlowActionGoogleSheetsAddRowParamsSheetID, ::File.join(__dir__, "auth0/types/flow_action_google_sheets_add_row_params_sheet_id")
+    autoload :FlowActionGoogleSheetsAddRowParamsValues, ::File.join(__dir__, "auth0/types/flow_action_google_sheets_add_row_params_values")
+    autoload :FlowActionGoogleSheetsAddRowParams, ::File.join(__dir__, "auth0/types/flow_action_google_sheets_add_row_params")
+    autoload :FlowActionGoogleSheetsAddRow, ::File.join(__dir__, "auth0/types/flow_action_google_sheets_add_row")
+    autoload :FlowActionGoogleSheets, ::File.join(__dir__, "auth0/types/flow_action_google_sheets")
+    autoload :FlowActionHTTPSendRequestType, ::File.join(__dir__, "auth0/types/flow_action_http_send_request_type")
+    autoload :FlowActionHTTPSendRequestAction, ::File.join(__dir__, "auth0/types/flow_action_http_send_request_action")
+    autoload :FlowActionHTTPSendRequestParamsMethod, ::File.join(__dir__, "auth0/types/flow_action_http_send_request_params_method")
+    autoload :FlowActionHTTPSendRequestParamsContentType, ::File.join(__dir__, "auth0/types/flow_action_http_send_request_params_content_type")
+    autoload :FlowActionHTTPSendRequestParamsBasicAuth, ::File.join(__dir__, "auth0/types/flow_action_http_send_request_params_basic_auth")
+    autoload :FlowActionHTTPSendRequestParamsHeaders, ::File.join(__dir__, "auth0/types/flow_action_http_send_request_params_headers")
+    autoload :FlowActionHTTPSendRequestParamsPayloadObject, ::File.join(__dir__, "auth0/types/flow_action_http_send_request_params_payload_object")
+    autoload :FlowActionHTTPSendRequestParamsPayload, ::File.join(__dir__, "auth0/types/flow_action_http_send_request_params_payload")
+    autoload :FlowActionHTTPSendRequestParamsQueryParamsValue, ::File.join(__dir__, "auth0/types/flow_action_http_send_request_params_query_params_value")
+    autoload :FlowActionHTTPSendRequestParamsQueryParams, ::File.join(__dir__, "auth0/types/flow_action_http_send_request_params_query_params")
+    autoload :FlowActionHTTPSendRequestParams, ::File.join(__dir__, "auth0/types/flow_action_http_send_request_params")
+    autoload :FlowActionHTTPSendRequest, ::File.join(__dir__, "auth0/types/flow_action_http_send_request")
+    autoload :FlowActionHTTP, ::File.join(__dir__, "auth0/types/flow_action_http")
+    autoload :FlowActionHubspotEnrollContactType, ::File.join(__dir__, "auth0/types/flow_action_hubspot_enroll_contact_type")
+    autoload :FlowActionHubspotEnrollContactAction, ::File.join(__dir__, "auth0/types/flow_action_hubspot_enroll_contact_action")
+    autoload :FlowActionHubspotEnrollContactParamsWorkflowID, ::File.join(__dir__, "auth0/types/flow_action_hubspot_enroll_contact_params_workflow_id")
+    autoload :FlowActionHubspotEnrollContactParams, ::File.join(__dir__, "auth0/types/flow_action_hubspot_enroll_contact_params")
+    autoload :FlowActionHubspotEnrollContact, ::File.join(__dir__, "auth0/types/flow_action_hubspot_enroll_contact")
+    autoload :FlowActionHubspotGetContactType, ::File.join(__dir__, "auth0/types/flow_action_hubspot_get_contact_type")
+    autoload :FlowActionHubspotGetContactAction, ::File.join(__dir__, "auth0/types/flow_action_hubspot_get_contact_action")
+    autoload :FlowActionHubspotGetContactParams, ::File.join(__dir__, "auth0/types/flow_action_hubspot_get_contact_params")
+    autoload :FlowActionHubspotGetContact, ::File.join(__dir__, "auth0/types/flow_action_hubspot_get_contact")
+    autoload :FlowActionHubspotUpsertContactType, ::File.join(__dir__, "auth0/types/flow_action_hubspot_upsert_contact_type")
+    autoload :FlowActionHubspotUpsertContactAction, ::File.join(__dir__, "auth0/types/flow_action_hubspot_upsert_contact_action")
+    autoload :FlowActionHubspotUpsertContactParamsProperty, ::File.join(__dir__, "auth0/types/flow_action_hubspot_upsert_contact_params_property")
+    autoload :FlowActionHubspotUpsertContactParams, ::File.join(__dir__, "auth0/types/flow_action_hubspot_upsert_contact_params")
+    autoload :FlowActionHubspotUpsertContact, ::File.join(__dir__, "auth0/types/flow_action_hubspot_upsert_contact")
+    autoload :FlowActionHubspot, ::File.join(__dir__, "auth0/types/flow_action_hubspot")
+    autoload :FlowActionJSONCreateJSONType, ::File.join(__dir__, "auth0/types/flow_action_json_create_json_type")
+    autoload :FlowActionJSONCreateJSONAction, ::File.join(__dir__, "auth0/types/flow_action_json_create_json_action")
+    autoload :FlowActionJSONCreateJSONParamsObject, ::File.join(__dir__, "auth0/types/flow_action_json_create_json_params_object")
+    autoload :FlowActionJSONCreateJSONParams, ::File.join(__dir__, "auth0/types/flow_action_json_create_json_params")
+    autoload :FlowActionJSONCreateJSON, ::File.join(__dir__, "auth0/types/flow_action_json_create_json")
+    autoload :FlowActionJSONParseJSONType, ::File.join(__dir__, "auth0/types/flow_action_json_parse_json_type")
+    autoload :FlowActionJSONParseJSONAction, ::File.join(__dir__, "auth0/types/flow_action_json_parse_json_action")
+    autoload :FlowActionJSONParseJSONParams, ::File.join(__dir__, "auth0/types/flow_action_json_parse_json_params")
+    autoload :FlowActionJSONParseJSON, ::File.join(__dir__, "auth0/types/flow_action_json_parse_json")
+    autoload :FlowActionJSONSerializeJSONType, ::File.join(__dir__, "auth0/types/flow_action_json_serialize_json_type")
+    autoload :FlowActionJSONSerializeJSONAction, ::File.join(__dir__, "auth0/types/flow_action_json_serialize_json_action")
+    autoload :FlowActionJSONSerializeJSONParamsObjectObject, ::File.join(__dir__, "auth0/types/flow_action_json_serialize_json_params_object_object")
+    autoload :FlowActionJSONSerializeJSONParamsObject, ::File.join(__dir__, "auth0/types/flow_action_json_serialize_json_params_object")
+    autoload :FlowActionJSONSerializeJSONParams, ::File.join(__dir__, "auth0/types/flow_action_json_serialize_json_params")
+    autoload :FlowActionJSONSerializeJSON, ::File.join(__dir__, "auth0/types/flow_action_json_serialize_json")
+    autoload :FlowActionJSON, ::File.join(__dir__, "auth0/types/flow_action_json")
+    autoload :FlowActionJwtDecodeJwtType, ::File.join(__dir__, "auth0/types/flow_action_jwt_decode_jwt_type")
+    autoload :FlowActionJwtDecodeJwtAction, ::File.join(__dir__, "auth0/types/flow_action_jwt_decode_jwt_action")
+    autoload :FlowActionJwtDecodeJwtParams, ::File.join(__dir__, "auth0/types/flow_action_jwt_decode_jwt_params")
+    autoload :FlowActionJwtDecodeJwt, ::File.join(__dir__, "auth0/types/flow_action_jwt_decode_jwt")
+    autoload :FlowActionJwtSignJwtType, ::File.join(__dir__, "auth0/types/flow_action_jwt_sign_jwt_type")
+    autoload :FlowActionJwtSignJwtAction, ::File.join(__dir__, "auth0/types/flow_action_jwt_sign_jwt_action")
+    autoload :FlowActionJwtSignJwtParamsPayload, ::File.join(__dir__, "auth0/types/flow_action_jwt_sign_jwt_params_payload")
+    autoload :FlowActionJwtSignJwtParams, ::File.join(__dir__, "auth0/types/flow_action_jwt_sign_jwt_params")
+    autoload :FlowActionJwtSignJwt, ::File.join(__dir__, "auth0/types/flow_action_jwt_sign_jwt")
+    autoload :FlowActionJwtVerifyJwtType, ::File.join(__dir__, "auth0/types/flow_action_jwt_verify_jwt_type")
+    autoload :FlowActionJwtVerifyJwtAction, ::File.join(__dir__, "auth0/types/flow_action_jwt_verify_jwt_action")
+    autoload :FlowActionJwtVerifyJwtParams, ::File.join(__dir__, "auth0/types/flow_action_jwt_verify_jwt_params")
+    autoload :FlowActionJwtVerifyJwt, ::File.join(__dir__, "auth0/types/flow_action_jwt_verify_jwt")
+    autoload :FlowActionJwt, ::File.join(__dir__, "auth0/types/flow_action_jwt")
+    autoload :FlowActionMailchimpUpsertMemberType, ::File.join(__dir__, "auth0/types/flow_action_mailchimp_upsert_member_type")
+    autoload :FlowActionMailchimpUpsertMemberAction, ::File.join(__dir__, "auth0/types/flow_action_mailchimp_upsert_member_action")
+    autoload :FlowActionMailchimpUpsertMemberParamsMemberMergeFields, ::File.join(__dir__, "auth0/types/flow_action_mailchimp_upsert_member_params_member_merge_fields")
+    autoload :FlowActionMailchimpUpsertMemberParamsMember, ::File.join(__dir__, "auth0/types/flow_action_mailchimp_upsert_member_params_member")
+    autoload :FlowActionMailchimpUpsertMemberParams, ::File.join(__dir__, "auth0/types/flow_action_mailchimp_upsert_member_params")
+    autoload :FlowActionMailchimpUpsertMember, ::File.join(__dir__, "auth0/types/flow_action_mailchimp_upsert_member")
+    autoload :FlowActionMailchimp, ::File.join(__dir__, "auth0/types/flow_action_mailchimp")
+    autoload :FlowActionMailjetSendEmailType, ::File.join(__dir__, "auth0/types/flow_action_mailjet_send_email_type")
+    autoload :FlowActionMailjetSendEmailAction, ::File.join(__dir__, "auth0/types/flow_action_mailjet_send_email_action")
+    autoload :FlowActionMailjetSendEmailParamsContent, ::File.join(__dir__, "auth0/types/flow_action_mailjet_send_email_params_content")
+    autoload :FlowActionMailjetSendEmailParamsTemplateID, ::File.join(__dir__, "auth0/types/flow_action_mailjet_send_email_params_template_id")
+    autoload :FlowActionMailjetSendEmailParams, ::File.join(__dir__, "auth0/types/flow_action_mailjet_send_email_params")
+    autoload :FlowActionMailjetSendEmail, ::File.join(__dir__, "auth0/types/flow_action_mailjet_send_email")
+    autoload :FlowActionMailjet, ::File.join(__dir__, "auth0/types/flow_action_mailjet")
+    autoload :FlowActionOtpGenerateCodeType, ::File.join(__dir__, "auth0/types/flow_action_otp_generate_code_type")
+    autoload :FlowActionOtpGenerateCodeAction, ::File.join(__dir__, "auth0/types/flow_action_otp_generate_code_action")
+    autoload :FlowActionOtpGenerateCodeParams, ::File.join(__dir__, "auth0/types/flow_action_otp_generate_code_params")
+    autoload :FlowActionOtpGenerateCode, ::File.join(__dir__, "auth0/types/flow_action_otp_generate_code")
+    autoload :FlowActionOtpVerifyCodeType, ::File.join(__dir__, "auth0/types/flow_action_otp_verify_code_type")
+    autoload :FlowActionOtpVerifyCodeAction, ::File.join(__dir__, "auth0/types/flow_action_otp_verify_code_action")
+    autoload :FlowActionOtpVerifyCodeParamsCode, ::File.join(__dir__, "auth0/types/flow_action_otp_verify_code_params_code")
+    autoload :FlowActionOtpVerifyCodeParams, ::File.join(__dir__, "auth0/types/flow_action_otp_verify_code_params")
+    autoload :FlowActionOtpVerifyCode, ::File.join(__dir__, "auth0/types/flow_action_otp_verify_code")
+    autoload :FlowActionOtp, ::File.join(__dir__, "auth0/types/flow_action_otp")
+    autoload :FlowActionPipedriveAddDealType, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_deal_type")
+    autoload :FlowActionPipedriveAddDealAction, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_deal_action")
+    autoload :FlowActionPipedriveAddDealParamsFields, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_deal_params_fields")
+    autoload :FlowActionPipedriveAddDealParamsOrganizationID, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_deal_params_organization_id")
+    autoload :FlowActionPipedriveAddDealParamsPersonID, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_deal_params_person_id")
+    autoload :FlowActionPipedriveAddDealParamsStageID, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_deal_params_stage_id")
+    autoload :FlowActionPipedriveAddDealParamsUserID, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_deal_params_user_id")
+    autoload :FlowActionPipedriveAddDealParams, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_deal_params")
+    autoload :FlowActionPipedriveAddDeal, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_deal")
+    autoload :FlowActionPipedriveAddOrganizationType, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_organization_type")
+    autoload :FlowActionPipedriveAddOrganizationAction, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_organization_action")
+    autoload :FlowActionPipedriveAddOrganizationParamsFields, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_organization_params_fields")
+    autoload :FlowActionPipedriveAddOrganizationParamsOwnerID, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_organization_params_owner_id")
+    autoload :FlowActionPipedriveAddOrganizationParams, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_organization_params")
+    autoload :FlowActionPipedriveAddOrganization, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_organization")
+    autoload :FlowActionPipedriveAddPersonType, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_person_type")
+    autoload :FlowActionPipedriveAddPersonAction, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_person_action")
+    autoload :FlowActionPipedriveAddPersonParamsFields, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_person_params_fields")
+    autoload :FlowActionPipedriveAddPersonParamsOrganizationID, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_person_params_organization_id")
+    autoload :FlowActionPipedriveAddPersonParamsOwnerID, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_person_params_owner_id")
+    autoload :FlowActionPipedriveAddPersonParams, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_person_params")
+    autoload :FlowActionPipedriveAddPerson, ::File.join(__dir__, "auth0/types/flow_action_pipedrive_add_person")
+    autoload :FlowActionPipedrive, ::File.join(__dir__, "auth0/types/flow_action_pipedrive")
+    autoload :FlowActionSalesforceCreateLeadType, ::File.join(__dir__, "auth0/types/flow_action_salesforce_create_lead_type")
+    autoload :FlowActionSalesforceCreateLeadAction, ::File.join(__dir__, "auth0/types/flow_action_salesforce_create_lead_action")
+    autoload :FlowActionSalesforceCreateLeadParamsPayload, ::File.join(__dir__, "auth0/types/flow_action_salesforce_create_lead_params_payload")
+    autoload :FlowActionSalesforceCreateLeadParams, ::File.join(__dir__, "auth0/types/flow_action_salesforce_create_lead_params")
+    autoload :FlowActionSalesforceCreateLead, ::File.join(__dir__, "auth0/types/flow_action_salesforce_create_lead")
+    autoload :FlowActionSalesforceGetLeadType, ::File.join(__dir__, "auth0/types/flow_action_salesforce_get_lead_type")
+    autoload :FlowActionSalesforceGetLeadAction, ::File.join(__dir__, "auth0/types/flow_action_salesforce_get_lead_action")
+    autoload :FlowActionSalesforceGetLeadParams, ::File.join(__dir__, "auth0/types/flow_action_salesforce_get_lead_params")
+    autoload :FlowActionSalesforceGetLead, ::File.join(__dir__, "auth0/types/flow_action_salesforce_get_lead")
+    autoload :FlowActionSalesforceSearchLeadsType, ::File.join(__dir__, "auth0/types/flow_action_salesforce_search_leads_type")
+    autoload :FlowActionSalesforceSearchLeadsAction, ::File.join(__dir__, "auth0/types/flow_action_salesforce_search_leads_action")
+    autoload :FlowActionSalesforceSearchLeadsParamsSearchField, ::File.join(__dir__, "auth0/types/flow_action_salesforce_search_leads_params_search_field")
+    autoload :FlowActionSalesforceSearchLeadsParams, ::File.join(__dir__, "auth0/types/flow_action_salesforce_search_leads_params")
+    autoload :FlowActionSalesforceSearchLeads, ::File.join(__dir__, "auth0/types/flow_action_salesforce_search_leads")
+    autoload :FlowActionSalesforceUpdateLeadType, ::File.join(__dir__, "auth0/types/flow_action_salesforce_update_lead_type")
+    autoload :FlowActionSalesforceUpdateLeadAction, ::File.join(__dir__, "auth0/types/flow_action_salesforce_update_lead_action")
+    autoload :FlowActionSalesforceUpdateLeadParamsPayload, ::File.join(__dir__, "auth0/types/flow_action_salesforce_update_lead_params_payload")
+    autoload :FlowActionSalesforceUpdateLeadParams, ::File.join(__dir__, "auth0/types/flow_action_salesforce_update_lead_params")
+    autoload :FlowActionSalesforceUpdateLead, ::File.join(__dir__, "auth0/types/flow_action_salesforce_update_lead")
+    autoload :FlowActionSalesforce, ::File.join(__dir__, "auth0/types/flow_action_salesforce")
+    autoload :FlowActionSendgridSendEmailType, ::File.join(__dir__, "auth0/types/flow_action_sendgrid_send_email_type")
+    autoload :FlowActionSendgridSendEmailAction, ::File.join(__dir__, "auth0/types/flow_action_sendgrid_send_email_action")
+    autoload :FlowActionSendgridSendEmailParamsPerson, ::File.join(__dir__, "auth0/types/flow_action_sendgrid_send_email_params_person")
+    autoload :FlowActionSendgridSendEmailParams, ::File.join(__dir__, "auth0/types/flow_action_sendgrid_send_email_params")
+    autoload :FlowActionSendgridSendEmail, ::File.join(__dir__, "auth0/types/flow_action_sendgrid_send_email")
+    autoload :FlowActionSendgrid, ::File.join(__dir__, "auth0/types/flow_action_sendgrid")
+    autoload :FlowActionSlackPostMessageType, ::File.join(__dir__, "auth0/types/flow_action_slack_post_message_type")
+    autoload :FlowActionSlackPostMessageAction, ::File.join(__dir__, "auth0/types/flow_action_slack_post_message_action")
+    autoload :FlowActionSlackPostMessageParamsAttachmentColor, ::File.join(__dir__, "auth0/types/flow_action_slack_post_message_params_attachment_color")
+    autoload :FlowActionSlackPostMessageParamsAttachmentField, ::File.join(__dir__, "auth0/types/flow_action_slack_post_message_params_attachment_field")
+    autoload :FlowActionSlackPostMessageParamsAttachment, ::File.join(__dir__, "auth0/types/flow_action_slack_post_message_params_attachment")
+    autoload :FlowActionSlackPostMessageParams, ::File.join(__dir__, "auth0/types/flow_action_slack_post_message_params")
+    autoload :FlowActionSlackPostMessage, ::File.join(__dir__, "auth0/types/flow_action_slack_post_message")
+    autoload :FlowActionSlack, ::File.join(__dir__, "auth0/types/flow_action_slack")
+    autoload :FlowActionStripeAddTaxIDType, ::File.join(__dir__, "auth0/types/flow_action_stripe_add_tax_id_type")
+    autoload :FlowActionStripeAddTaxIDAction, ::File.join(__dir__, "auth0/types/flow_action_stripe_add_tax_id_action")
+    autoload :FlowActionStripeAddTaxIDParams, ::File.join(__dir__, "auth0/types/flow_action_stripe_add_tax_id_params")
+    autoload :FlowActionStripeAddTaxID, ::File.join(__dir__, "auth0/types/flow_action_stripe_add_tax_id")
+    autoload :FlowActionStripeAddress, ::File.join(__dir__, "auth0/types/flow_action_stripe_address")
+    autoload :FlowActionStripeCreateCustomerType, ::File.join(__dir__, "auth0/types/flow_action_stripe_create_customer_type")
+    autoload :FlowActionStripeCreateCustomerAction, ::File.join(__dir__, "auth0/types/flow_action_stripe_create_customer_action")
+    autoload :FlowActionStripeMetadata, ::File.join(__dir__, "auth0/types/flow_action_stripe_metadata")
+    autoload :FlowActionStripeTaxID, ::File.join(__dir__, "auth0/types/flow_action_stripe_tax_id")
+    autoload :FlowActionStripeCreateCustomerParams, ::File.join(__dir__, "auth0/types/flow_action_stripe_create_customer_params")
+    autoload :FlowActionStripeCreateCustomer, ::File.join(__dir__, "auth0/types/flow_action_stripe_create_customer")
+    autoload :FlowActionStripeCreatePortalSessionType, ::File.join(__dir__, "auth0/types/flow_action_stripe_create_portal_session_type")
+    autoload :FlowActionStripeCreatePortalSessionAction, ::File.join(__dir__, "auth0/types/flow_action_stripe_create_portal_session_action")
+    autoload :FlowActionStripeCreatePortalSessionParams, ::File.join(__dir__, "auth0/types/flow_action_stripe_create_portal_session_params")
+    autoload :FlowActionStripeCreatePortalSession, ::File.join(__dir__, "auth0/types/flow_action_stripe_create_portal_session")
+    autoload :FlowActionStripeDeleteTaxIDType, ::File.join(__dir__, "auth0/types/flow_action_stripe_delete_tax_id_type")
+    autoload :FlowActionStripeDeleteTaxIDAction, ::File.join(__dir__, "auth0/types/flow_action_stripe_delete_tax_id_action")
+    autoload :FlowActionStripeDeleteTaxIDParams, ::File.join(__dir__, "auth0/types/flow_action_stripe_delete_tax_id_params")
+    autoload :FlowActionStripeDeleteTaxID, ::File.join(__dir__, "auth0/types/flow_action_stripe_delete_tax_id")
+    autoload :FlowActionStripeFindCustomersType, ::File.join(__dir__, "auth0/types/flow_action_stripe_find_customers_type")
+    autoload :FlowActionStripeFindCustomersAction, ::File.join(__dir__, "auth0/types/flow_action_stripe_find_customers_action")
+    autoload :FlowActionStripeFindCustomersParams, ::File.join(__dir__, "auth0/types/flow_action_stripe_find_customers_params")
+    autoload :FlowActionStripeFindCustomers, ::File.join(__dir__, "auth0/types/flow_action_stripe_find_customers")
+    autoload :FlowActionStripeGetCustomerType, ::File.join(__dir__, "auth0/types/flow_action_stripe_get_customer_type")
+    autoload :FlowActionStripeGetCustomerAction, ::File.join(__dir__, "auth0/types/flow_action_stripe_get_customer_action")
+    autoload :FlowActionStripeGetCustomerParams, ::File.join(__dir__, "auth0/types/flow_action_stripe_get_customer_params")
+    autoload :FlowActionStripeGetCustomer, ::File.join(__dir__, "auth0/types/flow_action_stripe_get_customer")
+    autoload :FlowActionStripeUpdateCustomerType, ::File.join(__dir__, "auth0/types/flow_action_stripe_update_customer_type")
+    autoload :FlowActionStripeUpdateCustomerAction, ::File.join(__dir__, "auth0/types/flow_action_stripe_update_customer_action")
+    autoload :FlowActionStripeUpdateCustomerParams, ::File.join(__dir__, "auth0/types/flow_action_stripe_update_customer_params")
+    autoload :FlowActionStripeUpdateCustomer, ::File.join(__dir__, "auth0/types/flow_action_stripe_update_customer")
+    autoload :FlowActionStripe, ::File.join(__dir__, "auth0/types/flow_action_stripe")
+    autoload :FlowActionTelegramSendMessageType, ::File.join(__dir__, "auth0/types/flow_action_telegram_send_message_type")
+    autoload :FlowActionTelegramSendMessageAction, ::File.join(__dir__, "auth0/types/flow_action_telegram_send_message_action")
+    autoload :FlowActionTelegramSendMessageParams, ::File.join(__dir__, "auth0/types/flow_action_telegram_send_message_params")
+    autoload :FlowActionTelegramSendMessage, ::File.join(__dir__, "auth0/types/flow_action_telegram_send_message")
+    autoload :FlowActionTelegram, ::File.join(__dir__, "auth0/types/flow_action_telegram")
+    autoload :FlowActionTwilioMakeCallType, ::File.join(__dir__, "auth0/types/flow_action_twilio_make_call_type")
+    autoload :FlowActionTwilioMakeCallAction, ::File.join(__dir__, "auth0/types/flow_action_twilio_make_call_action")
+    autoload :FlowActionTwilioMakeCallParams, ::File.join(__dir__, "auth0/types/flow_action_twilio_make_call_params")
+    autoload :FlowActionTwilioMakeCall, ::File.join(__dir__, "auth0/types/flow_action_twilio_make_call")
+    autoload :FlowActionTwilioSendSmsType, ::File.join(__dir__, "auth0/types/flow_action_twilio_send_sms_type")
+    autoload :FlowActionTwilioSendSmsAction, ::File.join(__dir__, "auth0/types/flow_action_twilio_send_sms_action")
+    autoload :FlowActionTwilioSendSmsParams, ::File.join(__dir__, "auth0/types/flow_action_twilio_send_sms_params")
+    autoload :FlowActionTwilioSendSms, ::File.join(__dir__, "auth0/types/flow_action_twilio_send_sms")
+    autoload :FlowActionTwilio, ::File.join(__dir__, "auth0/types/flow_action_twilio")
+    autoload :FlowActionWhatsappSendMessageType, ::File.join(__dir__, "auth0/types/flow_action_whatsapp_send_message_type")
+    autoload :FlowActionWhatsappSendMessageAction, ::File.join(__dir__, "auth0/types/flow_action_whatsapp_send_message_action")
+    autoload :FlowActionWhatsappSendMessageParamsType, ::File.join(__dir__, "auth0/types/flow_action_whatsapp_send_message_params_type")
+    autoload :FlowActionWhatsappSendMessageParamsPayloadObject, ::File.join(__dir__, "auth0/types/flow_action_whatsapp_send_message_params_payload_object")
+    autoload :FlowActionWhatsappSendMessageParamsPayload, ::File.join(__dir__, "auth0/types/flow_action_whatsapp_send_message_params_payload")
+    autoload :FlowActionWhatsappSendMessageParams, ::File.join(__dir__, "auth0/types/flow_action_whatsapp_send_message_params")
+    autoload :FlowActionWhatsappSendMessage, ::File.join(__dir__, "auth0/types/flow_action_whatsapp_send_message")
+    autoload :FlowActionWhatsapp, ::File.join(__dir__, "auth0/types/flow_action_whatsapp")
+    autoload :FlowActionXMLParseXMLType, ::File.join(__dir__, "auth0/types/flow_action_xml_parse_xml_type")
+    autoload :FlowActionXMLParseXMLAction, ::File.join(__dir__, "auth0/types/flow_action_xml_parse_xml_action")
+    autoload :FlowActionXMLParseXMLParams, ::File.join(__dir__, "auth0/types/flow_action_xml_parse_xml_params")
+    autoload :FlowActionXMLParseXML, ::File.join(__dir__, "auth0/types/flow_action_xml_parse_xml")
+    autoload :FlowActionXMLSerializeXMLType, ::File.join(__dir__, "auth0/types/flow_action_xml_serialize_xml_type")
+    autoload :FlowActionXMLSerializeXMLAction, ::File.join(__dir__, "auth0/types/flow_action_xml_serialize_xml_action")
+    autoload :FlowActionXMLSerializeXMLParamsObjectObject, ::File.join(__dir__, "auth0/types/flow_action_xml_serialize_xml_params_object_object")
+    autoload :FlowActionXMLSerializeXMLParamsObject, ::File.join(__dir__, "auth0/types/flow_action_xml_serialize_xml_params_object")
+    autoload :FlowActionXMLSerializeXMLParams, ::File.join(__dir__, "auth0/types/flow_action_xml_serialize_xml_params")
+    autoload :FlowActionXMLSerializeXML, ::File.join(__dir__, "auth0/types/flow_action_xml_serialize_xml")
+    autoload :FlowActionXML, ::File.join(__dir__, "auth0/types/flow_action_xml")
+    autoload :FlowActionZapierTriggerWebhookType, ::File.join(__dir__, "auth0/types/flow_action_zapier_trigger_webhook_type")
+    autoload :FlowActionZapierTriggerWebhookAction, ::File.join(__dir__, "auth0/types/flow_action_zapier_trigger_webhook_action")
+    autoload :FlowActionZapierTriggerWebhookParamsMethod, ::File.join(__dir__, "auth0/types/flow_action_zapier_trigger_webhook_params_method")
+    autoload :FlowActionZapierTriggerWebhookParams, ::File.join(__dir__, "auth0/types/flow_action_zapier_trigger_webhook_params")
+    autoload :FlowActionZapierTriggerWebhook, ::File.join(__dir__, "auth0/types/flow_action_zapier_trigger_webhook")
+    autoload :FlowActionZapier, ::File.join(__dir__, "auth0/types/flow_action_zapier")
+    autoload :FlowActionFlowBooleanConditionParams, ::File.join(__dir__, "auth0/types/flow_action_flow_boolean_condition_params")
+    autoload :FlowActionFlowBooleanCondition, ::File.join(__dir__, "auth0/types/flow_action_flow_boolean_condition")
+    autoload :FlowActionFlow, ::File.join(__dir__, "auth0/types/flow_action_flow")
+    autoload :FlowAction, ::File.join(__dir__, "auth0/types/flow_action")
+    autoload :CreateFlowResponseContent, ::File.join(__dir__, "auth0/types/create_flow_response_content")
+    autoload :FlowsVaultConnectioSetupTypeAPIKeyEnum, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_type_api_key_enum")
+    autoload :FlowsVaultConnectioSetupAPIKeyWithBaseURL, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_api_key_with_base_url")
+    autoload :FlowsVaultConnectionAppIDActivecampaignEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_activecampaign_enum")
+    autoload :CreateFlowsVaultConnectionActivecampaignAPIKey, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_activecampaign_api_key")
+    autoload :CreateFlowsVaultConnectionActivecampaignUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_activecampaign_uninitialized")
+    autoload :CreateFlowsVaultConnectionActivecampaign, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_activecampaign")
+    autoload :FlowsVaultConnectioSetupAPIKey, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_api_key")
+    autoload :FlowsVaultConnectionAppIDAirtableEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_airtable_enum")
+    autoload :CreateFlowsVaultConnectionAirtableAPIKey, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_airtable_api_key")
+    autoload :CreateFlowsVaultConnectionAirtableUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_airtable_uninitialized")
+    autoload :CreateFlowsVaultConnectionAirtable, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_airtable")
+    autoload :FlowsVaultConnectioSetupTypeOauthAppEnum, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_type_oauth_app_enum")
+    autoload :FlowsVaultConnectioSetupOauthApp, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_oauth_app")
+    autoload :FlowsVaultConnectionAppIDAuth0Enum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_auth0enum")
+    autoload :CreateFlowsVaultConnectionAuth0OauthApp, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_auth0oauth_app")
+    autoload :CreateFlowsVaultConnectionAuth0Uninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_auth0uninitialized")
+    autoload :CreateFlowsVaultConnectionAuth0, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_auth0")
+    autoload :FlowsVaultConnectioSetupTypeOauthJwtEnum, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_type_oauth_jwt_enum")
+    autoload :FlowsVaultConnectioSetupBigqueryOauthJwt, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_bigquery_oauth_jwt")
+    autoload :FlowsVaultConnectionAppIDBigqueryEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_bigquery_enum")
+    autoload :CreateFlowsVaultConnectionBigqueryJwt, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_bigquery_jwt")
+    autoload :CreateFlowsVaultConnectionBigqueryUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_bigquery_uninitialized")
+    autoload :CreateFlowsVaultConnectionBigquery, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_bigquery")
+    autoload :FlowsVaultConnectioSetupSecretAPIKey, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_secret_api_key")
+    autoload :FlowsVaultConnectionAppIDClearbitEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_clearbit_enum")
+    autoload :CreateFlowsVaultConnectionClearbitAPIKey, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_clearbit_api_key")
+    autoload :CreateFlowsVaultConnectionClearbitUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_clearbit_uninitialized")
+    autoload :CreateFlowsVaultConnectionClearbit, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_clearbit")
+    autoload :FlowsVaultConnectioSetupTypeOauthCodeEnum, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_type_oauth_code_enum")
+    autoload :FlowsVaultConnectioSetupOauthCode, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_oauth_code")
+    autoload :FlowsVaultConnectionAppIDDocusignEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_docusign_enum")
+    autoload :CreateFlowsVaultConnectionDocusignOauthCode, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_docusign_oauth_code")
+    autoload :CreateFlowsVaultConnectionDocusignUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_docusign_uninitialized")
+    autoload :CreateFlowsVaultConnectionDocusign, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_docusign")
+    autoload :FlowsVaultConnectionAppIDGoogleSheetsEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_google_sheets_enum")
+    autoload :CreateFlowsVaultConnectionGoogleSheetsOauthCode, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_google_sheets_oauth_code")
+    autoload :CreateFlowsVaultConnectionGoogleSheetsUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_google_sheets_uninitialized")
+    autoload :CreateFlowsVaultConnectionGoogleSheets, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_google_sheets")
+    autoload :FlowsVaultConnectionAppIdHttpEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_http_enum")
+    autoload :FlowsVaultConnectionHttpApiKeySetupInEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_http_api_key_setup_in_enum")
+    autoload :FlowsVaultConnectionSetupTypeAPIKeyEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_setup_type_api_key_enum")
+    autoload :FlowsVaultConnectionHttpApiKeySetup, ::File.join(__dir__, "auth0/types/flows_vault_connection_http_api_key_setup")
+    autoload :CreateFlowsVaultConnectionHttpApiKey, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_http_api_key")
+    autoload :FlowsVaultConnectionSetupTypeBasicAuthEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_setup_type_basic_auth_enum")
+    autoload :FlowsVaultConnectionHTTPBasicAuthSetup, ::File.join(__dir__, "auth0/types/flows_vault_connection_http_basic_auth_setup")
+    autoload :CreateFlowsVaultConnectionHTTPBasicAuth, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_http_basic_auth")
+    autoload :FlowsVaultConnectioSetupTypeBearerEnum, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_type_bearer_enum")
+    autoload :FlowsVaultConnectioSetupHTTPBearer, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_http_bearer")
+    autoload :CreateFlowsVaultConnectionHTTPBearer, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_http_bearer")
+    autoload :FlowsVaultConnectionSetupTypeOauthClientCredentialsEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_setup_type_oauth_client_credentials_enum")
+    autoload :FlowsVaultConnectionHTTPOauthClientCredentialsSetup, ::File.join(__dir__, "auth0/types/flows_vault_connection_http_oauth_client_credentials_setup")
+    autoload :CreateFlowsVaultConnectionHTTPOauthClientCredentials, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_http_oauth_client_credentials")
+    autoload :CreateFlowsVaultConnectionHTTPUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_http_uninitialized")
+    autoload :CreateFlowsVaultConnectionHTTP, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_http")
+    autoload :FlowsVaultConnectionAppIDHubspotEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_hubspot_enum")
+    autoload :CreateFlowsVaultConnectionHubspotAPIKey, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_hubspot_api_key")
+    autoload :CreateFlowsVaultConnectionHubspotOauthCode, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_hubspot_oauth_code")
+    autoload :CreateFlowsVaultConnectionHubspotUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_hubspot_uninitialized")
+    autoload :CreateFlowsVaultConnectionHubspot, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_hubspot")
+    autoload :FlowsVaultConnectioSetupJwtAlgorithmEnum, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_jwt_algorithm_enum")
+    autoload :FlowsVaultConnectioSetupTypeJwtEnum, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_type_jwt_enum")
+    autoload :FlowsVaultConnectioSetupJwt, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_jwt")
+    autoload :FlowsVaultConnectionAppIDJwtEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_jwt_enum")
+    autoload :CreateFlowsVaultConnectionJwtJwt, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_jwt_jwt")
+    autoload :CreateFlowsVaultConnectionJwtUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_jwt_uninitialized")
+    autoload :CreateFlowsVaultConnectionJwt, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_jwt")
+    autoload :FlowsVaultConnectionAppIDMailchimpEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_mailchimp_enum")
+    autoload :CreateFlowsVaultConnectionMailchimpAPIKey, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_mailchimp_api_key")
+    autoload :CreateFlowsVaultConnectionMailchimpOauthCode, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_mailchimp_oauth_code")
+    autoload :CreateFlowsVaultConnectionMailchimpUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_mailchimp_uninitialized")
+    autoload :CreateFlowsVaultConnectionMailchimp, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_mailchimp")
+    autoload :FlowsVaultConnectioSetupMailjetAPIKey, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_mailjet_api_key")
+    autoload :FlowsVaultConnectionAppIDMailjetEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_mailjet_enum")
+    autoload :CreateFlowsVaultConnectionMailjetAPIKey, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_mailjet_api_key")
+    autoload :CreateFlowsVaultConnectionMailjetUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_mailjet_uninitialized")
+    autoload :CreateFlowsVaultConnectionMailjet, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_mailjet")
+    autoload :FlowsVaultConnectionAppIDPipedriveEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_pipedrive_enum")
+    autoload :CreateFlowsVaultConnectionPipedriveOauthCode, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_pipedrive_oauth_code")
+    autoload :FlowsVaultConnectioSetupTypeTokenEnum, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_type_token_enum")
+    autoload :FlowsVaultConnectioSetupToken, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_token")
+    autoload :CreateFlowsVaultConnectionPipedriveToken, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_pipedrive_token")
+    autoload :CreateFlowsVaultConnectionPipedriveUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_pipedrive_uninitialized")
+    autoload :CreateFlowsVaultConnectionPipedrive, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_pipedrive")
+    autoload :FlowsVaultConnectionAppIDSalesforceEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_salesforce_enum")
+    autoload :CreateFlowsVaultConnectionSalesforceOauthCode, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_salesforce_oauth_code")
+    autoload :CreateFlowsVaultConnectionSalesforceUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_salesforce_uninitialized")
+    autoload :CreateFlowsVaultConnectionSalesforce, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_salesforce")
+    autoload :FlowsVaultConnectionAppIDSendgridEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_sendgrid_enum")
+    autoload :CreateFlowsVaultConnectionSendgridAPIKey, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_sendgrid_api_key")
+    autoload :CreateFlowsVaultConnectionSendgridUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_sendgrid_uninitialized")
+    autoload :CreateFlowsVaultConnectionSendgrid, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_sendgrid")
+    autoload :FlowsVaultConnectionAppIDSlackEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_slack_enum")
+    autoload :CreateFlowsVaultConnectionSlackOauthCode, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_slack_oauth_code")
+    autoload :CreateFlowsVaultConnectionSlackUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_slack_uninitialized")
+    autoload :FlowsVaultConnectioSetupTypeWebhookEnum, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_type_webhook_enum")
+    autoload :FlowsVaultConnectioSetupWebhook, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_webhook")
+    autoload :CreateFlowsVaultConnectionSlackWebhook, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_slack_webhook")
+    autoload :CreateFlowsVaultConnectionSlack, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_slack")
+    autoload :FlowsVaultConnectioSetupTypeKeyPairEnum, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_type_key_pair_enum")
+    autoload :FlowsVaultConnectioSetupStripeKeyPair, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_stripe_key_pair")
+    autoload :FlowsVaultConnectionAppIDStripeEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_stripe_enum")
+    autoload :CreateFlowsVaultConnectionStripeKeyPair, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_stripe_key_pair")
+    autoload :CreateFlowsVaultConnectionStripeOauthCode, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_stripe_oauth_code")
+    autoload :CreateFlowsVaultConnectionStripeUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_stripe_uninitialized")
+    autoload :CreateFlowsVaultConnectionStripe, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_stripe")
+    autoload :FlowsVaultConnectionAppIDTelegramEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_telegram_enum")
+    autoload :CreateFlowsVaultConnectionTelegramToken, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_telegram_token")
+    autoload :CreateFlowsVaultConnectionTelegramUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_telegram_uninitialized")
+    autoload :CreateFlowsVaultConnectionTelegram, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_telegram")
+    autoload :FlowsVaultConnectioSetupTwilioAPIKey, ::File.join(__dir__, "auth0/types/flows_vault_connectio_setup_twilio_api_key")
+    autoload :FlowsVaultConnectionAppIDTwilioEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_twilio_enum")
+    autoload :CreateFlowsVaultConnectionTwilioAPIKey, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_twilio_api_key")
+    autoload :CreateFlowsVaultConnectionTwilioUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_twilio_uninitialized")
+    autoload :CreateFlowsVaultConnectionTwilio, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_twilio")
+    autoload :FlowsVaultConnectionAppIDWhatsappEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_whatsapp_enum")
+    autoload :CreateFlowsVaultConnectionWhatsappToken, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_whatsapp_token")
+    autoload :CreateFlowsVaultConnectionWhatsappUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_whatsapp_uninitialized")
+    autoload :CreateFlowsVaultConnectionWhatsapp, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_whatsapp")
+    autoload :FlowsVaultConnectionAppIDZapierEnum, ::File.join(__dir__, "auth0/types/flows_vault_connection_app_id_zapier_enum")
+    autoload :CreateFlowsVaultConnectionZapierUninitialized, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_zapier_uninitialized")
+    autoload :CreateFlowsVaultConnectionZapierWebhook, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_zapier_webhook")
+    autoload :CreateFlowsVaultConnectionZapier, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_zapier")
+    autoload :CreateFlowsVaultConnectionRequestContent, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_request_content")
+    autoload :CreateFlowsVaultConnectionResponseContent, ::File.join(__dir__, "auth0/types/create_flows_vault_connection_response_content")
+    autoload :FormBlockDividerConfig, ::File.join(__dir__, "auth0/types/form_block_divider_config")
+    autoload :FormBlockTypeDividerConst, ::File.join(__dir__, "auth0/types/form_block_type_divider_const")
+    autoload :FormComponentCategoryBlockConst, ::File.join(__dir__, "auth0/types/form_component_category_block_const")
+    autoload :FormBlockDivider, ::File.join(__dir__, "auth0/types/form_block_divider")
+    autoload :FormBlockHTMLConfig, ::File.join(__dir__, "auth0/types/form_block_html_config")
+    autoload :FormBlockTypeHTMLConst, ::File.join(__dir__, "auth0/types/form_block_type_html_const")
+    autoload :FormBlockHTML, ::File.join(__dir__, "auth0/types/form_block_html")
+    autoload :FormBlockImageConfigPositionEnum, ::File.join(__dir__, "auth0/types/form_block_image_config_position_enum")
+    autoload :FormBlockImageConfig, ::File.join(__dir__, "auth0/types/form_block_image_config")
+    autoload :FormBlockTypeImageConst, ::File.join(__dir__, "auth0/types/form_block_type_image_const")
+    autoload :FormBlockImage, ::File.join(__dir__, "auth0/types/form_block_image")
+    autoload :FormBlockJumpButtonConfigStyle, ::File.join(__dir__, "auth0/types/form_block_jump_button_config_style")
+    autoload :FormEndingNodeID, ::File.join(__dir__, "auth0/types/form_ending_node_id")
+    autoload :FormNodePointer, ::File.join(__dir__, "auth0/types/form_node_pointer")
+    autoload :FormBlockJumpButtonConfig, ::File.join(__dir__, "auth0/types/form_block_jump_button_config")
+    autoload :FormBlockTypeJumpButtonConst, ::File.join(__dir__, "auth0/types/form_block_type_jump_button_const")
+    autoload :FormBlockJumpButton, ::File.join(__dir__, "auth0/types/form_block_jump_button")
+    autoload :FormBlockNextButtonConfig, ::File.join(__dir__, "auth0/types/form_block_next_button_config")
+    autoload :FormBlockTypeNextButtonConst, ::File.join(__dir__, "auth0/types/form_block_type_next_button_const")
+    autoload :FormBlockNextButton, ::File.join(__dir__, "auth0/types/form_block_next_button")
+    autoload :FormBlockPreviousButtonConfig, ::File.join(__dir__, "auth0/types/form_block_previous_button_config")
+    autoload :FormBlockTypePreviousButtonConst, ::File.join(__dir__, "auth0/types/form_block_type_previous_button_const")
+    autoload :FormBlockPreviousButton, ::File.join(__dir__, "auth0/types/form_block_previous_button")
+    autoload :FormBlockResendButtonConfigTextAlignmentEnum, ::File.join(__dir__, "auth0/types/form_block_resend_button_config_text_alignment_enum")
+    autoload :FormBlockResendButtonConfig, ::File.join(__dir__, "auth0/types/form_block_resend_button_config")
+    autoload :FormBlockTypeResendButtonConst, ::File.join(__dir__, "auth0/types/form_block_type_resend_button_const")
+    autoload :FormBlockResendButton, ::File.join(__dir__, "auth0/types/form_block_resend_button")
+    autoload :FormBlockRichTextConfig, ::File.join(__dir__, "auth0/types/form_block_rich_text_config")
+    autoload :FormBlockTypeRichTextConst, ::File.join(__dir__, "auth0/types/form_block_type_rich_text_const")
+    autoload :FormBlockRichText, ::File.join(__dir__, "auth0/types/form_block_rich_text")
+    autoload :FormBlock, ::File.join(__dir__, "auth0/types/form_block")
+    autoload :FormComponentCategoryFieldConst, ::File.join(__dir__, "auth0/types/form_component_category_field_const")
+    autoload :FormComponentCategoryWidgetConst, ::File.join(__dir__, "auth0/types/form_component_category_widget_const")
+    autoload :FormFieldBooleanConfigOptions, ::File.join(__dir__, "auth0/types/form_field_boolean_config_options")
+    autoload :FormFieldBooleanConfig, ::File.join(__dir__, "auth0/types/form_field_boolean_config")
+    autoload :FormFieldTypeBooleanConst, ::File.join(__dir__, "auth0/types/form_field_type_boolean_const")
+    autoload :FormFieldBoolean, ::File.join(__dir__, "auth0/types/form_field_boolean")
+    autoload :FormFieldCardsConfigOption, ::File.join(__dir__, "auth0/types/form_field_cards_config_option")
+    autoload :FormFieldCardsConfig, ::File.join(__dir__, "auth0/types/form_field_cards_config")
+    autoload :FormFieldTypeCardsConst, ::File.join(__dir__, "auth0/types/form_field_type_cards_const")
+    autoload :FormFieldCards, ::File.join(__dir__, "auth0/types/form_field_cards")
+    autoload :FormFieldChoiceConfigAllowOtherEnabledTrueEnum, ::File.join(__dir__, "auth0/types/form_field_choice_config_allow_other_enabled_true_enum")
+    autoload :FormFieldChoiceConfigAllowOther, ::File.join(__dir__, "auth0/types/form_field_choice_config_allow_other")
+    autoload :FormFieldChoiceConfigOption, ::File.join(__dir__, "auth0/types/form_field_choice_config_option")
+    autoload :FormFieldChoiceConfig, ::File.join(__dir__, "auth0/types/form_field_choice_config")
+    autoload :FormFieldTypeChoiceConst, ::File.join(__dir__, "auth0/types/form_field_type_choice_const")
+    autoload :FormFieldChoice, ::File.join(__dir__, "auth0/types/form_field_choice")
+    autoload :FormFieldCustomConfigParams, ::File.join(__dir__, "auth0/types/form_field_custom_config_params")
+    autoload :FormFieldCustomConfigSchema, ::File.join(__dir__, "auth0/types/form_field_custom_config_schema")
+    autoload :FormFieldCustomConfig, ::File.join(__dir__, "auth0/types/form_field_custom_config")
+    autoload :FormFieldTypeCustomConst, ::File.join(__dir__, "auth0/types/form_field_type_custom_const")
+    autoload :FormFieldCustom, ::File.join(__dir__, "auth0/types/form_field_custom")
+    autoload :FormFieldDateConfigFormatEnum, ::File.join(__dir__, "auth0/types/form_field_date_config_format_enum")
+    autoload :FormFieldDateConfig, ::File.join(__dir__, "auth0/types/form_field_date_config")
+    autoload :FormFieldTypeDateConst, ::File.join(__dir__, "auth0/types/form_field_type_date_const")
+    autoload :FormFieldDate, ::File.join(__dir__, "auth0/types/form_field_date")
+    autoload :FormFieldDropdownConfigOption, ::File.join(__dir__, "auth0/types/form_field_dropdown_config_option")
+    autoload :FormFieldDropdownConfig, ::File.join(__dir__, "auth0/types/form_field_dropdown_config")
+    autoload :FormFieldTypeDropdownConst, ::File.join(__dir__, "auth0/types/form_field_type_dropdown_const")
+    autoload :FormFieldDropdown, ::File.join(__dir__, "auth0/types/form_field_dropdown")
+    autoload :FormFieldEmailConfig, ::File.join(__dir__, "auth0/types/form_field_email_config")
+    autoload :FormFieldTypeEmailConst, ::File.join(__dir__, "auth0/types/form_field_type_email_const")
+    autoload :FormFieldEmail, ::File.join(__dir__, "auth0/types/form_field_email")
+    autoload :FormFieldFileConfigCategoryEnum, ::File.join(__dir__, "auth0/types/form_field_file_config_category_enum")
+    autoload :FormFieldFileConfigStorageTypeEnum, ::File.join(__dir__, "auth0/types/form_field_file_config_storage_type_enum")
+    autoload :FormFieldFileConfigStorage, ::File.join(__dir__, "auth0/types/form_field_file_config_storage")
+    autoload :FormFieldFileConfig, ::File.join(__dir__, "auth0/types/form_field_file_config")
+    autoload :FormFieldTypeFileConst, ::File.join(__dir__, "auth0/types/form_field_type_file_const")
+    autoload :FormFieldFile, ::File.join(__dir__, "auth0/types/form_field_file")
+    autoload :FormFieldLegalConfig, ::File.join(__dir__, "auth0/types/form_field_legal_config")
+    autoload :FormFieldTypeLegalConst, ::File.join(__dir__, "auth0/types/form_field_type_legal_const")
+    autoload :FormFieldLegal, ::File.join(__dir__, "auth0/types/form_field_legal")
+    autoload :FormFieldNumberConfig, ::File.join(__dir__, "auth0/types/form_field_number_config")
+    autoload :FormFieldTypeNumberConst, ::File.join(__dir__, "auth0/types/form_field_type_number_const")
+    autoload :FormFieldNumber, ::File.join(__dir__, "auth0/types/form_field_number")
+    autoload :FormFieldPasswordConfigHashEnum, ::File.join(__dir__, "auth0/types/form_field_password_config_hash_enum")
+    autoload :FormFieldPasswordConfig, ::File.join(__dir__, "auth0/types/form_field_password_config")
+    autoload :FormFieldTypePasswordConst, ::File.join(__dir__, "auth0/types/form_field_type_password_const")
+    autoload :FormFieldPassword, ::File.join(__dir__, "auth0/types/form_field_password")
+    autoload :FormFieldPaymentConfigChargeTypeSubscriptionConst, ::File.join(__dir__, "auth0/types/form_field_payment_config_charge_type_subscription_const")
+    autoload :FormFieldPaymentConfigSubscription, ::File.join(__dir__, "auth0/types/form_field_payment_config_subscription")
+    autoload :FormFieldPaymentConfigChargeSubscription, ::File.join(__dir__, "auth0/types/form_field_payment_config_charge_subscription")
+    autoload :FormFieldPaymentConfigChargeOneOffCurrencyEnum, ::File.join(__dir__, "auth0/types/form_field_payment_config_charge_one_off_currency_enum")
+    autoload :FormFieldPaymentConfigChargeOneOffOneOffAmount, ::File.join(__dir__, "auth0/types/form_field_payment_config_charge_one_off_one_off_amount")
+    autoload :FormFieldPaymentConfigChargeOneOffOneOff, ::File.join(__dir__, "auth0/types/form_field_payment_config_charge_one_off_one_off")
+    autoload :FormFieldPaymentConfigChargeTypeOneOffConst, ::File.join(__dir__, "auth0/types/form_field_payment_config_charge_type_one_off_const")
+    autoload :FormFieldPaymentConfigChargeOneOff, ::File.join(__dir__, "auth0/types/form_field_payment_config_charge_one_off")
+    autoload :FormFieldPaymentConfigCharge, ::File.join(__dir__, "auth0/types/form_field_payment_config_charge")
+    autoload :FormFieldPaymentConfigCredentials, ::File.join(__dir__, "auth0/types/form_field_payment_config_credentials")
+    autoload :FormFieldPaymentConfigCustomer, ::File.join(__dir__, "auth0/types/form_field_payment_config_customer")
+    autoload :FormFieldPaymentConfigFieldProperties, ::File.join(__dir__, "auth0/types/form_field_payment_config_field_properties")
+    autoload :FormFieldPaymentConfigFields, ::File.join(__dir__, "auth0/types/form_field_payment_config_fields")
+    autoload :FormFieldPaymentConfigProviderEnum, ::File.join(__dir__, "auth0/types/form_field_payment_config_provider_enum")
+    autoload :FormFieldPaymentConfig, ::File.join(__dir__, "auth0/types/form_field_payment_config")
+    autoload :FormFieldTypePaymentConst, ::File.join(__dir__, "auth0/types/form_field_type_payment_const")
+    autoload :FormFieldPayment, ::File.join(__dir__, "auth0/types/form_field_payment")
+    autoload :FormFieldSocialConfig, ::File.join(__dir__, "auth0/types/form_field_social_config")
+    autoload :FormFieldTypeSocialConst, ::File.join(__dir__, "auth0/types/form_field_type_social_const")
+    autoload :FormFieldSocial, ::File.join(__dir__, "auth0/types/form_field_social")
+    autoload :FormFieldTelConfigStrings, ::File.join(__dir__, "auth0/types/form_field_tel_config_strings")
+    autoload :FormFieldTelConfig, ::File.join(__dir__, "auth0/types/form_field_tel_config")
+    autoload :FormFieldTypeTelConst, ::File.join(__dir__, "auth0/types/form_field_type_tel_const")
+    autoload :FormFieldTel, ::File.join(__dir__, "auth0/types/form_field_tel")
+    autoload :FormFieldTextConfig, ::File.join(__dir__, "auth0/types/form_field_text_config")
+    autoload :FormFieldTypeTextConst, ::File.join(__dir__, "auth0/types/form_field_type_text_const")
+    autoload :FormFieldText, ::File.join(__dir__, "auth0/types/form_field_text")
+    autoload :FormFieldTypeURLConst, ::File.join(__dir__, "auth0/types/form_field_type_url_const")
+    autoload :FormFieldURLConfig, ::File.join(__dir__, "auth0/types/form_field_url_config")
+    autoload :FormFieldURL, ::File.join(__dir__, "auth0/types/form_field_url")
+    autoload :FormField, ::File.join(__dir__, "auth0/types/form_field")
+    autoload :FormWidgetAuth0VerifiableCredentialsConfig, ::File.join(__dir__, "auth0/types/form_widget_auth0verifiable_credentials_config")
+    autoload :FormWidgetTypeAuth0VerifiableCredentialsConst, ::File.join(__dir__, "auth0/types/form_widget_type_auth0verifiable_credentials_const")
+    autoload :FormWidgetAuth0VerifiableCredentials, ::File.join(__dir__, "auth0/types/form_widget_auth0verifiable_credentials")
+    autoload :FormWidgetGMapsAddressConfig, ::File.join(__dir__, "auth0/types/form_widget_g_maps_address_config")
+    autoload :FormWidgetTypeGMapsAddressConst, ::File.join(__dir__, "auth0/types/form_widget_type_g_maps_address_const")
+    autoload :FormWidgetGMapsAddress, ::File.join(__dir__, "auth0/types/form_widget_g_maps_address")
+    autoload :FormWidgetRecaptchaConfig, ::File.join(__dir__, "auth0/types/form_widget_recaptcha_config")
+    autoload :FormWidgetTypeRecaptchaConst, ::File.join(__dir__, "auth0/types/form_widget_type_recaptcha_const")
+    autoload :FormWidgetRecaptcha, ::File.join(__dir__, "auth0/types/form_widget_recaptcha")
+    autoload :FormWidget, ::File.join(__dir__, "auth0/types/form_widget")
+    autoload :FormComponent, ::File.join(__dir__, "auth0/types/form_component")
+    autoload :FormEndingNodeAfterSubmit, ::File.join(__dir__, "auth0/types/form_ending_node_after_submit")
+    autoload :FormEndingNodeRedirection, ::File.join(__dir__, "auth0/types/form_ending_node_redirection")
+    autoload :FormEndingNodeResumeFlowTrueConst, ::File.join(__dir__, "auth0/types/form_ending_node_resume_flow_true_const")
+    autoload :FormNodeCoordinates, ::File.join(__dir__, "auth0/types/form_node_coordinates")
+    autoload :FormEndingNode, ::File.join(__dir__, "auth0/types/form_ending_node")
+    autoload :FormFlowConfig, ::File.join(__dir__, "auth0/types/form_flow_config")
+    autoload :FormNodeTypeFlowConst, ::File.join(__dir__, "auth0/types/form_node_type_flow_const")
+    autoload :FormFlow, ::File.join(__dir__, "auth0/types/form_flow")
+    autoload :FormHiddenField, ::File.join(__dir__, "auth0/types/form_hidden_field")
+    autoload :FormLanguages, ::File.join(__dir__, "auth0/types/form_languages")
+    autoload :FormMessagesCustom, ::File.join(__dir__, "auth0/types/form_messages_custom")
+    autoload :FormMessagesError, ::File.join(__dir__, "auth0/types/form_messages_error")
+    autoload :FormMessages, ::File.join(__dir__, "auth0/types/form_messages")
+    autoload :FormNodeTypeRouterConst, ::File.join(__dir__, "auth0/types/form_node_type_router_const")
+    autoload :FormNodeTypeStepConst, ::File.join(__dir__, "auth0/types/form_node_type_step_const")
+    autoload :FormRouterRule, ::File.join(__dir__, "auth0/types/form_router_rule")
+    autoload :FormRouterConfig, ::File.join(__dir__, "auth0/types/form_router_config")
+    autoload :FormRouter, ::File.join(__dir__, "auth0/types/form_router")
+    autoload :FormStepComponentList, ::File.join(__dir__, "auth0/types/form_step_component_list")
+    autoload :FormStepConfig, ::File.join(__dir__, "auth0/types/form_step_config")
+    autoload :FormStep, ::File.join(__dir__, "auth0/types/form_step")
+    autoload :FormNode, ::File.join(__dir__, "auth0/types/form_node")
+    autoload :FormNodeList, ::File.join(__dir__, "auth0/types/form_node_list")
+    autoload :FormStartNode, ::File.join(__dir__, "auth0/types/form_start_node")
+    autoload :FormStyle, ::File.join(__dir__, "auth0/types/form_style")
+    autoload :FormTranslations, ::File.join(__dir__, "auth0/types/form_translations")
+    autoload :CreateFormResponseContent, ::File.join(__dir__, "auth0/types/create_form_response_content")
+    autoload :CreateGuardianEnrollmentTicketResponseContent, ::File.join(__dir__, "auth0/types/create_guardian_enrollment_ticket_response_content")
+    autoload :HookDependencies, ::File.join(__dir__, "auth0/types/hook_dependencies")
+    autoload :CreateHookResponseContent, ::File.join(__dir__, "auth0/types/create_hook_response_content")
+    autoload :CreateHookSecretRequestContent, ::File.join(__dir__, "auth0/types/create_hook_secret_request_content")
+    autoload :CreateIdentityAssertionAuthorizationGrant, ::File.join(__dir__, "auth0/types/create_identity_assertion_authorization_grant")
+    autoload :CreateImportUsersResponseContent, ::File.join(__dir__, "auth0/types/create_import_users_response_content")
+    autoload :NetworkACLKeyAlgorithmEnum, ::File.join(__dir__, "auth0/types/network_acl_key_algorithm_enum")
+    autoload :CreateKeysNetworkACLsResponseContent, ::File.join(__dir__, "auth0/types/create_keys_network_acls_response_content")
+    autoload :LogStreamDatadogEnum, ::File.join(__dir__, "auth0/types/log_stream_datadog_enum")
+    autoload :LogStreamDatadogRegionEnum, ::File.join(__dir__, "auth0/types/log_stream_datadog_region_enum")
+    autoload :LogStreamDatadogSink, ::File.join(__dir__, "auth0/types/log_stream_datadog_sink")
+    autoload :LogStreamFilterGroupNameEnum, ::File.join(__dir__, "auth0/types/log_stream_filter_group_name_enum")
+    autoload :LogStreamFilterTypeEnum, ::File.join(__dir__, "auth0/types/log_stream_filter_type_enum")
+    autoload :LogStreamFilter, ::File.join(__dir__, "auth0/types/log_stream_filter")
+    autoload :LogStreamPiiAlgorithmEnum, ::File.join(__dir__, "auth0/types/log_stream_pii_algorithm_enum")
+    autoload :LogStreamPiiLogFieldsEnum, ::File.join(__dir__, "auth0/types/log_stream_pii_log_fields_enum")
+    autoload :LogStreamPiiMethodEnum, ::File.join(__dir__, "auth0/types/log_stream_pii_method_enum")
+    autoload :LogStreamPiiConfig, ::File.join(__dir__, "auth0/types/log_stream_pii_config")
+    autoload :CreateLogStreamDatadogRequestBody, ::File.join(__dir__, "auth0/types/create_log_stream_datadog_request_body")
+    autoload :LogStreamEventBridgeEnum, ::File.join(__dir__, "auth0/types/log_stream_event_bridge_enum")
+    autoload :LogStreamEventBridgeSinkRegionEnum, ::File.join(__dir__, "auth0/types/log_stream_event_bridge_sink_region_enum")
+    autoload :LogStreamEventBridgeSink, ::File.join(__dir__, "auth0/types/log_stream_event_bridge_sink")
+    autoload :CreateLogStreamEventBridgeRequestBody, ::File.join(__dir__, "auth0/types/create_log_stream_event_bridge_request_body")
+    autoload :LogStreamEventGridEnum, ::File.join(__dir__, "auth0/types/log_stream_event_grid_enum")
+    autoload :LogStreamEventGridRegionEnum, ::File.join(__dir__, "auth0/types/log_stream_event_grid_region_enum")
+    autoload :LogStreamEventGridSink, ::File.join(__dir__, "auth0/types/log_stream_event_grid_sink")
+    autoload :CreateLogStreamEventGridRequestBody, ::File.join(__dir__, "auth0/types/create_log_stream_event_grid_request_body")
+    autoload :HTTPCustomHeader, ::File.join(__dir__, "auth0/types/http_custom_header")
+    autoload :LogStreamHTTPContentFormatEnum, ::File.join(__dir__, "auth0/types/log_stream_http_content_format_enum")
+    autoload :LogStreamHTTPEnum, ::File.join(__dir__, "auth0/types/log_stream_http_enum")
+    autoload :LogStreamHTTPSink, ::File.join(__dir__, "auth0/types/log_stream_http_sink")
+    autoload :CreateLogStreamHTTPRequestBody, ::File.join(__dir__, "auth0/types/create_log_stream_http_request_body")
+    autoload :LogStreamMixpanelEnum, ::File.join(__dir__, "auth0/types/log_stream_mixpanel_enum")
+    autoload :LogStreamMixpanelRegionEnum, ::File.join(__dir__, "auth0/types/log_stream_mixpanel_region_enum")
+    autoload :LogStreamMixpanelSink, ::File.join(__dir__, "auth0/types/log_stream_mixpanel_sink")
+    autoload :CreateLogStreamMixpanelRequestBody, ::File.join(__dir__, "auth0/types/create_log_stream_mixpanel_request_body")
+    autoload :LogStreamSegmentEnum, ::File.join(__dir__, "auth0/types/log_stream_segment_enum")
+    autoload :LogStreamSegmentSinkWriteKey, ::File.join(__dir__, "auth0/types/log_stream_segment_sink_write_key")
+    autoload :CreateLogStreamSegmentRequestBody, ::File.join(__dir__, "auth0/types/create_log_stream_segment_request_body")
+    autoload :LogStreamSplunkEnum, ::File.join(__dir__, "auth0/types/log_stream_splunk_enum")
+    autoload :LogStreamSplunkSink, ::File.join(__dir__, "auth0/types/log_stream_splunk_sink")
+    autoload :CreateLogStreamSplunkRequestBody, ::File.join(__dir__, "auth0/types/create_log_stream_splunk_request_body")
+    autoload :LogStreamSumoEnum, ::File.join(__dir__, "auth0/types/log_stream_sumo_enum")
+    autoload :LogStreamSumoSink, ::File.join(__dir__, "auth0/types/log_stream_sumo_sink")
+    autoload :CreateLogStreamSumoRequestBody, ::File.join(__dir__, "auth0/types/create_log_stream_sumo_request_body")
+    autoload :CreateLogStreamRequestContent, ::File.join(__dir__, "auth0/types/create_log_stream_request_content")
+    autoload :LogStreamStatusEnum, ::File.join(__dir__, "auth0/types/log_stream_status_enum")
+    autoload :LogStreamDatadogResponseSchema, ::File.join(__dir__, "auth0/types/log_stream_datadog_response_schema")
+    autoload :LogStreamEventBridgeResponseSchema, ::File.join(__dir__, "auth0/types/log_stream_event_bridge_response_schema")
+    autoload :LogStreamEventGridResponseSchema, ::File.join(__dir__, "auth0/types/log_stream_event_grid_response_schema")
+    autoload :LogStreamHTTPResponseSchema, ::File.join(__dir__, "auth0/types/log_stream_http_response_schema")
+    autoload :LogStreamMixpanelResponseSchema, ::File.join(__dir__, "auth0/types/log_stream_mixpanel_response_schema")
+    autoload :LogStreamSegmentResponseSchema, ::File.join(__dir__, "auth0/types/log_stream_segment_response_schema")
+    autoload :LogStreamSplunkResponseSchema, ::File.join(__dir__, "auth0/types/log_stream_splunk_response_schema")
+    autoload :LogStreamSumoResponseSchema, ::File.join(__dir__, "auth0/types/log_stream_sumo_response_schema")
+    autoload :CreateLogStreamResponseContent, ::File.join(__dir__, "auth0/types/create_log_stream_response_content")
+    autoload :OrganizationAccessLevelEnum, ::File.join(__dir__, "auth0/types/organization_access_level_enum")
+    autoload :OrganizationMemberAccessLevelEnum, ::File.join(__dir__, "auth0/types/organization_member_access_level_enum")
+    autoload :CreateOrganizationAllConnectionResponseContent, ::File.join(__dir__, "auth0/types/create_organization_all_connection_response_content")
+    autoload :CreateOrganizationClientRequestItem, ::File.join(__dir__, "auth0/types/create_organization_client_request_item")
+    autoload :OrganizationClientMetadataOrganizationUsageEnum, ::File.join(__dir__, "auth0/types/organization_client_metadata_organization_usage_enum")
+    autoload :OrganizationClientMetadata, ::File.join(__dir__, "auth0/types/organization_client_metadata")
+    autoload :OrganizationClient, ::File.join(__dir__, "auth0/types/organization_client")
+    autoload :CreateOrganizationClientsResponseContent, ::File.join(__dir__, "auth0/types/create_organization_clients_response_content")
+    autoload :OrganizationDiscoveryDomainStatus, ::File.join(__dir__, "auth0/types/organization_discovery_domain_status")
+    autoload :CreateOrganizationDiscoveryDomainResponseContent, ::File.join(__dir__, "auth0/types/create_organization_discovery_domain_response_content")
+    autoload :OrganizationInvitationInvitee, ::File.join(__dir__, "auth0/types/organization_invitation_invitee")
+    autoload :OrganizationInvitationInviter, ::File.join(__dir__, "auth0/types/organization_invitation_inviter")
+    autoload :UserMetadata, ::File.join(__dir__, "auth0/types/user_metadata")
+    autoload :CreateOrganizationInvitationResponseContent, ::File.join(__dir__, "auth0/types/create_organization_invitation_response_content")
+    autoload :OrganizationBrandingColors, ::File.join(__dir__, "auth0/types/organization_branding_colors")
+    autoload :OrganizationBranding, ::File.join(__dir__, "auth0/types/organization_branding")
+    autoload :OrganizationClientAssociation, ::File.join(__dir__, "auth0/types/organization_client_association")
+    autoload :OrganizationEnabledConnection, ::File.join(__dir__, "auth0/types/organization_enabled_connection")
+    autoload :OrganizationMetadata, ::File.join(__dir__, "auth0/types/organization_metadata")
+    autoload :OrganizationThirdPartyClientAccessEnum, ::File.join(__dir__, "auth0/types/organization_third_party_client_access_enum")
+    autoload :CreateOrganizationResponseContent, ::File.join(__dir__, "auth0/types/create_organization_response_content")
+    autoload :CreatePhoneProviderSendTestResponseContent, ::File.join(__dir__, "auth0/types/create_phone_provider_send_test_response_content")
+    autoload :PhoneTemplateBody, ::File.join(__dir__, "auth0/types/phone_template_body")
+    autoload :PhoneTemplateContent, ::File.join(__dir__, "auth0/types/phone_template_content")
+    autoload :PhoneTemplateNotificationTypeEnum, ::File.join(__dir__, "auth0/types/phone_template_notification_type_enum")
+    autoload :CreatePhoneTemplateResponseContent, ::File.join(__dir__, "auth0/types/create_phone_template_response_content")
+    autoload :CreatePhoneTemplateTestNotificationResponseContent, ::File.join(__dir__, "auth0/types/create_phone_template_test_notification_response_content")
+    autoload :CreatePublicKeyDeviceCredentialResponseContent, ::File.join(__dir__, "auth0/types/create_public_key_device_credential_response_content")
+    autoload :RateLimitPolicyConfigurationZeroAction, ::File.join(__dir__, "auth0/types/rate_limit_policy_configuration_zero_action")
+    autoload :RateLimitPolicyConfigurationZero, ::File.join(__dir__, "auth0/types/rate_limit_policy_configuration_zero")
+    autoload :RateLimitPolicyConfigurationOneAction, ::File.join(__dir__, "auth0/types/rate_limit_policy_configuration_one_action")
+    autoload :RateLimitPolicyConfigurationOne, ::File.join(__dir__, "auth0/types/rate_limit_policy_configuration_one")
+    autoload :RateLimitPolicyConfigurationActionAction, ::File.join(__dir__, "auth0/types/rate_limit_policy_configuration_action_action")
+    autoload :RateLimitPolicyConfigurationAction, ::File.join(__dir__, "auth0/types/rate_limit_policy_configuration_action")
+    autoload :RateLimitPolicyConfiguration, ::File.join(__dir__, "auth0/types/rate_limit_policy_configuration")
+    autoload :RateLimitPolicyConsumerEnum, ::File.join(__dir__, "auth0/types/rate_limit_policy_consumer_enum")
+    autoload :RateLimitPolicyResourceEnum, ::File.join(__dir__, "auth0/types/rate_limit_policy_resource_enum")
+    autoload :CreateRateLimitPolicyResponseContent, ::File.join(__dir__, "auth0/types/create_rate_limit_policy_response_content")
+    autoload :ResourceServerAccessTokenCustomClaimsMappingRule, ::File.join(__dir__, "auth0/types/resource_server_access_token_custom_claims_mapping_rule")
+    autoload :ResourceServerAccessTokenCustomClaimsMapping, ::File.join(__dir__, "auth0/types/resource_server_access_token_custom_claims_mapping")
+    autoload :ResourceServerAccessTokenClaimsMapping, ::File.join(__dir__, "auth0/types/resource_server_access_token_claims_mapping")
+    autoload :ResourceServerAccessToken, ::File.join(__dir__, "auth0/types/resource_server_access_token")
+    autoload :ResourceServerAgentSubjectClaimsResponseEnum, ::File.join(__dir__, "auth0/types/resource_server_agent_subject_claims_response_enum")
+    autoload :ResourceServerAuthorizationPolicy, ::File.join(__dir__, "auth0/types/resource_server_authorization_policy")
+    autoload :ResourceServerConsentPolicyEnum, ::File.join(__dir__, "auth0/types/resource_server_consent_policy_enum")
+    autoload :ResourceServerProofOfPossessionMechanismEnum, ::File.join(__dir__, "auth0/types/resource_server_proof_of_possession_mechanism_enum")
+    autoload :ResourceServerProofOfPossessionRequiredForEnum, ::File.join(__dir__, "auth0/types/resource_server_proof_of_possession_required_for_enum")
+    autoload :ResourceServerProofOfPossession, ::File.join(__dir__, "auth0/types/resource_server_proof_of_possession")
+    autoload :ResourceServerScope, ::File.join(__dir__, "auth0/types/resource_server_scope")
+    autoload :ResourceServerSubjectTypeAuthorizationAnonymousUserPolicyEnum, ::File.join(__dir__, "auth0/types/resource_server_subject_type_authorization_anonymous_user_policy_enum")
+    autoload :ResourceServerSubjectTypeAuthorizationAnonymousUser, ::File.join(__dir__, "auth0/types/resource_server_subject_type_authorization_anonymous_user")
+    autoload :ResourceServerSubjectTypeAuthorizationClientPolicyEnum, ::File.join(__dir__, "auth0/types/resource_server_subject_type_authorization_client_policy_enum")
+    autoload :ResourceServerSubjectTypeAuthorizationClient, ::File.join(__dir__, "auth0/types/resource_server_subject_type_authorization_client")
+    autoload :ResourceServerSubjectTypeAuthorizationUserPolicyEnum, ::File.join(__dir__, "auth0/types/resource_server_subject_type_authorization_user_policy_enum")
+    autoload :ResourceServerSubjectTypeAuthorizationUser, ::File.join(__dir__, "auth0/types/resource_server_subject_type_authorization_user")
+    autoload :ResourceServerSubjectTypeAuthorization, ::File.join(__dir__, "auth0/types/resource_server_subject_type_authorization")
+    autoload :ResourceServerTokenDialectResponseEnum, ::File.join(__dir__, "auth0/types/resource_server_token_dialect_response_enum")
+    autoload :ResourceServerTokenEncryptionAlgorithmEnum, ::File.join(__dir__, "auth0/types/resource_server_token_encryption_algorithm_enum")
+    autoload :ResourceServerTokenEncryptionFormatEnum, ::File.join(__dir__, "auth0/types/resource_server_token_encryption_format_enum")
+    autoload :ResourceServerTokenEncryptionKey, ::File.join(__dir__, "auth0/types/resource_server_token_encryption_key")
+    autoload :ResourceServerTokenEncryption, ::File.join(__dir__, "auth0/types/resource_server_token_encryption")
+    autoload :ResourceServerTypeEnum, ::File.join(__dir__, "auth0/types/resource_server_type_enum")
+    autoload :CreateResourceServerResponseContent, ::File.join(__dir__, "auth0/types/create_resource_server_response_content")
+    autoload :RoleOwnerID, ::File.join(__dir__, "auth0/types/role_owner_id")
+    autoload :RoleTypeEnum, ::File.join(__dir__, "auth0/types/role_type_enum")
+    autoload :CreateRoleResponseContent, ::File.join(__dir__, "auth0/types/create_role_response_content")
+    autoload :CreateRuleResponseContent, ::File.join(__dir__, "auth0/types/create_rule_response_content")
+    autoload :SCIMMappingItem, ::File.join(__dir__, "auth0/types/scim_mapping_item")
+    autoload :CreateSCIMConfigurationRequestContent, ::File.join(__dir__, "auth0/types/create_scim_configuration_request_content")
+    autoload :CreateSCIMConfigurationResponseContent, ::File.join(__dir__, "auth0/types/create_scim_configuration_response_content")
+    autoload :CreateSCIMTokenResponseContent, ::File.join(__dir__, "auth0/types/create_scim_token_response_content")
+    autoload :SegmentContainsExpression, ::File.join(__dir__, "auth0/types/segment_contains_expression")
+    autoload :SegmentEndsWithExpression, ::File.join(__dir__, "auth0/types/segment_ends_with_expression")
+    autoload :SegmentExistsExpression, ::File.join(__dir__, "auth0/types/segment_exists_expression")
+    autoload :SegmentStartsWithExpression, ::File.join(__dir__, "auth0/types/segment_starts_with_expression")
+    autoload :SegmentMatchExpression, ::File.join(__dir__, "auth0/types/segment_match_expression")
+    autoload :SegmentMatchConditions, ::File.join(__dir__, "auth0/types/segment_match_conditions")
+    autoload :SegmentNotMatchConditions, ::File.join(__dir__, "auth0/types/segment_not_match_conditions")
+    autoload :SegmentRule, ::File.join(__dir__, "auth0/types/segment_rule")
+    autoload :SegmentStatusEnum, ::File.join(__dir__, "auth0/types/segment_status_enum")
+    autoload :SegmentTypeEnum, ::File.join(__dir__, "auth0/types/segment_type_enum")
+    autoload :CreateSegmentResponseContent, ::File.join(__dir__, "auth0/types/create_segment_response_content")
+    autoload :SelfServiceProfileAllowedStrategyEnum, ::File.join(__dir__, "auth0/types/self_service_profile_allowed_strategy_enum")
+    autoload :SelfServiceProfileBrandingColors, ::File.join(__dir__, "auth0/types/self_service_profile_branding_colors")
+    autoload :SelfServiceProfileBrandingProperties, ::File.join(__dir__, "auth0/types/self_service_profile_branding_properties")
+    autoload :SelfServiceProfileUserAttribute, ::File.join(__dir__, "auth0/types/self_service_profile_user_attribute")
+    autoload :CreateSelfServiceProfileResponseContent, ::File.join(__dir__, "auth0/types/create_self_service_profile_response_content")
+    autoload :CreateSelfServiceProfileSSOTicketResponseContent, ::File.join(__dir__, "auth0/types/create_self_service_profile_sso_ticket_response_content")
+    autoload :TokenExchangeProfileTypeEnum, ::File.join(__dir__, "auth0/types/token_exchange_profile_type_enum")
+    autoload :CreateTokenExchangeProfileResponseContent, ::File.join(__dir__, "auth0/types/create_token_exchange_profile_response_content")
+    autoload :CreateTokenQuota, ::File.join(__dir__, "auth0/types/create_token_quota")
+    autoload :UserAttributeProfileID, ::File.join(__dir__, "auth0/types/user_attribute_profile_id")
+    autoload :UserAttributeProfileName, ::File.join(__dir__, "auth0/types/user_attribute_profile_name")
+    autoload :UserAttributeProfileOidcMapping, ::File.join(__dir__, "auth0/types/user_attribute_profile_oidc_mapping")
+    autoload :UserAttributeProfileSAMLMapping, ::File.join(__dir__, "auth0/types/user_attribute_profile_saml_mapping")
+    autoload :UserAttributeProfileStrategyOverridesMapping, ::File.join(__dir__, "auth0/types/user_attribute_profile_strategy_overrides_mapping")
+    autoload :UserAttributeProfileStrategyOverrides, ::File.join(__dir__, "auth0/types/user_attribute_profile_strategy_overrides")
+    autoload :UserAttributeProfileUserIDOidcStrategyOverrideMapping, ::File.join(__dir__, "auth0/types/user_attribute_profile_user_id_oidc_strategy_override_mapping")
+    autoload :UserAttributeProfileStrategyOverridesUserIDMapping, ::File.join(__dir__, "auth0/types/user_attribute_profile_strategy_overrides_user_id_mapping")
+    autoload :UserAttributeProfileStrategyOverridesUserID, ::File.join(__dir__, "auth0/types/user_attribute_profile_strategy_overrides_user_id")
+    autoload :UserAttributeProfileUserAttributeAdditionalProperties, ::File.join(__dir__, "auth0/types/user_attribute_profile_user_attribute_additional_properties")
+    autoload :UserAttributeProfileUserAttributes, ::File.join(__dir__, "auth0/types/user_attribute_profile_user_attributes")
+    autoload :UserAttributeProfileUserIDOidcMappingEnum, ::File.join(__dir__, "auth0/types/user_attribute_profile_user_id_oidc_mapping_enum")
+    autoload :UserAttributeProfileUserIdSamlMapping, ::File.join(__dir__, "auth0/types/user_attribute_profile_user_id_saml_mapping")
+    autoload :UserAttributeProfileUserID, ::File.join(__dir__, "auth0/types/user_attribute_profile_user_id")
+    autoload :CreateUserAttributeProfileResponseContent, ::File.join(__dir__, "auth0/types/create_user_attribute_profile_response_content")
+    autoload :CreatedUserAuthenticationMethodTypeEnum, ::File.join(__dir__, "auth0/types/created_user_authentication_method_type_enum")
+    autoload :CredentialDeviceTypeEnum, ::File.join(__dir__, "auth0/types/credential_device_type_enum")
+    autoload :PreferredAuthenticationMethodEnum, ::File.join(__dir__, "auth0/types/preferred_authentication_method_enum")
+    autoload :UserAuthenticationMethodPropertiesEnum, ::File.join(__dir__, "auth0/types/user_authentication_method_properties_enum")
+    autoload :UserAuthenticationMethodProperties, ::File.join(__dir__, "auth0/types/user_authentication_method_properties")
+    autoload :CreateUserAuthenticationMethodResponseContent, ::File.join(__dir__, "auth0/types/create_user_authentication_method_response_content")
+    autoload :UserAppMetadataSchema, ::File.join(__dir__, "auth0/types/user_app_metadata_schema")
+    autoload :UserID, ::File.join(__dir__, "auth0/types/user_id")
+    autoload :UserIdentityProviderEnum, ::File.join(__dir__, "auth0/types/user_identity_provider_enum")
+    autoload :UserProfileData, ::File.join(__dir__, "auth0/types/user_profile_data")
+    autoload :UserIdentitySchema, ::File.join(__dir__, "auth0/types/user_identity_schema")
+    autoload :UserMetadataSchema, ::File.join(__dir__, "auth0/types/user_metadata_schema")
+    autoload :CreateUserResponseContent, ::File.join(__dir__, "auth0/types/create_user_response_content")
+    autoload :VariationOverridesMap, ::File.join(__dir__, "auth0/types/variation_overrides_map")
+    autoload :CreateVariationResponseContent, ::File.join(__dir__, "auth0/types/create_variation_response_content")
+    autoload :MdlPresentationProperties, ::File.join(__dir__, "auth0/types/mdl_presentation_properties")
+    autoload :MdlPresentationRequestProperties, ::File.join(__dir__, "auth0/types/mdl_presentation_request_properties")
+    autoload :MdlPresentationRequest, ::File.join(__dir__, "auth0/types/mdl_presentation_request")
+    autoload :CreateVerifiableCredentialTemplateResponseContent, ::File.join(__dir__, "auth0/types/create_verifiable_credential_template_response_content")
+    autoload :CreateVerificationEmailResponseContent, ::File.join(__dir__, "auth0/types/create_verification_email_response_content")
+    autoload :CreatedAuthenticationMethodTypeEnum, ::File.join(__dir__, "auth0/types/created_authentication_method_type_enum")
+    autoload :CustomDomain, ::File.join(__dir__, "auth0/types/custom_domain")
+    autoload :CustomDomainCustomClientIPHeaderEnum, ::File.join(__dir__, "auth0/types/custom_domain_custom_client_ip_header_enum")
+    autoload :CustomDomainCustomClientIPHeader, ::File.join(__dir__, "auth0/types/custom_domain_custom_client_ip_header")
+    autoload :CustomDomainProvisioningTypeEnum, ::File.join(__dir__, "auth0/types/custom_domain_provisioning_type_enum")
+    autoload :CustomDomainTLSPolicyEnum, ::File.join(__dir__, "auth0/types/custom_domain_tls_policy_enum")
+    autoload :CustomDomainVerificationMethodEnum, ::File.join(__dir__, "auth0/types/custom_domain_verification_method_enum")
+    autoload :CustomProviderCredentials, ::File.join(__dir__, "auth0/types/custom_provider_credentials")
+    autoload :CustomSigningKeyAlgorithmEnum, ::File.join(__dir__, "auth0/types/custom_signing_key_algorithm_enum")
+    autoload :CustomSigningKeyCurveEnum, ::File.join(__dir__, "auth0/types/custom_signing_key_curve_enum")
+    autoload :CustomSigningKeyOperationEnum, ::File.join(__dir__, "auth0/types/custom_signing_key_operation_enum")
+    autoload :CustomSigningKeyTypeEnum, ::File.join(__dir__, "auth0/types/custom_signing_key_type_enum")
+    autoload :CustomSigningKeyUseEnum, ::File.join(__dir__, "auth0/types/custom_signing_key_use_enum")
+    autoload :CustomSigningKeyJwk, ::File.join(__dir__, "auth0/types/custom_signing_key_jwk")
+    autoload :DailyStats, ::File.join(__dir__, "auth0/types/daily_stats")
+    autoload :TokenQuotaConfiguration, ::File.join(__dir__, "auth0/types/token_quota_configuration")
+    autoload :DefaultTokenQuota, ::File.join(__dir__, "auth0/types/default_token_quota")
+    autoload :DeleteHookSecretRequestContent, ::File.join(__dir__, "auth0/types/delete_hook_secret_request_content")
+    autoload :DeleteUserIdentityResponseContentItem, ::File.join(__dir__, "auth0/types/delete_user_identity_response_content_item")
+    autoload :DeleteUserIdentityResponseContent, ::File.join(__dir__, "auth0/types/delete_user_identity_response_content")
+    autoload :DeployActionResponseContent, ::File.join(__dir__, "auth0/types/deploy_action_response_content")
+    autoload :DeployActionVersionRequestContent, ::File.join(__dir__, "auth0/types/deploy_action_version_request_content")
+    autoload :DeployActionVersionResponseContent, ::File.join(__dir__, "auth0/types/deploy_action_version_response_content")
+    autoload :DeviceCredentialTypeEnum, ::File.join(__dir__, "auth0/types/device_credential_type_enum")
+    autoload :DeviceCredential, ::File.join(__dir__, "auth0/types/device_credential")
+    autoload :DeviceCredentialPublicKeyTypeEnum, ::File.join(__dir__, "auth0/types/device_credential_public_key_type_enum")
+    autoload :DirectoryProvisioning, ::File.join(__dir__, "auth0/types/directory_provisioning")
+    autoload :EmailMailgunRegionEnum, ::File.join(__dir__, "auth0/types/email_mailgun_region_enum")
+    autoload :EmailProviderCredentialsSchemaZero, ::File.join(__dir__, "auth0/types/email_provider_credentials_schema_zero")
+    autoload :EmailProviderCredentialsSchemaAccessKeyID, ::File.join(__dir__, "auth0/types/email_provider_credentials_schema_access_key_id")
+    autoload :EmailSMTPHost, ::File.join(__dir__, "auth0/types/email_smtp_host")
+    autoload :EmailProviderCredentialsSchemaSMTPHost, ::File.join(__dir__, "auth0/types/email_provider_credentials_schema_smtp_host")
+    autoload :EmailSparkPostRegionEnum, ::File.join(__dir__, "auth0/types/email_spark_post_region_enum")
+    autoload :EmailProviderCredentialsSchemaThree, ::File.join(__dir__, "auth0/types/email_provider_credentials_schema_three")
+    autoload :EmailProviderCredentialsSchemaAPIKey, ::File.join(__dir__, "auth0/types/email_provider_credentials_schema_api_key")
+    autoload :EmailProviderCredentialsSchemaConnectionString, ::File.join(__dir__, "auth0/types/email_provider_credentials_schema_connection_string")
+    autoload :EmailProviderCredentialsSchemaClientID, ::File.join(__dir__, "auth0/types/email_provider_credentials_schema_client_id")
+    autoload :ExtensibilityEmailProviderCredentials, ::File.join(__dir__, "auth0/types/extensibility_email_provider_credentials")
+    autoload :EmailProviderCredentialsSchema, ::File.join(__dir__, "auth0/types/email_provider_credentials_schema")
+    autoload :EmailProviderNameEnum, ::File.join(__dir__, "auth0/types/email_provider_name_enum")
+    autoload :EmailSpecificProviderSettingsWithAdditionalProperties, ::File.join(__dir__, "auth0/types/email_specific_provider_settings_with_additional_properties")
+    autoload :EncryptionKey, ::File.join(__dir__, "auth0/types/encryption_key")
+    autoload :EventStreamCloudEventA0PurposeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_a0purpose_enum")
+    autoload :EventStreamCloudEventConnectionCreatedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_cloud_event_type_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject0Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0authentication")
+    autoload :EventStreamCloudEventConnectionCreatedObject0ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0connected_accounts")
+    autoload :EventStreamCloudEventConnectionCreatedObject0Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0metadata")
+    autoload :EventStreamCloudEventConnectionCreatedObject0OptionsAttributeMapAttributes, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options_attribute_map_attributes")
+    autoload :EventStreamCloudEventConnectionCreatedObject0OptionsAttributeMapMappingModeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options_attribute_map_mapping_mode_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject0OptionsAttributeMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options_attribute_map")
+    autoload :EventStreamCloudEventConnectionCreatedObject0OptionsConnectionSettingsPkceEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options_connection_settings_pkce_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject0OptionsConnectionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options_connection_settings")
+    autoload :EventStreamCloudEventConnectionCreatedObject0OptionsDpopSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options_dpop_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject0OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options_federated_connections_access_tokens")
+    autoload :EventStreamCloudEventConnectionCreatedObject0OptionsIDTokenSignedResponseAlgsItemEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options_id_token_signed_response_algs_i_b52125")
+    autoload :EventStreamCloudEventConnectionCreatedObject0OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionCreatedObject0OptionsSchemaVersionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options_schema_version_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject0OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointAuthMethodEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options_token_endpoint_auth_method_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointAuthSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options_token_endpoint_auth_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointJwtcaAudFormatEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options_token_endpoint_jwtca_aud_format_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject0OptionsTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options_type_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject0OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options_upstream_params")
+    autoload :EventStreamCloudEventConnectionCreatedObject0Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0options")
+    autoload :EventStreamCloudEventConnectionCreatedObject0StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0strategy_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object0")
+    autoload :EventStreamCloudEventConnectionCreatedObject1Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1authentication")
+    autoload :EventStreamCloudEventConnectionCreatedObject1ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1connected_accounts")
+    autoload :EventStreamCloudEventConnectionCreatedObject1Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1metadata")
+    autoload :EventStreamCloudEventConnectionCreatedObject1OptionsAttributeMapAttributes, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options_attribute_map_attributes")
+    autoload :EventStreamCloudEventConnectionCreatedObject1OptionsAttributeMapMappingModeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options_attribute_map_mapping_mode_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject1OptionsAttributeMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options_attribute_map")
+    autoload :EventStreamCloudEventConnectionCreatedObject1OptionsConnectionSettingsPkceEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options_connection_settings_pkce_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject1OptionsConnectionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options_connection_settings")
+    autoload :EventStreamCloudEventConnectionCreatedObject1OptionsDpopSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options_dpop_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject1OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options_federated_connections_access_tokens")
+    autoload :EventStreamCloudEventConnectionCreatedObject1OptionsIDTokenSignedResponseAlgsItemEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options_id_token_signed_response_algs_i_905fa1")
+    autoload :EventStreamCloudEventConnectionCreatedObject1OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionCreatedObject1OptionsSchemaVersionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options_schema_version_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject1OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointAuthMethodEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options_token_endpoint_auth_method_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointAuthSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options_token_endpoint_auth_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointJwtcaAudFormatEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options_token_endpoint_jwtca_aud_format_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject1OptionsTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options_type_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject1OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options_upstream_params")
+    autoload :EventStreamCloudEventConnectionCreatedObject1Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1options")
+    autoload :EventStreamCloudEventConnectionCreatedObject1StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1strategy_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object1")
+    autoload :EventStreamCloudEventConnectionCreatedObject2Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2authentication")
+    autoload :EventStreamCloudEventConnectionCreatedObject2ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2connected_accounts")
+    autoload :EventStreamCloudEventConnectionCreatedObject2Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2metadata")
+    autoload :EventStreamCloudEventConnectionCreatedObject2OptionsAssertionDecryptionSettingsAlgorithmProfileEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2options_assertion_decryption_settings_a_70e6de")
+    autoload :EventStreamCloudEventConnectionCreatedObject2OptionsAssertionDecryptionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2options_assertion_decryption_settings")
+    autoload :EventStreamCloudEventConnectionCreatedObject2OptionsDigestAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2options_digest_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject2OptionsFieldsMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2options_fields_map")
+    autoload :EventStreamCloudEventConnectionCreatedObject2OptionsIdpinitiatedClientProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2options_idpinitiated_client_protocol_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject2OptionsIdpinitiated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2options_idpinitiated")
+    autoload :EventStreamCloudEventConnectionCreatedObject2OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionCreatedObject2OptionsProtocolBindingEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2options_protocol_binding_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject2OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject2OptionsSignatureAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2options_signature_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject2OptionsSubject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2options_subject")
+    autoload :EventStreamCloudEventConnectionCreatedObject2OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2options_upstream_params")
+    autoload :EventStreamCloudEventConnectionCreatedObject2Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2options")
+    autoload :EventStreamCloudEventConnectionCreatedObject2StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2strategy_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object2")
+    autoload :EventStreamCloudEventConnectionCreatedObject3Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object3authentication")
+    autoload :EventStreamCloudEventConnectionCreatedObject3ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object3connected_accounts")
+    autoload :EventStreamCloudEventConnectionCreatedObject3Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object3metadata")
+    autoload :EventStreamCloudEventConnectionCreatedObject3OptionsAssertionDecryptionSettingsAlgorithmProfileEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object3options_assertion_decryption_settings_a_beacec")
+    autoload :EventStreamCloudEventConnectionCreatedObject3OptionsAssertionDecryptionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object3options_assertion_decryption_settings")
+    autoload :EventStreamCloudEventConnectionCreatedObject3OptionsDigestAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object3options_digest_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject3OptionsIdpinitiatedClientProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object3options_idpinitiated_client_protocol_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject3OptionsIdpinitiated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object3options_idpinitiated")
+    autoload :EventStreamCloudEventConnectionCreatedObject3OptionsProtocolBindingEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object3options_protocol_binding_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject3OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object3options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject3OptionsSignatureAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object3options_signature_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject3OptionsSubject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object3options_subject")
+    autoload :EventStreamCloudEventConnectionCreatedObject3OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object3options_upstream_params")
+    autoload :EventStreamCloudEventConnectionCreatedObject3Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object3options")
+    autoload :EventStreamCloudEventConnectionCreatedObject3StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object3strategy_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject3, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object3")
+    autoload :EventStreamCloudEventConnectionCreatedObject4Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object4authentication")
+    autoload :EventStreamCloudEventConnectionCreatedObject4ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object4connected_accounts")
+    autoload :EventStreamCloudEventConnectionCreatedObject4Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object4metadata")
+    autoload :EventStreamCloudEventConnectionCreatedObject4OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object4options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject4OptionsShouldTrustEmailVerifiedConnectionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object4options_should_trust_email_verified_con_a36fe0")
+    autoload :EventStreamCloudEventConnectionCreatedObject4OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object4options_upstream_params")
+    autoload :EventStreamCloudEventConnectionCreatedObject4Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object4options")
+    autoload :EventStreamCloudEventConnectionCreatedObject4StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object4strategy_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject4, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object4")
+    autoload :EventStreamCloudEventConnectionCreatedObject5Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object5authentication")
+    autoload :EventStreamCloudEventConnectionCreatedObject5ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object5connected_accounts")
+    autoload :EventStreamCloudEventConnectionCreatedObject5Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object5metadata")
+    autoload :EventStreamCloudEventConnectionCreatedObject5OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object5options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject5OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object5options_upstream_params")
+    autoload :EventStreamCloudEventConnectionCreatedObject5Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object5options")
+    autoload :EventStreamCloudEventConnectionCreatedObject5StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object5strategy_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject5, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object5")
+    autoload :EventStreamCloudEventConnectionCreatedObject6Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object6authentication")
+    autoload :EventStreamCloudEventConnectionCreatedObject6ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object6connected_accounts")
+    autoload :EventStreamCloudEventConnectionCreatedObject6Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object6metadata")
+    autoload :EventStreamCloudEventConnectionCreatedObject6OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object6options_federated_connections_access_tokens")
+    autoload :EventStreamCloudEventConnectionCreatedObject6OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object6options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject6OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object6options_upstream_params")
+    autoload :EventStreamCloudEventConnectionCreatedObject6Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object6options")
+    autoload :EventStreamCloudEventConnectionCreatedObject6StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object6strategy_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject6, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object6")
+    autoload :EventStreamCloudEventConnectionCreatedObject7Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object7authentication")
+    autoload :EventStreamCloudEventConnectionCreatedObject7ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object7connected_accounts")
+    autoload :EventStreamCloudEventConnectionCreatedObject7Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object7metadata")
+    autoload :EventStreamCloudEventConnectionCreatedObject7OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object7options_federated_connections_access_tokens")
+    autoload :EventStreamCloudEventConnectionCreatedObject7OptionsIdentityAPIEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object7options_identity_api_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject7OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object7options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject7OptionsShouldTrustEmailVerifiedConnectionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object7options_should_trust_email_verified_con_cf1a4c")
+    autoload :EventStreamCloudEventConnectionCreatedObject7OptionsTenantDomainOne, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object7options_tenant_domain_one")
+    autoload :EventStreamCloudEventConnectionCreatedObject7OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object7options_upstream_params")
+    autoload :EventStreamCloudEventConnectionCreatedObject7OptionsUseridAttributeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object7options_userid_attribute_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject7OptionsWaadProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object7options_waad_protocol_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject7Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object7options")
+    autoload :EventStreamCloudEventConnectionCreatedObject7StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object7strategy_enum")
+    autoload :EventStreamCloudEventConnectionCreatedObject7, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object7")
+    autoload :EventStreamCloudEventConnectionCreatedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_object")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0authentication")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0connected_accounts")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0metadata")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0OptionsAttributeMapAttributes, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_attribute_map_attributes")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0OptionsAttributeMapMappingModeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_attribute_map_mapping_c1b194")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0OptionsAttributeMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_attribute_map")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0OptionsConnectionSettingsPkceEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_connection_settings_pkce_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0OptionsConnectionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_connection_settings")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0OptionsDpopSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_dpop_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_federated_connections_b97f47")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0OptionsIDTokenSignedResponseAlgsItemEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_id_token_signed_respon_800957")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0OptionsSchemaVersionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_schema_version_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0OptionsTokenEndpointAuthMethodEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_token_endpoint_auth_me_7dc1c8")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_token_endpoint_auth_si_6fa6f7")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0OptionsTokenEndpointJwtcaAudFormatEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_token_endpoint_jwtca_a_0e8a15")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0OptionsTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_type_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options_upstream_params")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0options")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0strategy_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object0")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1authentication")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1connected_accounts")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1metadata")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1OptionsAttributeMapAttributes, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_attribute_map_attributes")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1OptionsAttributeMapMappingModeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_attribute_map_mapping_6d40a9")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1OptionsAttributeMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_attribute_map")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1OptionsConnectionSettingsPkceEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_connection_settings_pkce_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1OptionsConnectionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_connection_settings")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1OptionsDpopSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_dpop_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_federated_connections_ae60aa")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1OptionsIDTokenSignedResponseAlgsItemEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_id_token_signed_respon_0bb465")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1OptionsSchemaVersionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_schema_version_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1OptionsTokenEndpointAuthMethodEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_token_endpoint_auth_me_dfe520")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_token_endpoint_auth_si_58f5d9")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1OptionsTokenEndpointJwtcaAudFormatEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_token_endpoint_jwtca_a_88c65b")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1OptionsTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_type_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options_upstream_params")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1options")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1strategy_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object1")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2authentication")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2connected_accounts")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2metadata")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2OptionsAssertionDecryptionSettingsAlgorithmProfileEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_assertion_decryption_s_e00b1f")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2OptionsAssertionDecryptionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_assertion_decryption_settings")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2OptionsDigestAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_digest_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2OptionsFieldsMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_fields_map")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2OptionsIdpinitiatedClientProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_idpinitiated_client_pr_eecff3")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2OptionsIdpinitiated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_idpinitiated")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2OptionsProtocolBindingEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_protocol_binding_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2OptionsSignatureAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_signature_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2OptionsSubject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_subject")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2options_upstream_params")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2options")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2strategy_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object2")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject3Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object3authentication")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject3ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object3connected_accounts")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject3Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object3metadata")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject3OptionsAssertionDecryptionSettingsAlgorithmProfileEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_assertion_decryption_s_2aa4ba")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject3OptionsAssertionDecryptionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_assertion_decryption_settings")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject3OptionsDigestAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_digest_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject3OptionsIdpinitiatedClientProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_idpinitiated_client_pr_6e88ea")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject3OptionsIdpinitiated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_idpinitiated")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject3OptionsProtocolBindingEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_protocol_binding_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject3OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject3OptionsSignatureAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_signature_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject3OptionsSubject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_subject")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject3OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object3options_upstream_params")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject3Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object3options")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject3StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object3strategy_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject3, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object3")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject4Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object4authentication")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject4ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object4connected_accounts")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject4Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object4metadata")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject4OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object4options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject4OptionsShouldTrustEmailVerifiedConnectionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object4options_should_trust_email_ver_10d95f")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject4OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object4options_upstream_params")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject4Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object4options")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject4StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object4strategy_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject4, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object4")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject5Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object5authentication")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject5ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object5connected_accounts")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject5Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object5metadata")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject5OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object5options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject5OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object5options_upstream_params")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject5Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object5options")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject5StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object5strategy_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject5, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object5")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject6Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object6authentication")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject6ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object6connected_accounts")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject6Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object6metadata")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject6OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object6options_federated_connections_55d0c0")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject6OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object6options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject6OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object6options_upstream_params")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject6Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object6options")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject6StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object6strategy_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject6, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object6")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject7Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object7authentication")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject7ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object7connected_accounts")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject7Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object7metadata")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject7OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object7options_federated_connections_d3f8f7")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject7OptionsIdentityAPIEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object7options_identity_api_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject7OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object7options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject7OptionsShouldTrustEmailVerifiedConnectionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object7options_should_trust_email_ver_fa1c5d")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject7OptionsTenantDomainOne, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object7options_tenant_domain_one")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject7OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object7options_upstream_params")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject7OptionsUseridAttributeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object7options_userid_attribute_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject7OptionsWaadProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object7options_waad_protocol_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject7Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object7options")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject7StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object7strategy_enum")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject7, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object7")
+    autoload :EventStreamCloudEventConnectionCreatedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_previous_object")
+    autoload :EventStreamCloudEventContextClientMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_context_client_metadata")
+    autoload :EventStreamCloudEventContextClient, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_context_client")
+    autoload :EventStreamCloudEventContextConnection, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_context_connection")
+    autoload :EventStreamCloudEventContextRequestGeo, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_context_request_geo")
+    autoload :EventStreamCloudEventContextRequest, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_context_request")
+    autoload :EventStreamCloudEventContextTenant, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_context_tenant")
+    autoload :EventStreamCloudEventContextTransactionProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_context_transaction_protocol_enum")
+    autoload :EventStreamCloudEventContextTransactionResponseModeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_context_transaction_response_mode_enum")
+    autoload :EventStreamCloudEventContextTransactionResponseTypeItemEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_context_transaction_response_type_item_enum")
+    autoload :EventStreamCloudEventContextTransaction, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_context_transaction")
+    autoload :EventStreamCloudEventContext, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_context")
+    autoload :EventStreamCloudEventConnectionCreatedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_data")
+    autoload :EventStreamCloudEventSpecVersionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_spec_version_enum")
+    autoload :EventStreamCloudEventConnectionCreatedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_cloud_event")
+    autoload :EventStreamCloudEventConnectionCreated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created")
+    autoload :EventStreamCloudEventConnectionCreatedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_created_type_enum")
+    autoload :EventStreamCloudEventConnectionDeletedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_cloud_event_type_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject0Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0authentication")
+    autoload :EventStreamCloudEventConnectionDeletedObject0ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0connected_accounts")
+    autoload :EventStreamCloudEventConnectionDeletedObject0Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0metadata")
+    autoload :EventStreamCloudEventConnectionDeletedObject0OptionsAttributeMapAttributes, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options_attribute_map_attributes")
+    autoload :EventStreamCloudEventConnectionDeletedObject0OptionsAttributeMapMappingModeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options_attribute_map_mapping_mode_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject0OptionsAttributeMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options_attribute_map")
+    autoload :EventStreamCloudEventConnectionDeletedObject0OptionsConnectionSettingsPkceEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options_connection_settings_pkce_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject0OptionsConnectionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options_connection_settings")
+    autoload :EventStreamCloudEventConnectionDeletedObject0OptionsDpopSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options_dpop_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject0OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options_federated_connections_access_tokens")
+    autoload :EventStreamCloudEventConnectionDeletedObject0OptionsIDTokenSignedResponseAlgsItemEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options_id_token_signed_response_algs_i_fcd928")
+    autoload :EventStreamCloudEventConnectionDeletedObject0OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionDeletedObject0OptionsSchemaVersionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options_schema_version_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject0OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointAuthMethodEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options_token_endpoint_auth_method_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointAuthSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options_token_endpoint_auth_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointJwtcaAudFormatEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options_token_endpoint_jwtca_aud_format_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject0OptionsTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options_type_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject0OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options_upstream_params")
+    autoload :EventStreamCloudEventConnectionDeletedObject0Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0options")
+    autoload :EventStreamCloudEventConnectionDeletedObject0StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0strategy_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object0")
+    autoload :EventStreamCloudEventConnectionDeletedObject1Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1authentication")
+    autoload :EventStreamCloudEventConnectionDeletedObject1ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1connected_accounts")
+    autoload :EventStreamCloudEventConnectionDeletedObject1Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1metadata")
+    autoload :EventStreamCloudEventConnectionDeletedObject1OptionsAttributeMapAttributes, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options_attribute_map_attributes")
+    autoload :EventStreamCloudEventConnectionDeletedObject1OptionsAttributeMapMappingModeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options_attribute_map_mapping_mode_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject1OptionsAttributeMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options_attribute_map")
+    autoload :EventStreamCloudEventConnectionDeletedObject1OptionsConnectionSettingsPkceEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options_connection_settings_pkce_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject1OptionsConnectionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options_connection_settings")
+    autoload :EventStreamCloudEventConnectionDeletedObject1OptionsDpopSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options_dpop_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject1OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options_federated_connections_access_tokens")
+    autoload :EventStreamCloudEventConnectionDeletedObject1OptionsIDTokenSignedResponseAlgsItemEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options_id_token_signed_response_algs_i_8a1b49")
+    autoload :EventStreamCloudEventConnectionDeletedObject1OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionDeletedObject1OptionsSchemaVersionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options_schema_version_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject1OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointAuthMethodEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options_token_endpoint_auth_method_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointAuthSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options_token_endpoint_auth_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointJwtcaAudFormatEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options_token_endpoint_jwtca_aud_format_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject1OptionsTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options_type_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject1OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options_upstream_params")
+    autoload :EventStreamCloudEventConnectionDeletedObject1Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1options")
+    autoload :EventStreamCloudEventConnectionDeletedObject1StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1strategy_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object1")
+    autoload :EventStreamCloudEventConnectionDeletedObject2Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2authentication")
+    autoload :EventStreamCloudEventConnectionDeletedObject2ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2connected_accounts")
+    autoload :EventStreamCloudEventConnectionDeletedObject2Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2metadata")
+    autoload :EventStreamCloudEventConnectionDeletedObject2OptionsAssertionDecryptionSettingsAlgorithmProfileEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2options_assertion_decryption_settings_a_1d3ce5")
+    autoload :EventStreamCloudEventConnectionDeletedObject2OptionsAssertionDecryptionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2options_assertion_decryption_settings")
+    autoload :EventStreamCloudEventConnectionDeletedObject2OptionsDigestAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2options_digest_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject2OptionsFieldsMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2options_fields_map")
+    autoload :EventStreamCloudEventConnectionDeletedObject2OptionsIdpinitiatedClientProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2options_idpinitiated_client_protocol_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject2OptionsIdpinitiated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2options_idpinitiated")
+    autoload :EventStreamCloudEventConnectionDeletedObject2OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionDeletedObject2OptionsProtocolBindingEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2options_protocol_binding_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject2OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject2OptionsSignatureAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2options_signature_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject2OptionsSubject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2options_subject")
+    autoload :EventStreamCloudEventConnectionDeletedObject2OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2options_upstream_params")
+    autoload :EventStreamCloudEventConnectionDeletedObject2Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2options")
+    autoload :EventStreamCloudEventConnectionDeletedObject2StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2strategy_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object2")
+    autoload :EventStreamCloudEventConnectionDeletedObject3Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object3authentication")
+    autoload :EventStreamCloudEventConnectionDeletedObject3ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object3connected_accounts")
+    autoload :EventStreamCloudEventConnectionDeletedObject3Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object3metadata")
+    autoload :EventStreamCloudEventConnectionDeletedObject3OptionsAssertionDecryptionSettingsAlgorithmProfileEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object3options_assertion_decryption_settings_a_03ff04")
+    autoload :EventStreamCloudEventConnectionDeletedObject3OptionsAssertionDecryptionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object3options_assertion_decryption_settings")
+    autoload :EventStreamCloudEventConnectionDeletedObject3OptionsDigestAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object3options_digest_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject3OptionsIdpinitiatedClientProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object3options_idpinitiated_client_protocol_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject3OptionsIdpinitiated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object3options_idpinitiated")
+    autoload :EventStreamCloudEventConnectionDeletedObject3OptionsProtocolBindingEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object3options_protocol_binding_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject3OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object3options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject3OptionsSignatureAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object3options_signature_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject3OptionsSubject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object3options_subject")
+    autoload :EventStreamCloudEventConnectionDeletedObject3OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object3options_upstream_params")
+    autoload :EventStreamCloudEventConnectionDeletedObject3Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object3options")
+    autoload :EventStreamCloudEventConnectionDeletedObject3StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object3strategy_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject3, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object3")
+    autoload :EventStreamCloudEventConnectionDeletedObject4Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object4authentication")
+    autoload :EventStreamCloudEventConnectionDeletedObject4ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object4connected_accounts")
+    autoload :EventStreamCloudEventConnectionDeletedObject4Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object4metadata")
+    autoload :EventStreamCloudEventConnectionDeletedObject4OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object4options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject4OptionsShouldTrustEmailVerifiedConnectionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object4options_should_trust_email_verified_con_b74f01")
+    autoload :EventStreamCloudEventConnectionDeletedObject4OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object4options_upstream_params")
+    autoload :EventStreamCloudEventConnectionDeletedObject4Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object4options")
+    autoload :EventStreamCloudEventConnectionDeletedObject4StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object4strategy_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject4, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object4")
+    autoload :EventStreamCloudEventConnectionDeletedObject5Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object5authentication")
+    autoload :EventStreamCloudEventConnectionDeletedObject5ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object5connected_accounts")
+    autoload :EventStreamCloudEventConnectionDeletedObject5Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object5metadata")
+    autoload :EventStreamCloudEventConnectionDeletedObject5OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object5options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject5OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object5options_upstream_params")
+    autoload :EventStreamCloudEventConnectionDeletedObject5Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object5options")
+    autoload :EventStreamCloudEventConnectionDeletedObject5StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object5strategy_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject5, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object5")
+    autoload :EventStreamCloudEventConnectionDeletedObject6Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object6authentication")
+    autoload :EventStreamCloudEventConnectionDeletedObject6ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object6connected_accounts")
+    autoload :EventStreamCloudEventConnectionDeletedObject6Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object6metadata")
+    autoload :EventStreamCloudEventConnectionDeletedObject6OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object6options_federated_connections_access_tokens")
+    autoload :EventStreamCloudEventConnectionDeletedObject6OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object6options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject6OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object6options_upstream_params")
+    autoload :EventStreamCloudEventConnectionDeletedObject6Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object6options")
+    autoload :EventStreamCloudEventConnectionDeletedObject6StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object6strategy_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject6, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object6")
+    autoload :EventStreamCloudEventConnectionDeletedObject7Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object7authentication")
+    autoload :EventStreamCloudEventConnectionDeletedObject7ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object7connected_accounts")
+    autoload :EventStreamCloudEventConnectionDeletedObject7Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object7metadata")
+    autoload :EventStreamCloudEventConnectionDeletedObject7OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object7options_federated_connections_access_tokens")
+    autoload :EventStreamCloudEventConnectionDeletedObject7OptionsIdentityAPIEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object7options_identity_api_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject7OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object7options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject7OptionsShouldTrustEmailVerifiedConnectionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object7options_should_trust_email_verified_con_0c40ad")
+    autoload :EventStreamCloudEventConnectionDeletedObject7OptionsTenantDomainOne, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object7options_tenant_domain_one")
+    autoload :EventStreamCloudEventConnectionDeletedObject7OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object7options_upstream_params")
+    autoload :EventStreamCloudEventConnectionDeletedObject7OptionsUseridAttributeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object7options_userid_attribute_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject7OptionsWaadProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object7options_waad_protocol_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject7Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object7options")
+    autoload :EventStreamCloudEventConnectionDeletedObject7StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object7strategy_enum")
+    autoload :EventStreamCloudEventConnectionDeletedObject7, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object7")
+    autoload :EventStreamCloudEventConnectionDeletedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_object")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0authentication")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0connected_accounts")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0metadata")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0OptionsAttributeMapAttributes, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_attribute_map_attributes")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0OptionsAttributeMapMappingModeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_attribute_map_mapping_533431")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0OptionsAttributeMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_attribute_map")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0OptionsConnectionSettingsPkceEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_connection_settings_pkce_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0OptionsConnectionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_connection_settings")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0OptionsDpopSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_dpop_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_federated_connections_99d2fc")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0OptionsIDTokenSignedResponseAlgsItemEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_id_token_signed_respon_afcd9c")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0OptionsSchemaVersionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_schema_version_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0OptionsTokenEndpointAuthMethodEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_token_endpoint_auth_me_d4334f")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_token_endpoint_auth_si_886bdc")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0OptionsTokenEndpointJwtcaAudFormatEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_token_endpoint_jwtca_a_81a873")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0OptionsTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_type_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options_upstream_params")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0options")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0strategy_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object0")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1authentication")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1connected_accounts")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1metadata")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1OptionsAttributeMapAttributes, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_attribute_map_attributes")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1OptionsAttributeMapMappingModeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_attribute_map_mapping_03ff52")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1OptionsAttributeMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_attribute_map")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1OptionsConnectionSettingsPkceEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_connection_settings_pkce_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1OptionsConnectionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_connection_settings")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1OptionsDpopSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_dpop_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_federated_connections_a6044c")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1OptionsIDTokenSignedResponseAlgsItemEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_id_token_signed_respon_3d0fbe")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1OptionsSchemaVersionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_schema_version_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1OptionsTokenEndpointAuthMethodEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_token_endpoint_auth_me_fa4f45")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_token_endpoint_auth_si_446720")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1OptionsTokenEndpointJwtcaAudFormatEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_token_endpoint_jwtca_a_aee889")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1OptionsTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_type_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options_upstream_params")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1options")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1strategy_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object1")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2authentication")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2connected_accounts")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2metadata")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2OptionsAssertionDecryptionSettingsAlgorithmProfileEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_assertion_decryption_s_1a1b52")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2OptionsAssertionDecryptionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_assertion_decryption_settings")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2OptionsDigestAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_digest_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2OptionsFieldsMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_fields_map")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2OptionsIdpinitiatedClientProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_idpinitiated_client_pr_d0ebd7")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2OptionsIdpinitiated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_idpinitiated")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2OptionsProtocolBindingEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_protocol_binding_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2OptionsSignatureAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_signature_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2OptionsSubject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_subject")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options_upstream_params")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2options")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2strategy_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object2")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject3Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3authentication")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject3ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3connected_accounts")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject3Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3metadata")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject3OptionsAssertionDecryptionSettingsAlgorithmProfileEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_assertion_decryption_s_00dd72")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject3OptionsAssertionDecryptionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_assertion_decryption_settings")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject3OptionsDigestAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_digest_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject3OptionsIdpinitiatedClientProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_idpinitiated_client_pr_0204da")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject3OptionsIdpinitiated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_idpinitiated")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject3OptionsProtocolBindingEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_protocol_binding_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject3OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject3OptionsSignatureAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_signature_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject3OptionsSubject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_subject")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject3OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options_upstream_params")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject3Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3options")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject3StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3strategy_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject3, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object3")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject4Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4authentication")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject4ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4connected_accounts")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject4Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4metadata")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject4OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject4OptionsShouldTrustEmailVerifiedConnectionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4options_should_trust_email_ver_c8363d")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject4OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4options_upstream_params")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject4Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4options")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject4StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4strategy_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject4, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object4")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject5Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object5authentication")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject5ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object5connected_accounts")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject5Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object5metadata")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject5OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object5options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject5OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object5options_upstream_params")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject5Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object5options")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject5StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object5strategy_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject5, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object5")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject6Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6authentication")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject6ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6connected_accounts")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject6Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6metadata")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject6OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6options_federated_connections_5f8dca")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject6OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject6OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6options_upstream_params")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject6Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6options")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject6StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6strategy_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject6, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object6")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject7Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7authentication")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject7ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7connected_accounts")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject7Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7metadata")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject7OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options_federated_connections_cc55dd")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject7OptionsIdentityAPIEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options_identity_api_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject7OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject7OptionsShouldTrustEmailVerifiedConnectionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options_should_trust_email_ver_1d27e9")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject7OptionsTenantDomainOne, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options_tenant_domain_one")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject7OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options_upstream_params")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject7OptionsUseridAttributeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options_userid_attribute_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject7OptionsWaadProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options_waad_protocol_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject7Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7options")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject7StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7strategy_enum")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject7, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object7")
+    autoload :EventStreamCloudEventConnectionDeletedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_previous_object")
+    autoload :EventStreamCloudEventConnectionDeletedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_data")
+    autoload :EventStreamCloudEventConnectionDeletedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_cloud_event")
+    autoload :EventStreamCloudEventConnectionDeleted, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted")
+    autoload :EventStreamCloudEventConnectionDeletedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_deleted_type_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_cloud_event_type_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0authentication")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0connected_accounts")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0OptionsAttributeMapAttributes, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options_attribute_map_attributes")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0OptionsAttributeMapMappingModeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options_attribute_map_mapping_mode_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0OptionsAttributeMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options_attribute_map")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0OptionsConnectionSettingsPkceEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options_connection_settings_pkce_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0OptionsConnectionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options_connection_settings")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0OptionsDpopSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options_dpop_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options_federated_connections_access_tokens")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0OptionsIDTokenSignedResponseAlgsItemEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options_id_token_signed_response_algs_i_5fe7b1")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0OptionsSchemaVersionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options_schema_version_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointAuthMethodEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options_token_endpoint_auth_method_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointAuthSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options_token_endpoint_auth_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointJwtcaAudFormatEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options_token_endpoint_jwtca_aud_format_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0OptionsTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options_type_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options_upstream_params")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0options")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0strategy_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object0")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1authentication")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1connected_accounts")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1OptionsAttributeMapAttributes, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options_attribute_map_attributes")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1OptionsAttributeMapMappingModeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options_attribute_map_mapping_mode_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1OptionsAttributeMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options_attribute_map")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1OptionsConnectionSettingsPkceEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options_connection_settings_pkce_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1OptionsConnectionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options_connection_settings")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1OptionsDpopSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options_dpop_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options_federated_connections_access_tokens")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1OptionsIDTokenSignedResponseAlgsItemEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options_id_token_signed_response_algs_i_d5434c")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1OptionsSchemaVersionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options_schema_version_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointAuthMethodEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options_token_endpoint_auth_method_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointAuthSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options_token_endpoint_auth_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointJwtcaAudFormatEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options_token_endpoint_jwtca_aud_format_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1OptionsTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options_type_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options_upstream_params")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1options")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1strategy_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object1")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2authentication")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2connected_accounts")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2OptionsAssertionDecryptionSettingsAlgorithmProfileEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2options_assertion_decryption_settings_a_715c3e")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2OptionsAssertionDecryptionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2options_assertion_decryption_settings")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2OptionsDigestAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2options_digest_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2OptionsFieldsMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2options_fields_map")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2OptionsIdpinitiatedClientProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2options_idpinitiated_client_protocol_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2OptionsIdpinitiated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2options_idpinitiated")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2OptionsProtocolBindingEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2options_protocol_binding_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2OptionsSignatureAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2options_signature_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2OptionsSubject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2options_subject")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2options_upstream_params")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2options")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2strategy_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object2")
+    autoload :EventStreamCloudEventConnectionUpdatedObject3Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object3authentication")
+    autoload :EventStreamCloudEventConnectionUpdatedObject3ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object3connected_accounts")
+    autoload :EventStreamCloudEventConnectionUpdatedObject3Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object3metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedObject3OptionsAssertionDecryptionSettingsAlgorithmProfileEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object3options_assertion_decryption_settings_a_f31c8e")
+    autoload :EventStreamCloudEventConnectionUpdatedObject3OptionsAssertionDecryptionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object3options_assertion_decryption_settings")
+    autoload :EventStreamCloudEventConnectionUpdatedObject3OptionsDigestAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object3options_digest_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject3OptionsIdpinitiatedClientProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object3options_idpinitiated_client_protocol_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject3OptionsIdpinitiated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object3options_idpinitiated")
+    autoload :EventStreamCloudEventConnectionUpdatedObject3OptionsProtocolBindingEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object3options_protocol_binding_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject3OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object3options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject3OptionsSignatureAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object3options_signature_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject3OptionsSubject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object3options_subject")
+    autoload :EventStreamCloudEventConnectionUpdatedObject3OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object3options_upstream_params")
+    autoload :EventStreamCloudEventConnectionUpdatedObject3Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object3options")
+    autoload :EventStreamCloudEventConnectionUpdatedObject3StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object3strategy_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject3, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object3")
+    autoload :EventStreamCloudEventConnectionUpdatedObject4Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object4authentication")
+    autoload :EventStreamCloudEventConnectionUpdatedObject4ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object4connected_accounts")
+    autoload :EventStreamCloudEventConnectionUpdatedObject4Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object4metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedObject4OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object4options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject4OptionsShouldTrustEmailVerifiedConnectionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object4options_should_trust_email_verified_con_1c0d52")
+    autoload :EventStreamCloudEventConnectionUpdatedObject4OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object4options_upstream_params")
+    autoload :EventStreamCloudEventConnectionUpdatedObject4Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object4options")
+    autoload :EventStreamCloudEventConnectionUpdatedObject4StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object4strategy_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject4, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object4")
+    autoload :EventStreamCloudEventConnectionUpdatedObject5Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object5authentication")
+    autoload :EventStreamCloudEventConnectionUpdatedObject5ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object5connected_accounts")
+    autoload :EventStreamCloudEventConnectionUpdatedObject5Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object5metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedObject5OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object5options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject5OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object5options_upstream_params")
+    autoload :EventStreamCloudEventConnectionUpdatedObject5Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object5options")
+    autoload :EventStreamCloudEventConnectionUpdatedObject5StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object5strategy_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject5, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object5")
+    autoload :EventStreamCloudEventConnectionUpdatedObject6Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object6authentication")
+    autoload :EventStreamCloudEventConnectionUpdatedObject6ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object6connected_accounts")
+    autoload :EventStreamCloudEventConnectionUpdatedObject6Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object6metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedObject6OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object6options_federated_connections_access_tokens")
+    autoload :EventStreamCloudEventConnectionUpdatedObject6OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object6options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject6OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object6options_upstream_params")
+    autoload :EventStreamCloudEventConnectionUpdatedObject6Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object6options")
+    autoload :EventStreamCloudEventConnectionUpdatedObject6StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object6strategy_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject6, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object6")
+    autoload :EventStreamCloudEventConnectionUpdatedObject7Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object7authentication")
+    autoload :EventStreamCloudEventConnectionUpdatedObject7ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object7connected_accounts")
+    autoload :EventStreamCloudEventConnectionUpdatedObject7Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object7metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedObject7OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object7options_federated_connections_access_tokens")
+    autoload :EventStreamCloudEventConnectionUpdatedObject7OptionsIdentityAPIEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object7options_identity_api_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject7OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object7options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject7OptionsShouldTrustEmailVerifiedConnectionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object7options_should_trust_email_verified_con_df9f65")
+    autoload :EventStreamCloudEventConnectionUpdatedObject7OptionsTenantDomainOne, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object7options_tenant_domain_one")
+    autoload :EventStreamCloudEventConnectionUpdatedObject7OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object7options_upstream_params")
+    autoload :EventStreamCloudEventConnectionUpdatedObject7OptionsUseridAttributeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object7options_userid_attribute_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject7OptionsWaadProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object7options_waad_protocol_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject7Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object7options")
+    autoload :EventStreamCloudEventConnectionUpdatedObject7StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object7strategy_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedObject7, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object7")
+    autoload :EventStreamCloudEventConnectionUpdatedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_object")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0authentication")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0connected_accounts")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsAttributeMapAttributes, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_attribute_map_attributes")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsAttributeMapMappingModeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_attribute_map_mapping_31acbb")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsAttributeMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_attribute_map")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsConnectionSettingsPkceEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_connection_settings_pkce_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsConnectionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_connection_settings")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsDpopSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_dpop_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_federated_connections_889dd5")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsIDTokenSignedResponseAlgsItemEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_id_token_signed_respon_06350c")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsSchemaVersionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_schema_version_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsTokenEndpointAuthMethodEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_token_endpoint_auth_me_05004f")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsTokenEndpointAuthSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_token_endpoint_auth_si_0c0ffb")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsTokenEndpointJwtcaAudFormatEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_token_endpoint_jwtca_a_cf56d6")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_type_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options_upstream_params")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0options")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0strategy_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object0")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1authentication")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1connected_accounts")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsAttributeMapAttributes, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_attribute_map_attributes")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsAttributeMapMappingModeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_attribute_map_mapping_ce25c1")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsAttributeMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_attribute_map")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsConnectionSettingsPkceEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_connection_settings_pkce_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsConnectionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_connection_settings")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsDpopSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_dpop_signing_alg_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_federated_connections_e29918")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsIDTokenSignedResponseAlgsItemEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_id_token_signed_respon_f66181")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsSchemaVersionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_schema_version_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsTokenEndpointAuthMethodEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_token_endpoint_auth_me_e000bf")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsTokenEndpointAuthSigningAlgEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_token_endpoint_auth_si_c9ce97")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsTokenEndpointJwtcaAudFormatEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_token_endpoint_jwtca_a_98134d")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_type_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options_upstream_params")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1options")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1strategy_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object1")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2authentication")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2connected_accounts")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsAssertionDecryptionSettingsAlgorithmProfileEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_assertion_decryption_s_b729a0")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsAssertionDecryptionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_assertion_decryption_settings")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsDigestAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_digest_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsFieldsMap, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_fields_map")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsIdpinitiatedClientProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_idpinitiated_client_pr_f70bfd")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsIdpinitiated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_idpinitiated")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsOidcMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_oidc_metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsProtocolBindingEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_protocol_binding_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsSignatureAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_signature_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsSubject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_subject")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options_upstream_params")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2options")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2strategy_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object2")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject3Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object3authentication")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject3ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object3connected_accounts")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject3Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object3metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject3OptionsAssertionDecryptionSettingsAlgorithmProfileEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_assertion_decryption_s_769b87")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject3OptionsAssertionDecryptionSettings, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_assertion_decryption_settings")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject3OptionsDigestAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_digest_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject3OptionsIdpinitiatedClientProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_idpinitiated_client_pr_6a80bb")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject3OptionsIdpinitiated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_idpinitiated")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject3OptionsProtocolBindingEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_protocol_binding_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject3OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject3OptionsSignatureAlgorithmEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_signature_algorithm_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject3OptionsSubject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_subject")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject3OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options_upstream_params")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject3Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object3options")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject3StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object3strategy_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject3, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object3")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject4Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object4authentication")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject4ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object4connected_accounts")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject4Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object4metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject4OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object4options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject4OptionsShouldTrustEmailVerifiedConnectionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object4options_should_trust_email_ver_2159fb")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject4OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object4options_upstream_params")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject4Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object4options")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject4StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object4strategy_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject4, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object4")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject5Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object5authentication")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject5ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object5connected_accounts")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject5Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object5metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject5OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object5options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject5OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object5options_upstream_params")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject5Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object5options")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject5StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object5strategy_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject5, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object5")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject6Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object6authentication")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject6ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object6connected_accounts")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject6Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object6metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject6OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object6options_federated_connections_400535")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject6OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object6options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject6OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object6options_upstream_params")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject6Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object6options")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject6StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object6strategy_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject6, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object6")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject7Authentication, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object7authentication")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject7ConnectedAccounts, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object7connected_accounts")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject7Metadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object7metadata")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject7OptionsFederatedConnectionsAccessTokens, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options_federated_connections_23b107")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject7OptionsIdentityAPIEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options_identity_api_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject7OptionsSetUserRootAttributesEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options_set_user_root_attributes_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject7OptionsShouldTrustEmailVerifiedConnectionEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options_should_trust_email_ver_0f5b08")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject7OptionsTenantDomainOne, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options_tenant_domain_one")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject7OptionsUpstreamParams, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options_upstream_params")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject7OptionsUseridAttributeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options_userid_attribute_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject7OptionsWaadProtocolEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options_waad_protocol_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject7Options, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object7options")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject7StrategyEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object7strategy_enum")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject7, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object7")
+    autoload :EventStreamCloudEventConnectionUpdatedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_previous_object")
+    autoload :EventStreamCloudEventConnectionUpdatedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_data")
+    autoload :EventStreamCloudEventConnectionUpdatedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_cloud_event")
+    autoload :EventStreamCloudEventConnectionUpdated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated")
+    autoload :EventStreamCloudEventConnectionUpdatedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_connection_updated_type_enum")
+    autoload :EventStreamCloudEventErrorCodeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_error_code_enum")
+    autoload :EventStreamCloudEventErrorDetail, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_error_detail")
+    autoload :EventStreamCloudEventErrorMessage, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_error_message")
+    autoload :EventStreamCloudEventErrorMessageTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_error_message_type_enum")
+    autoload :EventStreamCloudEventGroupCreatedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_cloud_event_type_enum")
+    autoload :EventStreamCloudEventGroupCreatedObject0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_object0type_enum")
+    autoload :EventStreamCloudEventGroupCreatedObject0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_object0")
+    autoload :EventStreamCloudEventGroupCreatedObject1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_object1type_enum")
+    autoload :EventStreamCloudEventGroupCreatedObject1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_object1")
+    autoload :EventStreamCloudEventGroupCreatedObject2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_object2type_enum")
+    autoload :EventStreamCloudEventGroupCreatedObject2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_object2")
+    autoload :EventStreamCloudEventGroupCreatedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_object")
+    autoload :EventStreamCloudEventGroupCreatedPreviousObject0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_previous_object0type_enum")
+    autoload :EventStreamCloudEventGroupCreatedPreviousObject0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_previous_object0")
+    autoload :EventStreamCloudEventGroupCreatedPreviousObject1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_previous_object1type_enum")
+    autoload :EventStreamCloudEventGroupCreatedPreviousObject1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_previous_object1")
+    autoload :EventStreamCloudEventGroupCreatedPreviousObject2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_previous_object2type_enum")
+    autoload :EventStreamCloudEventGroupCreatedPreviousObject2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_previous_object2")
+    autoload :EventStreamCloudEventGroupCreatedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_previous_object")
+    autoload :EventStreamCloudEventGroupCreatedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_data")
+    autoload :EventStreamCloudEventGroupCreatedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_cloud_event")
+    autoload :EventStreamCloudEventGroupCreated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created")
+    autoload :EventStreamCloudEventGroupCreatedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_created_type_enum")
+    autoload :EventStreamCloudEventGroupDeletedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_cloud_event_type_enum")
+    autoload :EventStreamCloudEventGroupDeletedObject0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_object0type_enum")
+    autoload :EventStreamCloudEventGroupDeletedObject0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_object0")
+    autoload :EventStreamCloudEventGroupDeletedObject1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_object1type_enum")
+    autoload :EventStreamCloudEventGroupDeletedObject1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_object1")
+    autoload :EventStreamCloudEventGroupDeletedObject2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_object2type_enum")
+    autoload :EventStreamCloudEventGroupDeletedObject2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_object2")
+    autoload :EventStreamCloudEventGroupDeletedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_object")
+    autoload :EventStreamCloudEventGroupDeletedPreviousObject0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_previous_object0type_enum")
+    autoload :EventStreamCloudEventGroupDeletedPreviousObject0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_previous_object0")
+    autoload :EventStreamCloudEventGroupDeletedPreviousObject1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_previous_object1type_enum")
+    autoload :EventStreamCloudEventGroupDeletedPreviousObject1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_previous_object1")
+    autoload :EventStreamCloudEventGroupDeletedPreviousObject2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_previous_object2type_enum")
+    autoload :EventStreamCloudEventGroupDeletedPreviousObject2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_previous_object2")
+    autoload :EventStreamCloudEventGroupDeletedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_previous_object")
+    autoload :EventStreamCloudEventGroupDeletedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_data")
+    autoload :EventStreamCloudEventGroupDeletedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_cloud_event")
+    autoload :EventStreamCloudEventGroupDeleted, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted")
+    autoload :EventStreamCloudEventGroupDeletedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_deleted_type_enum")
+    autoload :EventStreamCloudEventGroupMemberAddedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_cloud_event_type_enum")
+    autoload :EventStreamCloudEventGroupMemberAddedObjectGroup0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_object_group0type_enum")
+    autoload :EventStreamCloudEventGroupMemberAddedObjectGroup0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_object_group0")
+    autoload :EventStreamCloudEventGroupMemberAddedObjectGroup1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_object_group1type_enum")
+    autoload :EventStreamCloudEventGroupMemberAddedObjectGroup1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_object_group1")
+    autoload :EventStreamCloudEventGroupMemberAddedObjectGroup2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_object_group2type_enum")
+    autoload :EventStreamCloudEventGroupMemberAddedObjectGroup2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_object_group2")
+    autoload :EventStreamCloudEventGroupMemberAddedObjectGroup, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_object_group")
+    autoload :EventStreamCloudEventGroupMemberAddedObjectMember0MemberTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_object_member0member_type_enum")
+    autoload :EventStreamCloudEventGroupMemberAddedObjectMember0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_object_member0")
+    autoload :EventStreamCloudEventGroupMemberAddedObjectMember1MemberTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_object_member1member_type_enum")
+    autoload :EventStreamCloudEventGroupMemberAddedObjectMember1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_object_member1")
+    autoload :EventStreamCloudEventGroupMemberAddedObjectMember, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_object_member")
+    autoload :EventStreamCloudEventGroupMemberAddedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_object")
+    autoload :EventStreamCloudEventGroupMemberAddedPreviousObjectGroup0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_previous_object_group0type_enum")
+    autoload :EventStreamCloudEventGroupMemberAddedPreviousObjectGroup0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_previous_object_group0")
+    autoload :EventStreamCloudEventGroupMemberAddedPreviousObjectGroup1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_previous_object_group1type_enum")
+    autoload :EventStreamCloudEventGroupMemberAddedPreviousObjectGroup1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_previous_object_group1")
+    autoload :EventStreamCloudEventGroupMemberAddedPreviousObjectGroup2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_previous_object_group2type_enum")
+    autoload :EventStreamCloudEventGroupMemberAddedPreviousObjectGroup2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_previous_object_group2")
+    autoload :EventStreamCloudEventGroupMemberAddedPreviousObjectGroup, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_previous_object_group")
+    autoload :EventStreamCloudEventGroupMemberAddedPreviousObjectMember0MemberTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_previous_object_member0member_type_enum")
+    autoload :EventStreamCloudEventGroupMemberAddedPreviousObjectMember0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_previous_object_member0")
+    autoload :EventStreamCloudEventGroupMemberAddedPreviousObjectMember1MemberTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_previous_object_member1member_type_enum")
+    autoload :EventStreamCloudEventGroupMemberAddedPreviousObjectMember1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_previous_object_member1")
+    autoload :EventStreamCloudEventGroupMemberAddedPreviousObjectMember, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_previous_object_member")
+    autoload :EventStreamCloudEventGroupMemberAddedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_previous_object")
+    autoload :EventStreamCloudEventGroupMemberAddedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_data")
+    autoload :EventStreamCloudEventGroupMemberAddedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_cloud_event")
+    autoload :EventStreamCloudEventGroupMemberAdded, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added")
+    autoload :EventStreamCloudEventGroupMemberAddedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_added_type_enum")
+    autoload :EventStreamCloudEventGroupMemberDeletedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_cloud_event_type_enum")
+    autoload :EventStreamCloudEventGroupMemberDeletedObjectGroup0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_object_group0type_enum")
+    autoload :EventStreamCloudEventGroupMemberDeletedObjectGroup0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_object_group0")
+    autoload :EventStreamCloudEventGroupMemberDeletedObjectGroup1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_object_group1type_enum")
+    autoload :EventStreamCloudEventGroupMemberDeletedObjectGroup1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_object_group1")
+    autoload :EventStreamCloudEventGroupMemberDeletedObjectGroup2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_object_group2type_enum")
+    autoload :EventStreamCloudEventGroupMemberDeletedObjectGroup2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_object_group2")
+    autoload :EventStreamCloudEventGroupMemberDeletedObjectGroup, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_object_group")
+    autoload :EventStreamCloudEventGroupMemberDeletedObjectMember0MemberTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_object_member0member_type_enum")
+    autoload :EventStreamCloudEventGroupMemberDeletedObjectMember0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_object_member0")
+    autoload :EventStreamCloudEventGroupMemberDeletedObjectMember1MemberTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_object_member1member_type_enum")
+    autoload :EventStreamCloudEventGroupMemberDeletedObjectMember1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_object_member1")
+    autoload :EventStreamCloudEventGroupMemberDeletedObjectMember, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_object_member")
+    autoload :EventStreamCloudEventGroupMemberDeletedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_object")
+    autoload :EventStreamCloudEventGroupMemberDeletedPreviousObjectGroup0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_group0type_enum")
+    autoload :EventStreamCloudEventGroupMemberDeletedPreviousObjectGroup0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_group0")
+    autoload :EventStreamCloudEventGroupMemberDeletedPreviousObjectGroup1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_group1type_enum")
+    autoload :EventStreamCloudEventGroupMemberDeletedPreviousObjectGroup1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_group1")
+    autoload :EventStreamCloudEventGroupMemberDeletedPreviousObjectGroup2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_group2type_enum")
+    autoload :EventStreamCloudEventGroupMemberDeletedPreviousObjectGroup2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_group2")
+    autoload :EventStreamCloudEventGroupMemberDeletedPreviousObjectGroup, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_group")
+    autoload :EventStreamCloudEventGroupMemberDeletedPreviousObjectMember0MemberTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_member0member_type_enum")
+    autoload :EventStreamCloudEventGroupMemberDeletedPreviousObjectMember0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_member0")
+    autoload :EventStreamCloudEventGroupMemberDeletedPreviousObjectMember1MemberTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_member1member_type_enum")
+    autoload :EventStreamCloudEventGroupMemberDeletedPreviousObjectMember1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_member1")
+    autoload :EventStreamCloudEventGroupMemberDeletedPreviousObjectMember, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object_member")
+    autoload :EventStreamCloudEventGroupMemberDeletedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_previous_object")
+    autoload :EventStreamCloudEventGroupMemberDeletedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_data")
+    autoload :EventStreamCloudEventGroupMemberDeletedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_cloud_event")
+    autoload :EventStreamCloudEventGroupMemberDeleted, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted")
+    autoload :EventStreamCloudEventGroupMemberDeletedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_member_deleted_type_enum")
+    autoload :EventStreamCloudEventGroupRoleAssignedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_cloud_event_type_enum")
+    autoload :EventStreamCloudEventGroupRoleAssignedObjectGroup0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_object_group0type_enum")
+    autoload :EventStreamCloudEventGroupRoleAssignedObjectGroup0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_object_group0")
+    autoload :EventStreamCloudEventGroupRoleAssignedObjectGroup1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_object_group1type_enum")
+    autoload :EventStreamCloudEventGroupRoleAssignedObjectGroup1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_object_group1")
+    autoload :EventStreamCloudEventGroupRoleAssignedObjectGroup2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_object_group2type_enum")
+    autoload :EventStreamCloudEventGroupRoleAssignedObjectGroup2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_object_group2")
+    autoload :EventStreamCloudEventGroupRoleAssignedObjectGroup, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_object_group")
+    autoload :EventStreamCloudEventGroupRoleAssignedObjectRole, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_object_role")
+    autoload :EventStreamCloudEventGroupRoleAssignedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_object")
+    autoload :EventStreamCloudEventGroupRoleAssignedPreviousObjectGroup0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object_group0type_enum")
+    autoload :EventStreamCloudEventGroupRoleAssignedPreviousObjectGroup0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object_group0")
+    autoload :EventStreamCloudEventGroupRoleAssignedPreviousObjectGroup1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object_group1type_enum")
+    autoload :EventStreamCloudEventGroupRoleAssignedPreviousObjectGroup1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object_group1")
+    autoload :EventStreamCloudEventGroupRoleAssignedPreviousObjectGroup2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object_group2type_enum")
+    autoload :EventStreamCloudEventGroupRoleAssignedPreviousObjectGroup2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object_group2")
+    autoload :EventStreamCloudEventGroupRoleAssignedPreviousObjectGroup, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object_group")
+    autoload :EventStreamCloudEventGroupRoleAssignedPreviousObjectRole, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object_role")
+    autoload :EventStreamCloudEventGroupRoleAssignedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_previous_object")
+    autoload :EventStreamCloudEventGroupRoleAssignedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_data")
+    autoload :EventStreamCloudEventGroupRoleAssignedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_cloud_event")
+    autoload :EventStreamCloudEventGroupRoleAssigned, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned")
+    autoload :EventStreamCloudEventGroupRoleAssignedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_assigned_type_enum")
+    autoload :EventStreamCloudEventGroupRoleDeletedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_cloud_event_type_enum")
+    autoload :EventStreamCloudEventGroupRoleDeletedObjectGroup0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_object_group0type_enum")
+    autoload :EventStreamCloudEventGroupRoleDeletedObjectGroup0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_object_group0")
+    autoload :EventStreamCloudEventGroupRoleDeletedObjectGroup1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_object_group1type_enum")
+    autoload :EventStreamCloudEventGroupRoleDeletedObjectGroup1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_object_group1")
+    autoload :EventStreamCloudEventGroupRoleDeletedObjectGroup2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_object_group2type_enum")
+    autoload :EventStreamCloudEventGroupRoleDeletedObjectGroup2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_object_group2")
+    autoload :EventStreamCloudEventGroupRoleDeletedObjectGroup, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_object_group")
+    autoload :EventStreamCloudEventGroupRoleDeletedObjectRole, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_object_role")
+    autoload :EventStreamCloudEventGroupRoleDeletedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_object")
+    autoload :EventStreamCloudEventGroupRoleDeletedPreviousObjectGroup0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object_group0type_enum")
+    autoload :EventStreamCloudEventGroupRoleDeletedPreviousObjectGroup0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object_group0")
+    autoload :EventStreamCloudEventGroupRoleDeletedPreviousObjectGroup1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object_group1type_enum")
+    autoload :EventStreamCloudEventGroupRoleDeletedPreviousObjectGroup1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object_group1")
+    autoload :EventStreamCloudEventGroupRoleDeletedPreviousObjectGroup2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object_group2type_enum")
+    autoload :EventStreamCloudEventGroupRoleDeletedPreviousObjectGroup2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object_group2")
+    autoload :EventStreamCloudEventGroupRoleDeletedPreviousObjectGroup, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object_group")
+    autoload :EventStreamCloudEventGroupRoleDeletedPreviousObjectRole, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object_role")
+    autoload :EventStreamCloudEventGroupRoleDeletedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_previous_object")
+    autoload :EventStreamCloudEventGroupRoleDeletedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_data")
+    autoload :EventStreamCloudEventGroupRoleDeletedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_cloud_event")
+    autoload :EventStreamCloudEventGroupRoleDeleted, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted")
+    autoload :EventStreamCloudEventGroupRoleDeletedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_role_deleted_type_enum")
+    autoload :EventStreamCloudEventGroupUpdatedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_cloud_event_type_enum")
+    autoload :EventStreamCloudEventGroupUpdatedObject0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_object0type_enum")
+    autoload :EventStreamCloudEventGroupUpdatedObject0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_object0")
+    autoload :EventStreamCloudEventGroupUpdatedObject1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_object1type_enum")
+    autoload :EventStreamCloudEventGroupUpdatedObject1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_object1")
+    autoload :EventStreamCloudEventGroupUpdatedObject2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_object2type_enum")
+    autoload :EventStreamCloudEventGroupUpdatedObject2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_object2")
+    autoload :EventStreamCloudEventGroupUpdatedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_object")
+    autoload :EventStreamCloudEventGroupUpdatedPreviousObject0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_previous_object0type_enum")
+    autoload :EventStreamCloudEventGroupUpdatedPreviousObject0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_previous_object0")
+    autoload :EventStreamCloudEventGroupUpdatedPreviousObject1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_previous_object1type_enum")
+    autoload :EventStreamCloudEventGroupUpdatedPreviousObject1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_previous_object1")
+    autoload :EventStreamCloudEventGroupUpdatedPreviousObject2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_previous_object2type_enum")
+    autoload :EventStreamCloudEventGroupUpdatedPreviousObject2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_previous_object2")
+    autoload :EventStreamCloudEventGroupUpdatedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_previous_object")
+    autoload :EventStreamCloudEventGroupUpdatedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_data")
+    autoload :EventStreamCloudEventGroupUpdatedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_cloud_event")
+    autoload :EventStreamCloudEventGroupUpdated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated")
+    autoload :EventStreamCloudEventGroupUpdatedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_group_updated_type_enum")
+    autoload :EventStreamCloudEventOffsetOnlyMessage, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_offset_only_message")
+    autoload :EventStreamCloudEventOffsetOnlyMessageTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_offset_only_message_type_enum")
+    autoload :EventStreamCloudEventOrgConnectionAddedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_cloud_event_type_enum")
+    autoload :EventStreamCloudEventOrgConnectionAddedObjectConnection, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_object_connection")
+    autoload :EventStreamCloudEventOrgConnectionAddedObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_object_organization")
+    autoload :EventStreamCloudEventOrgConnectionAddedObjectOrganizationAccessLevel0Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_object_organization_access_level0enum")
+    autoload :EventStreamCloudEventOrgConnectionAddedObjectOrganizationAccessLevel1Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_object_organization_access_level1enum")
+    autoload :EventStreamCloudEventOrgConnectionAddedObjectOrganizationAccessLevel2Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_object_organization_access_level2enum")
+    autoload :EventStreamCloudEventOrgConnectionAddedObjectOrganizationAccessLevel3Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_object_organization_access_level3enum")
+    autoload :EventStreamCloudEventOrgConnectionAddedObjectOrganizationAccessLevel, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_object_organization_access_level")
+    autoload :EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel0Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_object_organization_member_access_level0enum")
+    autoload :EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel1Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_object_organization_member_access_level1enum")
+    autoload :EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel2Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_object_organization_member_access_level2enum")
+    autoload :EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel3Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_object_organization_member_access_level3enum")
+    autoload :EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_object_organization_member_access_level")
+    autoload :EventStreamCloudEventOrgConnectionAddedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_object")
+    autoload :EventStreamCloudEventOrgConnectionAddedPreviousObjectConnection, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_connection")
+    autoload :EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization")
+    autoload :EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationAccessLevel0Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization_access_level0enum")
+    autoload :EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationAccessLevel1Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization_access_level1enum")
+    autoload :EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationAccessLevel2Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization_access_level2enum")
+    autoload :EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationAccessLevel3Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization_access_level3enum")
+    autoload :EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationAccessLevel, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization_access_level")
+    autoload :EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel0Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization_member_access_l_7087fd")
+    autoload :EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel1Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization_member_access_l_4de563")
+    autoload :EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel2Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization_member_access_l_a4ce06")
+    autoload :EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel3Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization_member_access_l_1dbe67")
+    autoload :EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_previous_object_organization_member_access_level")
+    autoload :EventStreamCloudEventOrgConnectionAddedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_previous_object")
+    autoload :EventStreamCloudEventOrgConnectionAddedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_data")
+    autoload :EventStreamCloudEventOrgConnectionAddedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_cloud_event")
+    autoload :EventStreamCloudEventOrgConnectionAdded, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added")
+    autoload :EventStreamCloudEventOrgConnectionAddedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_added_type_enum")
+    autoload :EventStreamCloudEventOrgConnectionRemovedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_removed_cloud_event_type_enum")
+    autoload :EventStreamCloudEventOrgConnectionRemovedObjectConnection, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_removed_object_connection")
+    autoload :EventStreamCloudEventOrgConnectionRemovedObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_removed_object_organization")
+    autoload :EventStreamCloudEventOrgConnectionRemovedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_removed_object")
+    autoload :EventStreamCloudEventOrgConnectionRemovedPreviousObjectConnection, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_removed_previous_object_connection")
+    autoload :EventStreamCloudEventOrgConnectionRemovedPreviousObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_removed_previous_object_organization")
+    autoload :EventStreamCloudEventOrgConnectionRemovedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_removed_previous_object")
+    autoload :EventStreamCloudEventOrgConnectionRemovedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_removed_data")
+    autoload :EventStreamCloudEventOrgConnectionRemovedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_removed_cloud_event")
+    autoload :EventStreamCloudEventOrgConnectionRemoved, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_removed")
+    autoload :EventStreamCloudEventOrgConnectionRemovedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_removed_type_enum")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_cloud_event_type_enum")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedObjectConnection, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_object_connection")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationAccessLevel0Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization_access_level0enum")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationAccessLevel1Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization_access_level1enum")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationAccessLevel2Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization_access_level2enum")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationAccessLevel3Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization_access_level3enum")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationAccessLevel, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization_access_level")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel0Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization_member_access_level0enum")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel1Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization_member_access_level1enum")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel2Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization_member_access_level2enum")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel3Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization_member_access_level3enum")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_object_organization_member_access_level")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_object")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedPreviousObjectConnection, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_connection")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationAccessLevel0Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization_access_level0enum")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationAccessLevel1Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization_access_level1enum")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationAccessLevel2Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization_access_level2enum")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationAccessLevel3Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization_access_level3enum")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationAccessLevel, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization_access_level")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel0Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization_member_access_3669df")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel1Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization_member_access_55f897")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel2Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization_member_access_66926d")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel3Enum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization_member_access_88dadc")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object_organization_member_access_level")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_previous_object")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_data")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_cloud_event")
+    autoload :EventStreamCloudEventOrgConnectionUpdated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated")
+    autoload :EventStreamCloudEventOrgConnectionUpdatedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_connection_updated_type_enum")
+    autoload :EventStreamCloudEventOrgCreatedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_created_cloud_event_type_enum")
+    autoload :EventStreamCloudEventOrgCreatedObjectBrandingColors, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_created_object_branding_colors")
+    autoload :EventStreamCloudEventOrgCreatedObjectBranding, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_created_object_branding")
+    autoload :EventStreamCloudEventOrgCreatedObjectMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_created_object_metadata")
+    autoload :EventStreamCloudEventOrgCreatedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_created_object")
+    autoload :EventStreamCloudEventOrgCreatedPreviousObjectBrandingColors, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_created_previous_object_branding_colors")
+    autoload :EventStreamCloudEventOrgCreatedPreviousObjectBranding, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_created_previous_object_branding")
+    autoload :EventStreamCloudEventOrgCreatedPreviousObjectMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_created_previous_object_metadata")
+    autoload :EventStreamCloudEventOrgCreatedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_created_previous_object")
+    autoload :EventStreamCloudEventOrgCreatedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_created_data")
+    autoload :EventStreamCloudEventOrgCreatedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_created_cloud_event")
+    autoload :EventStreamCloudEventOrgCreated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_created")
+    autoload :EventStreamCloudEventOrgCreatedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_created_type_enum")
+    autoload :EventStreamCloudEventOrgDeletedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_deleted_cloud_event_type_enum")
+    autoload :EventStreamCloudEventOrgDeletedObjectMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_deleted_object_metadata")
+    autoload :EventStreamCloudEventOrgDeletedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_deleted_object")
+    autoload :EventStreamCloudEventOrgDeletedPreviousObjectMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_deleted_previous_object_metadata")
+    autoload :EventStreamCloudEventOrgDeletedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_deleted_previous_object")
+    autoload :EventStreamCloudEventOrgDeletedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_deleted_data")
+    autoload :EventStreamCloudEventOrgDeletedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_deleted_cloud_event")
+    autoload :EventStreamCloudEventOrgDeleted, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_deleted")
+    autoload :EventStreamCloudEventOrgDeletedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_deleted_type_enum")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_cloud_event_type_enum")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedObjectGroup0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_group0type_enum")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedObjectGroup0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_group0")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedObjectGroup1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_group1type_enum")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedObjectGroup1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_group1")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedObjectGroup2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_group2type_enum")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedObjectGroup2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_group2")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedObjectGroup, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_group")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_organization")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedObjectRole, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_object_role")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_object")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedPreviousObjectGroup0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_group0type_enum")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedPreviousObjectGroup0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_group0")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedPreviousObjectGroup1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_group1type_enum")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedPreviousObjectGroup1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_group1")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedPreviousObjectGroup2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_group2type_enum")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedPreviousObjectGroup2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_group2")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedPreviousObjectGroup, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_group")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedPreviousObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_organization")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedPreviousObjectRole, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object_role")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_previous_object")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_data")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_cloud_event")
+    autoload :EventStreamCloudEventOrgGroupRoleAssigned, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned")
+    autoload :EventStreamCloudEventOrgGroupRoleAssignedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_assigned_type_enum")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_cloud_event_type_enum")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedObjectGroup0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_group0type_enum")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedObjectGroup0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_group0")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedObjectGroup1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_group1type_enum")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedObjectGroup1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_group1")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedObjectGroup2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_group2type_enum")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedObjectGroup2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_group2")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedObjectGroup, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_group")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_organization")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedObjectRole, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_object_role")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_object")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedPreviousObjectGroup0TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_group0type_enum")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedPreviousObjectGroup0, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_group0")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedPreviousObjectGroup1TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_group1type_enum")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedPreviousObjectGroup1, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_group1")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedPreviousObjectGroup2TypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_group2type_enum")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedPreviousObjectGroup2, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_group2")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedPreviousObjectGroup, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_group")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedPreviousObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_organization")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedPreviousObjectRole, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object_role")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_previous_object")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_data")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_cloud_event")
+    autoload :EventStreamCloudEventOrgGroupRoleDeleted, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted")
+    autoload :EventStreamCloudEventOrgGroupRoleDeletedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_group_role_deleted_type_enum")
+    autoload :EventStreamCloudEventOrgMemberAddedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_added_cloud_event_type_enum")
+    autoload :EventStreamCloudEventOrgMemberAddedObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_added_object_organization")
+    autoload :EventStreamCloudEventOrgMemberAddedObjectUser, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_added_object_user")
+    autoload :EventStreamCloudEventOrgMemberAddedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_added_object")
+    autoload :EventStreamCloudEventOrgMemberAddedPreviousObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_added_previous_object_organization")
+    autoload :EventStreamCloudEventOrgMemberAddedPreviousObjectUser, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_added_previous_object_user")
+    autoload :EventStreamCloudEventOrgMemberAddedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_added_previous_object")
+    autoload :EventStreamCloudEventOrgMemberAddedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_added_data")
+    autoload :EventStreamCloudEventOrgMemberAddedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_added_cloud_event")
+    autoload :EventStreamCloudEventOrgMemberAdded, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_added")
+    autoload :EventStreamCloudEventOrgMemberAddedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_added_type_enum")
+    autoload :EventStreamCloudEventOrgMemberDeletedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_deleted_cloud_event_type_enum")
+    autoload :EventStreamCloudEventOrgMemberDeletedObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_deleted_object_organization")
+    autoload :EventStreamCloudEventOrgMemberDeletedObjectUser, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_deleted_object_user")
+    autoload :EventStreamCloudEventOrgMemberDeletedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_deleted_object")
+    autoload :EventStreamCloudEventOrgMemberDeletedPreviousObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_deleted_previous_object_organization")
+    autoload :EventStreamCloudEventOrgMemberDeletedPreviousObjectUser, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_deleted_previous_object_user")
+    autoload :EventStreamCloudEventOrgMemberDeletedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_deleted_previous_object")
+    autoload :EventStreamCloudEventOrgMemberDeletedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_deleted_data")
+    autoload :EventStreamCloudEventOrgMemberDeletedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_deleted_cloud_event")
+    autoload :EventStreamCloudEventOrgMemberDeleted, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_deleted")
+    autoload :EventStreamCloudEventOrgMemberDeletedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_deleted_type_enum")
+    autoload :EventStreamCloudEventOrgMemberRoleAssignedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_assigned_cloud_event_type_enum")
+    autoload :EventStreamCloudEventOrgMemberRoleAssignedObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_assigned_object_organization")
+    autoload :EventStreamCloudEventOrgMemberRoleAssignedObjectRole, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_assigned_object_role")
+    autoload :EventStreamCloudEventOrgMemberRoleAssignedObjectUser, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_assigned_object_user")
+    autoload :EventStreamCloudEventOrgMemberRoleAssignedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_assigned_object")
+    autoload :EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_assigned_previous_object_organization")
+    autoload :EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_assigned_previous_object_role")
+    autoload :EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectUser, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_assigned_previous_object_user")
+    autoload :EventStreamCloudEventOrgMemberRoleAssignedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_assigned_previous_object")
+    autoload :EventStreamCloudEventOrgMemberRoleAssignedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_assigned_data")
+    autoload :EventStreamCloudEventOrgMemberRoleAssignedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_assigned_cloud_event")
+    autoload :EventStreamCloudEventOrgMemberRoleAssigned, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_assigned")
+    autoload :EventStreamCloudEventOrgMemberRoleAssignedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_assigned_type_enum")
+    autoload :EventStreamCloudEventOrgMemberRoleDeletedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_deleted_cloud_event_type_enum")
+    autoload :EventStreamCloudEventOrgMemberRoleDeletedObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_deleted_object_organization")
+    autoload :EventStreamCloudEventOrgMemberRoleDeletedObjectRole, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_deleted_object_role")
+    autoload :EventStreamCloudEventOrgMemberRoleDeletedObjectUser, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_deleted_object_user")
+    autoload :EventStreamCloudEventOrgMemberRoleDeletedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_deleted_object")
+    autoload :EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectOrganization, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_deleted_previous_object_organization")
+    autoload :EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_deleted_previous_object_role")
+    autoload :EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectUser, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_deleted_previous_object_user")
+    autoload :EventStreamCloudEventOrgMemberRoleDeletedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_deleted_previous_object")
+    autoload :EventStreamCloudEventOrgMemberRoleDeletedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_deleted_data")
+    autoload :EventStreamCloudEventOrgMemberRoleDeletedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_deleted_cloud_event")
+    autoload :EventStreamCloudEventOrgMemberRoleDeleted, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_deleted")
+    autoload :EventStreamCloudEventOrgMemberRoleDeletedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_member_role_deleted_type_enum")
+    autoload :EventStreamCloudEventOrgUpdatedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_updated_cloud_event_type_enum")
+    autoload :EventStreamCloudEventOrgUpdatedObjectBrandingColors, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_updated_object_branding_colors")
+    autoload :EventStreamCloudEventOrgUpdatedObjectBranding, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_updated_object_branding")
+    autoload :EventStreamCloudEventOrgUpdatedObjectMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_updated_object_metadata")
+    autoload :EventStreamCloudEventOrgUpdatedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_updated_object")
+    autoload :EventStreamCloudEventOrgUpdatedPreviousObjectBrandingColors, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_updated_previous_object_branding_colors")
+    autoload :EventStreamCloudEventOrgUpdatedPreviousObjectBranding, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_updated_previous_object_branding")
+    autoload :EventStreamCloudEventOrgUpdatedPreviousObjectMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_updated_previous_object_metadata")
+    autoload :EventStreamCloudEventOrgUpdatedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_updated_previous_object")
+    autoload :EventStreamCloudEventOrgUpdatedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_updated_data")
+    autoload :EventStreamCloudEventOrgUpdatedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_updated_cloud_event")
+    autoload :EventStreamCloudEventOrgUpdated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_updated")
+    autoload :EventStreamCloudEventOrgUpdatedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_org_updated_type_enum")
+    autoload :EventStreamCloudEventUserCreatedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_cloud_event_type_enum")
+    autoload :EventStreamCloudEventUserCreatedObjectAppMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_app_metadata")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemCustomIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_custom_is_social_enum")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemCustomProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_custom_profile_data")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemCustomProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_custom_provider_enum")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemCustomUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_custom_user_id")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemCustom, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_custom")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemDatabaseIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_database_is_social_enum")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemDatabaseProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_database_profile_data")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemDatabaseProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_database_provider_enum")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemDatabaseUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_database_user_id")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemDatabase, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_database")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemEnterpriseIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_enterprise_is_social_enum")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemEnterpriseProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_enterprise_profile_data")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemEnterpriseProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_enterprise_provider_enum")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemEnterpriseUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_enterprise_user_id")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemEnterprise, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_enterprise")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemPasswordlessIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_passwordless_is_social_enum")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemPasswordlessProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_passwordless_profile_data")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemPasswordlessProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_passwordless_provider_enum")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemPasswordlessUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_passwordless_user_id")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemPasswordless, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_passwordless")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemSocialIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_social_is_social_enum")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemSocialProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_social_profile_data")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemSocialProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_social_provider_enum")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemSocialUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_social_user_id")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItemSocial, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item_social")
+    autoload :EventStreamCloudEventUserCreatedObjectIdentitiesItem, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_identities_item")
+    autoload :EventStreamCloudEventUserCreatedObjectUserMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object_user_metadata")
+    autoload :EventStreamCloudEventUserCreatedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_object")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectAppMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_app_metadata")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemCustomIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_custom_is_social_enum")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemCustomProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_custom_profile_data")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemCustomProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_custom_provider_enum")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemCustomUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_custom_user_id")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemCustom, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_custom")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemDatabaseIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_database_is_social_enum")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemDatabaseProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_database_profile_data")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemDatabaseProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_database_provider_enum")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemDatabaseUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_database_user_id")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemDatabase, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_database")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemEnterpriseIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_enterprise_is_social_enum")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemEnterpriseProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_enterprise_profile_data")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemEnterpriseProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_enterprise_provider_enum")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemEnterpriseUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_enterprise_user_id")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemEnterprise, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_enterprise")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemPasswordlessIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_passwordless_is_social_enum")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemPasswordlessProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_passwordless_profile_data")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemPasswordlessProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_passwordless_provider_enum")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemPasswordlessUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_passwordless_user_id")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemPasswordless, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_passwordless")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemSocialIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_social_is_social_enum")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemSocialProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_social_profile_data")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemSocialProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_social_provider_enum")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemSocialUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_social_user_id")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItemSocial, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item_social")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectIdentitiesItem, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_identities_item")
+    autoload :EventStreamCloudEventUserCreatedPreviousObjectUserMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object_user_metadata")
+    autoload :EventStreamCloudEventUserCreatedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_previous_object")
+    autoload :EventStreamCloudEventUserCreatedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_data")
+    autoload :EventStreamCloudEventUserCreatedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_cloud_event")
+    autoload :EventStreamCloudEventUserCreated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created")
+    autoload :EventStreamCloudEventUserCreatedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_created_type_enum")
+    autoload :EventStreamCloudEventUserDeletedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_cloud_event_type_enum")
+    autoload :EventStreamCloudEventUserDeletedObjectAppMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_app_metadata")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemCustomIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_custom_is_social_enum")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemCustomProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_custom_profile_data")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemCustomProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_custom_provider_enum")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemCustomUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_custom_user_id")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemCustom, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_custom")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabaseIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_database_is_social_enum")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabaseProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_database_profile_data")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabaseProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_database_provider_enum")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabaseUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_database_user_id")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemDatabase, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_database")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterpriseIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_enterprise_is_social_enum")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterpriseProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_enterprise_profile_data")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterpriseProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_enterprise_provider_enum")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterpriseUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_enterprise_user_id")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemEnterprise, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_enterprise")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemPasswordlessIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_passwordless_is_social_enum")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemPasswordlessProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_passwordless_profile_data")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemPasswordlessProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_passwordless_provider_enum")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemPasswordlessUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_passwordless_user_id")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemPasswordless, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_passwordless")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemSocialIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_social_is_social_enum")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemSocialProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_social_profile_data")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemSocialProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_social_provider_enum")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemSocialUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_social_user_id")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItemSocial, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item_social")
+    autoload :EventStreamCloudEventUserDeletedObjectIdentitiesItem, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_identities_item")
+    autoload :EventStreamCloudEventUserDeletedObjectUserMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object_user_metadata")
+    autoload :EventStreamCloudEventUserDeletedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_object")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectAppMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_app_metadata")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemCustomIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_custom_is_social_enum")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemCustomProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_custom_profile_data")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemCustomProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_custom_provider_enum")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemCustomUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_custom_user_id")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemCustom, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_custom")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemDatabaseIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_database_is_social_enum")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemDatabaseProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_database_profile_data")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemDatabaseProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_database_provider_enum")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemDatabaseUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_database_user_id")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemDatabase, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_database")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemEnterpriseIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_enterprise_is_social_enum")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemEnterpriseProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_enterprise_profile_data")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemEnterpriseProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_enterprise_provider_enum")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemEnterpriseUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_enterprise_user_id")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemEnterprise, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_enterprise")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemPasswordlessIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_passwordless_is_social_enum")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemPasswordlessProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_passwordless_profile_data")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemPasswordlessProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_passwordless_provider_enum")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemPasswordlessUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_passwordless_user_id")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemPasswordless, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_passwordless")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemSocialIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_social_is_social_enum")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemSocialProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_social_profile_data")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemSocialProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_social_provider_enum")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemSocialUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_social_user_id")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemSocial, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item_social")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItem, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_identities_item")
+    autoload :EventStreamCloudEventUserDeletedPreviousObjectUserMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object_user_metadata")
+    autoload :EventStreamCloudEventUserDeletedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_previous_object")
+    autoload :EventStreamCloudEventUserDeletedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_data")
+    autoload :EventStreamCloudEventUserDeletedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_cloud_event")
+    autoload :EventStreamCloudEventUserDeleted, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted")
+    autoload :EventStreamCloudEventUserDeletedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_deleted_type_enum")
+    autoload :EventStreamCloudEventUserUpdatedCloudEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_cloud_event_type_enum")
+    autoload :EventStreamCloudEventUserUpdatedObjectAppMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_app_metadata")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustomIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_custom_is_social_enum")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustomProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_custom_profile_data")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustomProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_custom_provider_enum")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustomUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_custom_user_id")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemCustom, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_custom")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabaseIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_database_is_social_enum")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabaseProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_database_profile_data")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabaseProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_database_provider_enum")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabaseUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_database_user_id")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemDatabase, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_database")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterpriseIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_enterprise_is_social_enum")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterpriseProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_enterprise_profile_data")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterpriseProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_enterprise_provider_enum")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterpriseUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_enterprise_user_id")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemEnterprise, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_enterprise")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordlessIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_passwordless_is_social_enum")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordlessProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_passwordless_profile_data")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordlessProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_passwordless_provider_enum")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordlessUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_passwordless_user_id")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemPasswordless, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_passwordless")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemSocialIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_social_is_social_enum")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemSocialProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_social_profile_data")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemSocialProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_social_provider_enum")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemSocialUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_social_user_id")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItemSocial, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item_social")
+    autoload :EventStreamCloudEventUserUpdatedObjectIdentitiesItem, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_identities_item")
+    autoload :EventStreamCloudEventUserUpdatedObjectUserMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object_user_metadata")
+    autoload :EventStreamCloudEventUserUpdatedObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_object")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectAppMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_app_metadata")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustomIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_custom_is_social_enum")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustomProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_custom_profile_data")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustomProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_custom_provider_enum")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustomUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_custom_user_id")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemCustom, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_custom")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabaseIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_database_is_social_enum")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabaseProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_database_profile_data")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabaseProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_database_provider_enum")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabaseUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_database_user_id")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemDatabase, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_database")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemEnterpriseIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_enterprise_is_social_enum")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemEnterpriseProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_enterprise_profile_data")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemEnterpriseProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_enterprise_provider_enum")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemEnterpriseUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_enterprise_user_id")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemEnterprise, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_enterprise")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemPasswordlessIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_passwordless_is_social_enum")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemPasswordlessProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_passwordless_profile_data")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemPasswordlessProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_passwordless_provider_enum")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemPasswordlessUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_passwordless_user_id")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemPasswordless, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_passwordless")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemSocialIsSocialEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_social_is_social_enum")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemSocialProfileData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_social_profile_data")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemSocialProviderEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_social_provider_enum")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemSocialUserID, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_social_user_id")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItemSocial, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item_social")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectIdentitiesItem, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_identities_item")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObjectUserMetadata, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object_user_metadata")
+    autoload :EventStreamCloudEventUserUpdatedPreviousObject, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_previous_object")
+    autoload :EventStreamCloudEventUserUpdatedData, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_data")
+    autoload :EventStreamCloudEventUserUpdatedCloudEvent, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_cloud_event")
+    autoload :EventStreamCloudEventUserUpdated, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated")
+    autoload :EventStreamCloudEventUserUpdatedTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_cloud_event_user_updated_type_enum")
+    autoload :EventStreamDelivery, ::File.join(__dir__, "auth0/types/event_stream_delivery")
+    autoload :EventStreamDestinationPatch, ::File.join(__dir__, "auth0/types/event_stream_destination_patch")
+    autoload :EventStreamResponseContent, ::File.join(__dir__, "auth0/types/event_stream_response_content")
+    autoload :EventStreamSubscribeEventsEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_subscribe_events_event_type_enum")
+    autoload :EventStreamSubscribeEventsEventTypeParam, ::File.join(__dir__, "auth0/types/event_stream_subscribe_events_event_type_param")
+    autoload :EventStreamSubscribeEventsResponseContent, ::File.join(__dir__, "auth0/types/event_stream_subscribe_events_response_content")
+    autoload :EventStreamTestEventTypeEnum, ::File.join(__dir__, "auth0/types/event_stream_test_event_type_enum")
+    autoload :ExperimentListItem, ::File.join(__dir__, "auth0/types/experiment_list_item")
+    autoload :ExperimentTransitionStatusEnum, ::File.join(__dir__, "auth0/types/experiment_transition_status_enum")
+    autoload :ExperimentValidationError, ::File.join(__dir__, "auth0/types/experiment_validation_error")
+    autoload :ExpressConfigurationOrNull, ::File.join(__dir__, "auth0/types/express_configuration_or_null")
+    autoload :FeatureFlag, ::File.join(__dir__, "auth0/types/feature_flag")
+    autoload :FedCmLoginGooglePatch, ::File.join(__dir__, "auth0/types/fed_cm_login_google_patch")
+    autoload :FedCmLoginPatch, ::File.join(__dir__, "auth0/types/fed_cm_login_patch")
+    autoload :FlowExecutionDebug, ::File.join(__dir__, "auth0/types/flow_execution_debug")
+    autoload :FlowExecutionSummary, ::File.join(__dir__, "auth0/types/flow_execution_summary")
+    autoload :FlowSummary, ::File.join(__dir__, "auth0/types/flow_summary")
+    autoload :FlowsVaultConnectionSummary, ::File.join(__dir__, "auth0/types/flows_vault_connection_summary")
+    autoload :ForbiddenSchemaError, ::File.join(__dir__, "auth0/types/forbidden_schema_error")
+    autoload :ForbiddenSchema, ::File.join(__dir__, "auth0/types/forbidden_schema")
+    autoload :FormEndingNodeNullable, ::File.join(__dir__, "auth0/types/form_ending_node_nullable")
+    autoload :FormLanguagesNullable, ::File.join(__dir__, "auth0/types/form_languages_nullable")
+    autoload :FormMessagesNullable, ::File.join(__dir__, "auth0/types/form_messages_nullable")
+    autoload :FormNodeListNullable, ::File.join(__dir__, "auth0/types/form_node_list_nullable")
+    autoload :FormStartNodeNullable, ::File.join(__dir__, "auth0/types/form_start_node_nullable")
+    autoload :FormStyleNullable, ::File.join(__dir__, "auth0/types/form_style_nullable")
+    autoload :FormSummary, ::File.join(__dir__, "auth0/types/form_summary")
+    autoload :FormTranslationsNullable, ::File.join(__dir__, "auth0/types/form_translations_nullable")
+    autoload :FormsRequestParametersHydrateEnum, ::File.join(__dir__, "auth0/types/forms_request_parameters_hydrate_enum")
+    autoload :GetActionExecutionResponseContent, ::File.join(__dir__, "auth0/types/get_action_execution_response_content")
+    autoload :GetActionModuleActionsResponseContent, ::File.join(__dir__, "auth0/types/get_action_module_actions_response_content")
+    autoload :GetActionModuleResponseContent, ::File.join(__dir__, "auth0/types/get_action_module_response_content")
+    autoload :GetActionModuleVersionResponseContent, ::File.join(__dir__, "auth0/types/get_action_module_version_response_content")
+    autoload :GetActionModuleVersionsResponseContent, ::File.join(__dir__, "auth0/types/get_action_module_versions_response_content")
+    autoload :GetActionModulesResponseContent, ::File.join(__dir__, "auth0/types/get_action_modules_response_content")
+    autoload :GetActionResponseContent, ::File.join(__dir__, "auth0/types/get_action_response_content")
+    autoload :GetActionVersionResponseContent, ::File.join(__dir__, "auth0/types/get_action_version_response_content")
+    autoload :GetActiveUsersCountStatsResponseContent, ::File.join(__dir__, "auth0/types/get_active_users_count_stats_response_content")
+    autoload :GetAculResponseContent, ::File.join(__dir__, "auth0/types/get_acul_response_content")
+    autoload :NetworkACLKey, ::File.join(__dir__, "auth0/types/network_acl_key")
+    autoload :GetAllKeysNetworkACLsResponseContent, ::File.join(__dir__, "auth0/types/get_all_keys_network_acls_response_content")
+    autoload :GetAttackProtectionCaptchaResponseContent, ::File.join(__dir__, "auth0/types/get_attack_protection_captcha_response_content")
+    autoload :GetBotDetectionSettingsResponseContent, ::File.join(__dir__, "auth0/types/get_bot_detection_settings_response_content")
+    autoload :GetBrandingDefaultThemeResponseContent, ::File.join(__dir__, "auth0/types/get_branding_default_theme_response_content")
+    autoload :GetBrandingPhoneProviderResponseContent, ::File.join(__dir__, "auth0/types/get_branding_phone_provider_response_content")
+    autoload :GetBrandingResponseContent, ::File.join(__dir__, "auth0/types/get_branding_response_content")
+    autoload :GetBrandingThemeResponseContent, ::File.join(__dir__, "auth0/types/get_branding_theme_response_content")
+    autoload :GetBreachedPasswordDetectionSettingsResponseContent, ::File.join(__dir__, "auth0/types/get_breached_password_detection_settings_response_content")
+    autoload :GetBruteForceSettingsResponseContent, ::File.join(__dir__, "auth0/types/get_brute_force_settings_response_content")
+    autoload :GetClientCredentialResponseContent, ::File.join(__dir__, "auth0/types/get_client_credential_response_content")
+    autoload :GetClientGrantResponseContent, ::File.join(__dir__, "auth0/types/get_client_grant_response_content")
+    autoload :GetClientResponseContent, ::File.join(__dir__, "auth0/types/get_client_response_content")
+    autoload :GetConnectionEnabledClientsResponseContent, ::File.join(__dir__, "auth0/types/get_connection_enabled_clients_response_content")
+    autoload :GetConnectionProfileResponseContent, ::File.join(__dir__, "auth0/types/get_connection_profile_response_content")
+    autoload :GetConnectionProfileTemplateResponseContent, ::File.join(__dir__, "auth0/types/get_connection_profile_template_response_content")
+    autoload :GetConnectionResponseContent, ::File.join(__dir__, "auth0/types/get_connection_response_content")
+    autoload :GetCustomDomainResponseContent, ::File.join(__dir__, "auth0/types/get_custom_domain_response_content")
+    autoload :GetCustomSigningKeysResponseContent, ::File.join(__dir__, "auth0/types/get_custom_signing_keys_response_content")
+    autoload :GetCustomTextsByLanguageResponseContent, ::File.join(__dir__, "auth0/types/get_custom_texts_by_language_response_content")
+    autoload :GetDefaultCanonicalDomainResponseContent, ::File.join(__dir__, "auth0/types/get_default_canonical_domain_response_content")
+    autoload :GetDefaultCustomDomainResponseContent, ::File.join(__dir__, "auth0/types/get_default_custom_domain_response_content")
+    autoload :GetDefaultDomainResponseContent, ::File.join(__dir__, "auth0/types/get_default_domain_response_content")
+    autoload :GetDirectoryProvisioningDefaultMappingResponseContent, ::File.join(__dir__, "auth0/types/get_directory_provisioning_default_mapping_response_content")
+    autoload :GetDirectoryProvisioningResponseContent, ::File.join(__dir__, "auth0/types/get_directory_provisioning_response_content")
+    autoload :GetEmailFactorSettingsResponseContent, ::File.join(__dir__, "auth0/types/get_email_factor_settings_response_content")
+    autoload :GetEmailProviderResponseContent, ::File.join(__dir__, "auth0/types/get_email_provider_response_content")
+    autoload :GetEmailTemplateResponseContent, ::File.join(__dir__, "auth0/types/get_email_template_response_content")
+    autoload :GetEncryptionKeyResponseContent, ::File.join(__dir__, "auth0/types/get_encryption_key_response_content")
+    autoload :GetEventStreamDeliveryHistoryResponseContent, ::File.join(__dir__, "auth0/types/get_event_stream_delivery_history_response_content")
+    autoload :GetEventStreamResponseContent, ::File.join(__dir__, "auth0/types/get_event_stream_response_content")
+    autoload :GetExperimentResponseContent, ::File.join(__dir__, "auth0/types/get_experiment_response_content")
+    autoload :GetFeatureFlagResponseContent, ::File.join(__dir__, "auth0/types/get_feature_flag_response_content")
+    autoload :GetFlowExecutionRequestParametersHydrateEnum, ::File.join(__dir__, "auth0/types/get_flow_execution_request_parameters_hydrate_enum")
+    autoload :GetFlowExecutionResponseContent, ::File.join(__dir__, "auth0/types/get_flow_execution_response_content")
+    autoload :GetFlowRequestParametersHydrateEnum, ::File.join(__dir__, "auth0/types/get_flow_request_parameters_hydrate_enum")
+    autoload :GetFlowResponseContent, ::File.join(__dir__, "auth0/types/get_flow_response_content")
+    autoload :GetFlowsVaultConnectionResponseContent, ::File.join(__dir__, "auth0/types/get_flows_vault_connection_response_content")
+    autoload :GetFormResponseContent, ::File.join(__dir__, "auth0/types/get_form_response_content")
+    autoload :GroupMemberTypeEnum, ::File.join(__dir__, "auth0/types/group_member_type_enum")
+    autoload :GroupTypeEnum, ::File.join(__dir__, "auth0/types/group_type_enum")
+    autoload :GroupMember, ::File.join(__dir__, "auth0/types/group_member")
+    autoload :GetGroupMembersResponseContent, ::File.join(__dir__, "auth0/types/get_group_members_response_content")
+    autoload :GetGroupResponseContent, ::File.join(__dir__, "auth0/types/get_group_response_content")
+    autoload :GuardianEnrollmentDate, ::File.join(__dir__, "auth0/types/guardian_enrollment_date")
+    autoload :GuardianEnrollmentStatus, ::File.join(__dir__, "auth0/types/guardian_enrollment_status")
+    autoload :GetGuardianEnrollmentResponseContent, ::File.join(__dir__, "auth0/types/get_guardian_enrollment_response_content")
+    autoload :GetGuardianFactorDuoSettingsResponseContent, ::File.join(__dir__, "auth0/types/get_guardian_factor_duo_settings_response_content")
+    autoload :GuardianFactorPhoneFactorMessageTypeEnum, ::File.join(__dir__, "auth0/types/guardian_factor_phone_factor_message_type_enum")
+    autoload :GetGuardianFactorPhoneMessageTypesResponseContent, ::File.join(__dir__, "auth0/types/get_guardian_factor_phone_message_types_response_content")
+    autoload :GetGuardianFactorPhoneTemplatesResponseContent, ::File.join(__dir__, "auth0/types/get_guardian_factor_phone_templates_response_content")
+    autoload :GetGuardianFactorSmsTemplatesResponseContent, ::File.join(__dir__, "auth0/types/get_guardian_factor_sms_templates_response_content")
+    autoload :GetGuardianFactorsProviderApnsResponseContent, ::File.join(__dir__, "auth0/types/get_guardian_factors_provider_apns_response_content")
+    autoload :GuardianFactorsProviderSmsProviderEnum, ::File.join(__dir__, "auth0/types/guardian_factors_provider_sms_provider_enum")
+    autoload :GetGuardianFactorsProviderPhoneResponseContent, ::File.join(__dir__, "auth0/types/get_guardian_factors_provider_phone_response_content")
+    autoload :GetGuardianFactorsProviderPhoneTwilioResponseContent, ::File.join(__dir__, "auth0/types/get_guardian_factors_provider_phone_twilio_response_content")
+    autoload :GuardianFactorsProviderPushNotificationProviderDataEnum, ::File.join(__dir__, "auth0/types/guardian_factors_provider_push_notification_provider_data_enum")
+    autoload :GetGuardianFactorsProviderPushNotificationResponseContent, ::File.join(__dir__, "auth0/types/get_guardian_factors_provider_push_notification_response_content")
+    autoload :GetGuardianFactorsProviderSmsResponseContent, ::File.join(__dir__, "auth0/types/get_guardian_factors_provider_sms_response_content")
+    autoload :GetGuardianFactorsProviderSmsTwilioResponseContent, ::File.join(__dir__, "auth0/types/get_guardian_factors_provider_sms_twilio_response_content")
+    autoload :GetGuardianFactorsProviderSnsResponseContent, ::File.join(__dir__, "auth0/types/get_guardian_factors_provider_sns_response_content")
+    autoload :GetGuardianSettingsResponseContent, ::File.join(__dir__, "auth0/types/get_guardian_settings_response_content")
+    autoload :GetHookResponseContent, ::File.join(__dir__, "auth0/types/get_hook_response_content")
+    autoload :GetHookSecretResponseContent, ::File.join(__dir__, "auth0/types/get_hook_secret_response_content")
+    autoload :GetJobSummary, ::File.join(__dir__, "auth0/types/get_job_summary")
+    autoload :GetJobResponseContent, ::File.join(__dir__, "auth0/types/get_job_response_content")
+    autoload :LogDateObject, ::File.join(__dir__, "auth0/types/log_date_object")
+    autoload :LogDate, ::File.join(__dir__, "auth0/types/log_date")
+    autoload :LogDetails, ::File.join(__dir__, "auth0/types/log_details")
+    autoload :LogLocationInfo, ::File.join(__dir__, "auth0/types/log_location_info")
+    autoload :LogSecurityContext, ::File.join(__dir__, "auth0/types/log_security_context")
+    autoload :GetLogResponseContent, ::File.join(__dir__, "auth0/types/get_log_response_content")
+    autoload :GetLogStreamResponseContent, ::File.join(__dir__, "auth0/types/get_log_stream_response_content")
+    autoload :NetworkACLMatchConnectingIpv4Cidr, ::File.join(__dir__, "auth0/types/network_acl_match_connecting_ipv4cidr")
+    autoload :NetworkACLMatchConnectingIpv6Cidr, ::File.join(__dir__, "auth0/types/network_acl_match_connecting_ipv6cidr")
+    autoload :NetworkACLMatchIpv4Cidr, ::File.join(__dir__, "auth0/types/network_acl_match_ipv4cidr")
+    autoload :NetworkACLMatchIpv6Cidr, ::File.join(__dir__, "auth0/types/network_acl_match_ipv6cidr")
+    autoload :NetworkACLActionAllowEnum, ::File.join(__dir__, "auth0/types/network_acl_action_allow_enum")
+    autoload :NetworkACLActionBlockEnum, ::File.join(__dir__, "auth0/types/network_acl_action_block_enum")
+    autoload :NetworkACLActionLogEnum, ::File.join(__dir__, "auth0/types/network_acl_action_log_enum")
+    autoload :NetworkACLActionRedirectEnum, ::File.join(__dir__, "auth0/types/network_acl_action_redirect_enum")
+    autoload :NetworkACLAction, ::File.join(__dir__, "auth0/types/network_acl_action")
+    autoload :NetworkAclHttpMessageSignatureKey, ::File.join(__dir__, "auth0/types/network_acl_http_message_signature_key")
+    autoload :NetworkAclHttpMessageSignatureKeys, ::File.join(__dir__, "auth0/types/network_acl_http_message_signature_keys")
+    autoload :NetworkAclHttpMessageSignature, ::File.join(__dir__, "auth0/types/network_acl_http_message_signature")
+    autoload :NetworkACLMatch, ::File.join(__dir__, "auth0/types/network_acl_match")
+    autoload :NetworkACLRuleMatchAllEnum, ::File.join(__dir__, "auth0/types/network_acl_rule_match_all_enum")
+    autoload :NetworkACLRuleScopeEnum, ::File.join(__dir__, "auth0/types/network_acl_rule_scope_enum")
+    autoload :NetworkACLRule, ::File.join(__dir__, "auth0/types/network_acl_rule")
+    autoload :GetNetworkACLsResponseContent, ::File.join(__dir__, "auth0/types/get_network_acls_response_content")
+    autoload :GetOrganizationAllConnectionResponseContent, ::File.join(__dir__, "auth0/types/get_organization_all_connection_response_content")
+    autoload :GetOrganizationByNameResponseContent, ::File.join(__dir__, "auth0/types/get_organization_by_name_response_content")
+    autoload :GetOrganizationClientResponseContent, ::File.join(__dir__, "auth0/types/get_organization_client_response_content")
+    autoload :GetOrganizationConnectionResponseContent, ::File.join(__dir__, "auth0/types/get_organization_connection_response_content")
+    autoload :GetOrganizationDiscoveryDomainByNameResponseContent, ::File.join(__dir__, "auth0/types/get_organization_discovery_domain_by_name_response_content")
+    autoload :GetOrganizationDiscoveryDomainResponseContent, ::File.join(__dir__, "auth0/types/get_organization_discovery_domain_response_content")
+    autoload :GetOrganizationInvitationResponseContent, ::File.join(__dir__, "auth0/types/get_organization_invitation_response_content")
+    autoload :GetOrganizationResponseContent, ::File.join(__dir__, "auth0/types/get_organization_response_content")
+    autoload :GetPartialsResponseContent, ::File.join(__dir__, "auth0/types/get_partials_response_content")
+    autoload :GetPhoneFactorSettingsResponseContent, ::File.join(__dir__, "auth0/types/get_phone_factor_settings_response_content")
+    autoload :PhoneProviderProtectionBackoffStrategyEnum, ::File.join(__dir__, "auth0/types/phone_provider_protection_backoff_strategy_enum")
+    autoload :GetPhoneProviderProtectionResponseContent, ::File.join(__dir__, "auth0/types/get_phone_provider_protection_response_content")
+    autoload :GetPhoneTemplateResponseContent, ::File.join(__dir__, "auth0/types/get_phone_template_response_content")
+    autoload :GetRateLimitPolicyResponseContent, ::File.join(__dir__, "auth0/types/get_rate_limit_policy_response_content")
+    autoload :RefreshTokenDateObject, ::File.join(__dir__, "auth0/types/refresh_token_date_object")
+    autoload :RefreshTokenDate, ::File.join(__dir__, "auth0/types/refresh_token_date")
+    autoload :RefreshTokenDevice, ::File.join(__dir__, "auth0/types/refresh_token_device")
+    autoload :RefreshTokenMetadata, ::File.join(__dir__, "auth0/types/refresh_token_metadata")
+    autoload :RefreshTokenResourceServer, ::File.join(__dir__, "auth0/types/refresh_token_resource_server")
+    autoload :RefreshTokenSessionID, ::File.join(__dir__, "auth0/types/refresh_token_session_id")
+    autoload :GetRefreshTokenResponseContent, ::File.join(__dir__, "auth0/types/get_refresh_token_response_content")
+    autoload :RefreshTokenResponseContent, ::File.join(__dir__, "auth0/types/refresh_token_response_content")
+    autoload :GetRefreshTokensPaginatedResponseContent, ::File.join(__dir__, "auth0/types/get_refresh_tokens_paginated_response_content")
+    autoload :GetResourceServerResponseContent, ::File.join(__dir__, "auth0/types/get_resource_server_response_content")
+    autoload :GetRiskAssessmentsSettingsNewDeviceResponseContent, ::File.join(__dir__, "auth0/types/get_risk_assessments_settings_new_device_response_content")
+    autoload :GetRiskAssessmentsSettingsResponseContent, ::File.join(__dir__, "auth0/types/get_risk_assessments_settings_response_content")
+    autoload :GetRoleResponseContent, ::File.join(__dir__, "auth0/types/get_role_response_content")
+    autoload :GetRuleResponseContent, ::File.join(__dir__, "auth0/types/get_rule_response_content")
+    autoload :GetSCIMConfigurationDefaultMappingResponseContent, ::File.join(__dir__, "auth0/types/get_scim_configuration_default_mapping_response_content")
+    autoload :GetSCIMConfigurationResponseContent, ::File.join(__dir__, "auth0/types/get_scim_configuration_response_content")
+    autoload :SCIMTokenItem, ::File.join(__dir__, "auth0/types/scim_token_item")
+    autoload :GetSCIMTokensResponseContent, ::File.join(__dir__, "auth0/types/get_scim_tokens_response_content")
+    autoload :GetSegmentResponseContent, ::File.join(__dir__, "auth0/types/get_segment_response_content")
+    autoload :GetSelfServiceProfileResponseContent, ::File.join(__dir__, "auth0/types/get_self_service_profile_response_content")
+    autoload :SessionActorMetadata, ::File.join(__dir__, "auth0/types/session_actor_metadata")
+    autoload :SessionDate, ::File.join(__dir__, "auth0/types/session_date")
+    autoload :SessionAuthenticationSignal, ::File.join(__dir__, "auth0/types/session_authentication_signal")
+    autoload :SessionAuthenticationSignals, ::File.join(__dir__, "auth0/types/session_authentication_signals")
+    autoload :SessionClientMetadata, ::File.join(__dir__, "auth0/types/session_client_metadata")
+    autoload :SessionCookieMetadataModeEnum, ::File.join(__dir__, "auth0/types/session_cookie_metadata_mode_enum")
+    autoload :SessionCookieMetadata, ::File.join(__dir__, "auth0/types/session_cookie_metadata")
+    autoload :SessionIP, ::File.join(__dir__, "auth0/types/session_ip")
+    autoload :SessionDeviceMetadata, ::File.join(__dir__, "auth0/types/session_device_metadata")
+    autoload :SessionMetadata, ::File.join(__dir__, "auth0/types/session_metadata")
+    autoload :GetSessionResponseContent, ::File.join(__dir__, "auth0/types/get_session_response_content")
+    autoload :UniversalLoginExperienceEnum, ::File.join(__dir__, "auth0/types/universal_login_experience_enum")
+    autoload :GetSettingsResponseContent, ::File.join(__dir__, "auth0/types/get_settings_response_content")
+    autoload :SigningKeysDate, ::File.join(__dir__, "auth0/types/signing_keys_date")
+    autoload :GetSigningKeysResponseContent, ::File.join(__dir__, "auth0/types/get_signing_keys_response_content")
+    autoload :GetSupplementalSignalsResponseContent, ::File.join(__dir__, "auth0/types/get_supplemental_signals_response_content")
+    autoload :SuspiciousIPThrottlingAllowlistItem, ::File.join(__dir__, "auth0/types/suspicious_ip_throttling_allowlist_item")
+    autoload :SuspiciousIPThrottlingAllowlist, ::File.join(__dir__, "auth0/types/suspicious_ip_throttling_allowlist")
+    autoload :SuspiciousIPThrottlingPreCustomTokenExchangeStage, ::File.join(__dir__, "auth0/types/suspicious_ip_throttling_pre_custom_token_exchange_stage")
+    autoload :SuspiciousIPThrottlingPreLoginStage, ::File.join(__dir__, "auth0/types/suspicious_ip_throttling_pre_login_stage")
+    autoload :SuspiciousIPThrottlingPreUserRegistrationStage, ::File.join(__dir__, "auth0/types/suspicious_ip_throttling_pre_user_registration_stage")
+    autoload :SuspiciousIPThrottlingShieldsEnum, ::File.join(__dir__, "auth0/types/suspicious_ip_throttling_shields_enum")
+    autoload :SuspiciousIPThrottlingStage, ::File.join(__dir__, "auth0/types/suspicious_ip_throttling_stage")
+    autoload :GetSuspiciousIPThrottlingSettingsResponseContent, ::File.join(__dir__, "auth0/types/get_suspicious_ip_throttling_settings_response_content")
+    autoload :SessionCookieModeEnum, ::File.join(__dir__, "auth0/types/session_cookie_mode_enum")
+    autoload :SessionCookieSchema, ::File.join(__dir__, "auth0/types/session_cookie_schema")
+    autoload :SupportedLocales, ::File.join(__dir__, "auth0/types/supported_locales")
+    autoload :TenantOidcLogoutSettings, ::File.join(__dir__, "auth0/types/tenant_oidc_logout_settings")
+    autoload :TenantSettingsCountryCodesModeResponse, ::File.join(__dir__, "auth0/types/tenant_settings_country_codes_mode_response")
+    autoload :TenantSettingsCountryCodesResponse, ::File.join(__dir__, "auth0/types/tenant_settings_country_codes_response")
+    autoload :TenantSettingsDeviceFlowCharset, ::File.join(__dir__, "auth0/types/tenant_settings_device_flow_charset")
+    autoload :TenantSettingsDeviceFlow, ::File.join(__dir__, "auth0/types/tenant_settings_device_flow")
+    autoload :TenantSettingsDynamicClientRegistrationSecurityMode, ::File.join(__dir__, "auth0/types/tenant_settings_dynamic_client_registration_security_mode")
+    autoload :TenantSettingsErrorPage, ::File.join(__dir__, "auth0/types/tenant_settings_error_page")
+    autoload :TenantSettingsFlags, ::File.join(__dir__, "auth0/types/tenant_settings_flags")
+    autoload :TenantSettingsGuardianPage, ::File.join(__dir__, "auth0/types/tenant_settings_guardian_page")
+    autoload :TenantSettingsMtls, ::File.join(__dir__, "auth0/types/tenant_settings_mtls")
+    autoload :XSSProtectionMode, ::File.join(__dir__, "auth0/types/xss_protection_mode")
+    autoload :XSSProtectionConfig, ::File.join(__dir__, "auth0/types/xss_protection_config")
+    autoload :TenantSettingsNullableSecurityHeaders, ::File.join(__dir__, "auth0/types/tenant_settings_nullable_security_headers")
+    autoload :TenantSettingsPasswordPage, ::File.join(__dir__, "auth0/types/tenant_settings_password_page")
+    autoload :TenantSettingsResourceParameterProfile, ::File.join(__dir__, "auth0/types/tenant_settings_resource_parameter_profile")
+    autoload :TenantSettingsSessionsAnonymous, ::File.join(__dir__, "auth0/types/tenant_settings_sessions_anonymous")
+    autoload :TenantSettingsSessions, ::File.join(__dir__, "auth0/types/tenant_settings_sessions")
+    autoload :GetTenantSettingsResponseContent, ::File.join(__dir__, "auth0/types/get_tenant_settings_response_content")
+    autoload :GetTokenExchangeProfileResponseContent, ::File.join(__dir__, "auth0/types/get_token_exchange_profile_response_content")
+    autoload :GetUniversalLoginTemplate, ::File.join(__dir__, "auth0/types/get_universal_login_template")
+    autoload :GetUniversalLoginTemplateResponseContent, ::File.join(__dir__, "auth0/types/get_universal_login_template_response_content")
+    autoload :GetUserAttributeProfileResponseContent, ::File.join(__dir__, "auth0/types/get_user_attribute_profile_response_content")
+    autoload :UserAttributeProfileTemplate, ::File.join(__dir__, "auth0/types/user_attribute_profile_template")
+    autoload :GetUserAttributeProfileTemplateResponseContent, ::File.join(__dir__, "auth0/types/get_user_attribute_profile_template_response_content")
+    autoload :GetUserAuthenticationMethodResponseContent, ::File.join(__dir__, "auth0/types/get_user_authentication_method_response_content")
+    autoload :Group, ::File.join(__dir__, "auth0/types/group")
+    autoload :UserGroupsResponseSchema, ::File.join(__dir__, "auth0/types/user_groups_response_schema")
+    autoload :GetUserGroupsPaginatedResponseContent, ::File.join(__dir__, "auth0/types/get_user_groups_paginated_response_content")
+    autoload :GetUserResponseContent, ::File.join(__dir__, "auth0/types/get_user_response_content")
+    autoload :GetVariationResponseContent, ::File.join(__dir__, "auth0/types/get_variation_response_content")
+    autoload :GetVerifiableCredentialTemplateResponseContent, ::File.join(__dir__, "auth0/types/get_verifiable_credential_template_response_content")
+    autoload :WebtaskContainer, ::File.join(__dir__, "auth0/types/webtask_container")
+    autoload :WebtaskName, ::File.join(__dir__, "auth0/types/webtask_name")
+    autoload :WebtaskResponseMeta, ::File.join(__dir__, "auth0/types/webtask_response_meta")
+    autoload :WebtaskToken, ::File.join(__dir__, "auth0/types/webtask_token")
+    autoload :WebtaskURL, ::File.join(__dir__, "auth0/types/webtask_url")
+    autoload :Webtask, ::File.join(__dir__, "auth0/types/webtask")
+    autoload :WebtaskResponseSecrets, ::File.join(__dir__, "auth0/types/webtask_response_secrets")
+    autoload :GetWebtaskResponseContent, ::File.join(__dir__, "auth0/types/get_webtask_response_content")
+    autoload :GoogleAccountLinkingConfigurationCreate, ::File.join(__dir__, "auth0/types/google_account_linking_configuration_create")
+    autoload :GoogleAccountLinkingConfigurationOrNull, ::File.join(__dir__, "auth0/types/google_account_linking_configuration_or_null")
+    autoload :GuardianEnrollmentFactorEnum, ::File.join(__dir__, "auth0/types/guardian_enrollment_factor_enum")
+    autoload :GuardianFactorNameEnum, ::File.join(__dir__, "auth0/types/guardian_factor_name_enum")
+    autoload :GuardianFactorSettings, ::File.join(__dir__, "auth0/types/guardian_factor_settings")
+    autoload :GuardianFactor, ::File.join(__dir__, "auth0/types/guardian_factor")
+    autoload :Hook, ::File.join(__dir__, "auth0/types/hook")
+    autoload :HookTriggerIDEnum, ::File.join(__dir__, "auth0/types/hook_trigger_id_enum")
+    autoload :IdentityProviderEnum, ::File.join(__dir__, "auth0/types/identity_provider_enum")
+    autoload :Identity, ::File.join(__dir__, "auth0/types/identity")
+    autoload :ImportEncryptionKeyResponseContent, ::File.join(__dir__, "auth0/types/import_encryption_key_response_content")
+    autoload :IncludeUserProfileSizeHeaderEnum, ::File.join(__dir__, "auth0/types/include_user_profile_size_header_enum")
+    autoload :ListActionBindingsPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_action_bindings_paginated_response_content")
+    autoload :ListActionTriggersResponseContent, ::File.join(__dir__, "auth0/types/list_action_triggers_response_content")
+    autoload :ListActionVersionsPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_action_versions_paginated_response_content")
+    autoload :ListActionsPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_actions_paginated_response_content")
+    autoload :ListAculsResponseContentItem, ::File.join(__dir__, "auth0/types/list_aculs_response_content_item")
+    autoload :ListAculsOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_aculs_offset_paginated_response_content")
+    autoload :ListAgentsResponseContent, ::File.join(__dir__, "auth0/types/list_agents_response_content")
+    autoload :PhoneProviderSchemaMasked, ::File.join(__dir__, "auth0/types/phone_provider_schema_masked")
+    autoload :ListBrandingPhoneProvidersResponseContent, ::File.join(__dir__, "auth0/types/list_branding_phone_providers_response_content")
+    autoload :ListClientConnectionsResponseContent, ::File.join(__dir__, "auth0/types/list_client_connections_response_content")
+    autoload :Organization, ::File.join(__dir__, "auth0/types/organization")
+    autoload :ListClientGrantOrganizationsPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_client_grant_organizations_paginated_response_content")
+    autoload :ListClientGrantPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_client_grant_paginated_response_content")
+    autoload :ListClientProfilesPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_client_profiles_paginated_response_content")
+    autoload :ListClientsOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_clients_offset_paginated_response_content")
+    autoload :ListConnectionProfileTemplateResponseContent, ::File.join(__dir__, "auth0/types/list_connection_profile_template_response_content")
+    autoload :ListConnectionProfilesPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_connection_profiles_paginated_response_content")
+    autoload :ListConnectionsCheckpointPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_connections_checkpoint_paginated_response_content")
+    autoload :ListCustomDomainsResponseContent, ::File.join(__dir__, "auth0/types/list_custom_domains_response_content")
+    autoload :ListDeviceCredentialsOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_device_credentials_offset_paginated_response_content")
+    autoload :ListDirectoryProvisioningsResponseContent, ::File.join(__dir__, "auth0/types/list_directory_provisionings_response_content")
+    autoload :ListEncryptionKeyOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_encryption_key_offset_paginated_response_content")
+    autoload :ListEventStreamDeliveriesResponseContent, ::File.join(__dir__, "auth0/types/list_event_stream_deliveries_response_content")
+    autoload :ListEventStreamsResponseContent, ::File.join(__dir__, "auth0/types/list_event_streams_response_content")
+    autoload :ListExperimentsResponseContent, ::File.join(__dir__, "auth0/types/list_experiments_response_content")
+    autoload :ListFeatureFlagsResponseContent, ::File.join(__dir__, "auth0/types/list_feature_flags_response_content")
+    autoload :ListFlowExecutionsPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_flow_executions_paginated_response_content")
+    autoload :ListFlowsOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_flows_offset_paginated_response_content")
+    autoload :ListFlowsRequestParametersHydrateEnum, ::File.join(__dir__, "auth0/types/list_flows_request_parameters_hydrate_enum")
+    autoload :ListFlowsVaultConnectionsOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_flows_vault_connections_offset_paginated_response_content")
+    autoload :ListFormsOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_forms_offset_paginated_response_content")
+    autoload :Role, ::File.join(__dir__, "auth0/types/role")
+    autoload :ListGroupRolesResponseContent, ::File.join(__dir__, "auth0/types/list_group_roles_response_content")
+    autoload :ListGroupsPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_groups_paginated_response_content")
+    autoload :MfaPolicyEnum, ::File.join(__dir__, "auth0/types/mfa_policy_enum")
+    autoload :ListGuardianPoliciesResponseContent, ::File.join(__dir__, "auth0/types/list_guardian_policies_response_content")
+    autoload :ListHooksOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_hooks_offset_paginated_response_content")
+    autoload :Log, ::File.join(__dir__, "auth0/types/log")
+    autoload :ListLogOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_log_offset_paginated_response_content")
+    autoload :NetworkACLsResponseContent, ::File.join(__dir__, "auth0/types/network_acls_response_content")
+    autoload :ListNetworkACLsOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_network_acls_offset_paginated_response_content")
+    autoload :OrganizationAllConnectionPost, ::File.join(__dir__, "auth0/types/organization_all_connection_post")
+    autoload :ListOrganizationAllConnectionsOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_organization_all_connections_offset_paginated_response_content")
+    autoload :OrganizationClientGrant, ::File.join(__dir__, "auth0/types/organization_client_grant")
+    autoload :ListOrganizationClientGrantsOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_organization_client_grants_offset_paginated_response_content")
+    autoload :ListOrganizationClientsResponseContent, ::File.join(__dir__, "auth0/types/list_organization_clients_response_content")
+    autoload :OrganizationConnection, ::File.join(__dir__, "auth0/types/organization_connection")
+    autoload :ListOrganizationConnectionsOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_organization_connections_offset_paginated_response_content")
+    autoload :OrganizationDiscoveryDomain, ::File.join(__dir__, "auth0/types/organization_discovery_domain")
+    autoload :ListOrganizationDiscoveryDomainsResponseContent, ::File.join(__dir__, "auth0/types/list_organization_discovery_domains_response_content")
+    autoload :ListOrganizationGroupRolesResponseContent, ::File.join(__dir__, "auth0/types/list_organization_group_roles_response_content")
+    autoload :ListOrganizationGroupsResponseContent, ::File.join(__dir__, "auth0/types/list_organization_groups_response_content")
+    autoload :OrganizationInvitation, ::File.join(__dir__, "auth0/types/organization_invitation")
+    autoload :ListOrganizationInvitationsOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_organization_invitations_offset_paginated_response_content")
+    autoload :OrganizationMemberEffectiveRoleSource, ::File.join(__dir__, "auth0/types/organization_member_effective_role_source")
+    autoload :OrganizationMemberEffectiveRole, ::File.join(__dir__, "auth0/types/organization_member_effective_role")
+    autoload :ListOrganizationMemberEffectiveRolesResponseContent, ::File.join(__dir__, "auth0/types/list_organization_member_effective_roles_response_content")
+    autoload :ListOrganizationMemberRoleSourceGroupsResponseContent, ::File.join(__dir__, "auth0/types/list_organization_member_role_source_groups_response_content")
+    autoload :ListOrganizationMemberRolesOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_organization_member_roles_offset_paginated_response_content")
+    autoload :OrganizationMemberRole, ::File.join(__dir__, "auth0/types/organization_member_role")
+    autoload :OrganizationMember, ::File.join(__dir__, "auth0/types/organization_member")
+    autoload :ListOrganizationMembersPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_organization_members_paginated_response_content")
+    autoload :RoleGroup, ::File.join(__dir__, "auth0/types/role_group")
+    autoload :ListOrganizationRoleGroupsResponseContent, ::File.join(__dir__, "auth0/types/list_organization_role_groups_response_content")
+    autoload :RoleMember, ::File.join(__dir__, "auth0/types/role_member")
+    autoload :ListOrganizationRoleMembersResponseContent, ::File.join(__dir__, "auth0/types/list_organization_role_members_response_content")
+    autoload :ListOrganizationsPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_organizations_paginated_response_content")
+    autoload :PhoneTemplate, ::File.join(__dir__, "auth0/types/phone_template")
+    autoload :ListPhoneTemplatesResponseContent, ::File.join(__dir__, "auth0/types/list_phone_templates_response_content")
+    autoload :PortalDateTime, ::File.join(__dir__, "auth0/types/portal_date_time")
+    autoload :PortalID, ::File.join(__dir__, "auth0/types/portal_id")
+    autoload :PortalName, ::File.join(__dir__, "auth0/types/portal_name")
+    autoload :PortalSlug, ::File.join(__dir__, "auth0/types/portal_slug")
+    autoload :PortalSummary, ::File.join(__dir__, "auth0/types/portal_summary")
+    autoload :ListPortalsResponseContent, ::File.join(__dir__, "auth0/types/list_portals_response_content")
+    autoload :RateLimitPolicy, ::File.join(__dir__, "auth0/types/rate_limit_policy")
+    autoload :ListRateLimitPoliciesPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_rate_limit_policies_paginated_response_content")
+    autoload :ListRefreshTokensPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_refresh_tokens_paginated_response_content")
+    autoload :ResourceServer, ::File.join(__dir__, "auth0/types/resource_server")
+    autoload :ListResourceServerOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_resource_server_offset_paginated_response_content")
+    autoload :ListRoleGroupsResponseContent, ::File.join(__dir__, "auth0/types/list_role_groups_response_content")
+    autoload :PermissionsResponsePayload, ::File.join(__dir__, "auth0/types/permissions_response_payload")
+    autoload :ListRolePermissionsOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_role_permissions_offset_paginated_response_content")
+    autoload :RoleUser, ::File.join(__dir__, "auth0/types/role_user")
+    autoload :ListRoleUsersPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_role_users_paginated_response_content")
+    autoload :ListRolesOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_roles_offset_paginated_response_content")
+    autoload :Rule, ::File.join(__dir__, "auth0/types/rule")
+    autoload :ListRulesOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_rules_offset_paginated_response_content")
+    autoload :SCIMConfiguration, ::File.join(__dir__, "auth0/types/scim_configuration")
+    autoload :ListSCIMConfigurationsResponseContent, ::File.join(__dir__, "auth0/types/list_scim_configurations_response_content")
+    autoload :Segment, ::File.join(__dir__, "auth0/types/segment")
+    autoload :ListSegmentsResponseContent, ::File.join(__dir__, "auth0/types/list_segments_response_content")
+    autoload :ListSelfServiceProfileCustomTextResponseContent, ::File.join(__dir__, "auth0/types/list_self_service_profile_custom_text_response_content")
+    autoload :SelfServiceProfile, ::File.join(__dir__, "auth0/types/self_service_profile")
+    autoload :ListSelfServiceProfilesPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_self_service_profiles_paginated_response_content")
+    autoload :SynchronizedGroupPayload, ::File.join(__dir__, "auth0/types/synchronized_group_payload")
+    autoload :ListSynchronizedGroupsResponseContent, ::File.join(__dir__, "auth0/types/list_synchronized_groups_response_content")
+    autoload :TokenExchangeProfileResponseContent, ::File.join(__dir__, "auth0/types/token_exchange_profile_response_content")
+    autoload :ListTokenExchangeProfileResponseContent, ::File.join(__dir__, "auth0/types/list_token_exchange_profile_response_content")
+    autoload :UserAttributeProfileTemplateItem, ::File.join(__dir__, "auth0/types/user_attribute_profile_template_item")
+    autoload :ListUserAttributeProfileTemplateResponseContent, ::File.join(__dir__, "auth0/types/list_user_attribute_profile_template_response_content")
+    autoload :UserAttributeProfile, ::File.join(__dir__, "auth0/types/user_attribute_profile")
+    autoload :ListUserAttributeProfilesPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_user_attribute_profiles_paginated_response_content")
+    autoload :UserAuthenticationMethod, ::File.join(__dir__, "auth0/types/user_authentication_method")
+    autoload :ListUserAuthenticationMethodsOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_user_authentication_methods_offset_paginated_response_content")
+    autoload :UserBlockIdentifier, ::File.join(__dir__, "auth0/types/user_block_identifier")
+    autoload :ListUserBlocksByIdentifierResponseContent, ::File.join(__dir__, "auth0/types/list_user_blocks_by_identifier_response_content")
+    autoload :ListUserBlocksResponseContent, ::File.join(__dir__, "auth0/types/list_user_blocks_response_content")
+    autoload :ListUserConnectedAccountsResponseContent, ::File.join(__dir__, "auth0/types/list_user_connected_accounts_response_content")
+    autoload :ListUserConsentSigningKeysResponseContent, ::File.join(__dir__, "auth0/types/list_user_consent_signing_keys_response_content")
+    autoload :UserEffectivePermissionRoleSourceEnum, ::File.join(__dir__, "auth0/types/user_effective_permission_role_source_enum")
+    autoload :UserEffectivePermissionRoleSourceResponseContent, ::File.join(__dir__, "auth0/types/user_effective_permission_role_source_response_content")
+    autoload :ListUserEffectivePermissionRoleSourcesResponseContent, ::File.join(__dir__, "auth0/types/list_user_effective_permission_role_sources_response_content")
+    autoload :UserEffectivePermissionSourceEnum, ::File.join(__dir__, "auth0/types/user_effective_permission_source_enum")
+    autoload :UserEffectivePermissionResponseContent, ::File.join(__dir__, "auth0/types/user_effective_permission_response_content")
+    autoload :ListUserEffectivePermissionsResponseContent, ::File.join(__dir__, "auth0/types/list_user_effective_permissions_response_content")
+    autoload :UserEffectiveRoleSource, ::File.join(__dir__, "auth0/types/user_effective_role_source")
+    autoload :UserEffectiveRole, ::File.join(__dir__, "auth0/types/user_effective_role")
+    autoload :ListUserEffectiveRolesResponseContent, ::File.join(__dir__, "auth0/types/list_user_effective_roles_response_content")
+    autoload :UserGrant, ::File.join(__dir__, "auth0/types/user_grant")
+    autoload :ListUserGrantsOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_user_grants_offset_paginated_response_content")
+    autoload :ListUserOrganizationsOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_user_organizations_offset_paginated_response_content")
+    autoload :UserPermissionSchema, ::File.join(__dir__, "auth0/types/user_permission_schema")
+    autoload :ListUserPermissionsOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_user_permissions_offset_paginated_response_content")
+    autoload :ListUserRoleSourceGroupsResponseContent, ::File.join(__dir__, "auth0/types/list_user_role_source_groups_response_content")
+    autoload :ListUserRolesOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_user_roles_offset_paginated_response_content")
+    autoload :SessionResponseContent, ::File.join(__dir__, "auth0/types/session_response_content")
+    autoload :ListUserSessionsPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_user_sessions_paginated_response_content")
+    autoload :UserResponseSchema, ::File.join(__dir__, "auth0/types/user_response_schema")
+    autoload :ListUsersOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_users_offset_paginated_response_content")
+    autoload :Variation, ::File.join(__dir__, "auth0/types/variation")
+    autoload :ListVariationsResponseContent, ::File.join(__dir__, "auth0/types/list_variations_response_content")
+    autoload :VerifiableCredentialTemplateResponse, ::File.join(__dir__, "auth0/types/verifiable_credential_template_response")
+    autoload :ListVerifiableCredentialTemplatesPaginatedResponseContent, ::File.join(__dir__, "auth0/types/list_verifiable_credential_templates_paginated_response_content")
+    autoload :LogStreamMixpanelSinkPatch, ::File.join(__dir__, "auth0/types/log_stream_mixpanel_sink_patch")
+    autoload :LogStreamResponseSchema, ::File.join(__dir__, "auth0/types/log_stream_response_schema")
+    autoload :LogStreamSegmentSink, ::File.join(__dir__, "auth0/types/log_stream_segment_sink")
+    autoload :LogStreamSinkPatch, ::File.join(__dir__, "auth0/types/log_stream_sink_patch")
+    autoload :NativeSocialLoginApplePatch, ::File.join(__dir__, "auth0/types/native_social_login_apple_patch")
+    autoload :NativeSocialLoginFacebookPatch, ::File.join(__dir__, "auth0/types/native_social_login_facebook_patch")
+    autoload :NativeSocialLoginGooglePatch, ::File.join(__dir__, "auth0/types/native_social_login_google_patch")
+    autoload :NativeSocialLoginPatch, ::File.join(__dir__, "auth0/types/native_social_login_patch")
+    autoload :NotFoundSchemaError, ::File.join(__dir__, "auth0/types/not_found_schema_error")
+    autoload :NotFoundSchema, ::File.join(__dir__, "auth0/types/not_found_schema")
+    autoload :OrganizationAccessLevelEnumWithNull, ::File.join(__dir__, "auth0/types/organization_access_level_enum_with_null")
+    autoload :OrganizationMemberAccessLevelEnumWithNull, ::File.join(__dir__, "auth0/types/organization_member_access_level_enum_with_null")
+    autoload :OrganizationSortFieldEnum, ::File.join(__dir__, "auth0/types/organization_sort_field_enum")
+    autoload :PageComponentAuth0FormConfig, ::File.join(__dir__, "auth0/types/page_component_auth0form_config")
+    autoload :PageComponentAuth0Form, ::File.join(__dir__, "auth0/types/page_component_auth0form")
+    autoload :Position, ::File.join(__dir__, "auth0/types/position")
+    autoload :PageComponentAuth0MediaImageConfig, ::File.join(__dir__, "auth0/types/page_component_auth0media_image_config")
+    autoload :PageComponentAuth0MediaImage, ::File.join(__dir__, "auth0/types/page_component_auth0media_image")
+    autoload :PageComponentAuth0MyAccountMfaManagementConfig, ::File.join(__dir__, "auth0/types/page_component_auth0my_account_mfa_management_config")
+    autoload :PageComponentAuth0MyAccountMfaManagement, ::File.join(__dir__, "auth0/types/page_component_auth0my_account_mfa_management")
+    autoload :PageComponentAuth0MyAccountPasskeyManagementConfig, ::File.join(__dir__, "auth0/types/page_component_auth0my_account_passkey_management_config")
+    autoload :PageComponentAuth0MyAccountPasskeyManagement, ::File.join(__dir__, "auth0/types/page_component_auth0my_account_passkey_management")
+    autoload :PageComponentAuth0MyOrganizationDetailsEditConfig, ::File.join(__dir__, "auth0/types/page_component_auth0my_organization_details_edit_config")
+    autoload :PageComponentAuth0MyOrganizationDetailsEdit, ::File.join(__dir__, "auth0/types/page_component_auth0my_organization_details_edit")
+    autoload :PageComponentAuth0MyOrganizationDomainTableConfig, ::File.join(__dir__, "auth0/types/page_component_auth0my_organization_domain_table_config")
+    autoload :PageComponentAuth0MyOrganizationDomainTable, ::File.join(__dir__, "auth0/types/page_component_auth0my_organization_domain_table")
+    autoload :PageComponentAuth0MyOrganizationMemberManagementConfig, ::File.join(__dir__, "auth0/types/page_component_auth0my_organization_member_management_config")
+    autoload :PageComponentAuth0MyOrganizationMemberManagement, ::File.join(__dir__, "auth0/types/page_component_auth0my_organization_member_management")
+    autoload :PageComponentAuth0StructureSectionVariantEnum, ::File.join(__dir__, "auth0/types/page_component_auth0structure_section_variant_enum")
+    autoload :PageComponentAuth0StructureSeparatorVariantEnum, ::File.join(__dir__, "auth0/types/page_component_auth0structure_separator_variant_enum")
+    autoload :PageComponentAuth0StructureSeparatorConfig, ::File.join(__dir__, "auth0/types/page_component_auth0structure_separator_config")
+    autoload :PageComponentAuth0StructureSeparator, ::File.join(__dir__, "auth0/types/page_component_auth0structure_separator")
+    autoload :PageComponentAuth0TypographyHeadingConfig, ::File.join(__dir__, "auth0/types/page_component_auth0typography_heading_config")
+    autoload :PageComponentAuth0TypographyHeading, ::File.join(__dir__, "auth0/types/page_component_auth0typography_heading")
+    autoload :PageComponentAuth0TypographyRichTextConfig, ::File.join(__dir__, "auth0/types/page_component_auth0typography_rich_text_config")
+    autoload :PageComponentAuth0TypographyRichText, ::File.join(__dir__, "auth0/types/page_component_auth0typography_rich_text")
+    autoload :PageComponentNoChildren, ::File.join(__dir__, "auth0/types/page_component_no_children")
+    autoload :PageComponentAuth0StructureSectionConfig, ::File.join(__dir__, "auth0/types/page_component_auth0structure_section_config")
+    autoload :PageComponentAuth0StructureSection, ::File.join(__dir__, "auth0/types/page_component_auth0structure_section")
+    autoload :PageComponent, ::File.join(__dir__, "auth0/types/page_component")
+    autoload :PageSlug, ::File.join(__dir__, "auth0/types/page_slug")
+    autoload :PartialGroupsEnum, ::File.join(__dir__, "auth0/types/partial_groups_enum")
+    autoload :PartialPhoneTemplateContent, ::File.join(__dir__, "auth0/types/partial_phone_template_content")
+    autoload :PatchClientCredentialResponseContent, ::File.join(__dir__, "auth0/types/patch_client_credential_response_content")
+    autoload :PatchPhoneProviderProtectionResponseContent, ::File.join(__dir__, "auth0/types/patch_phone_provider_protection_response_content")
+    autoload :PatchRateLimitPolicyConfigurationRequestContentZeroAction, ::File.join(__dir__, "auth0/types/patch_rate_limit_policy_configuration_request_content_zero_action")
+    autoload :PatchRateLimitPolicyConfigurationRequestContentZero, ::File.join(__dir__, "auth0/types/patch_rate_limit_policy_configuration_request_content_zero")
+    autoload :PatchRateLimitPolicyConfigurationRequestContentOneAction, ::File.join(__dir__, "auth0/types/patch_rate_limit_policy_configuration_request_content_one_action")
+    autoload :PatchRateLimitPolicyConfigurationRequestContentOne, ::File.join(__dir__, "auth0/types/patch_rate_limit_policy_configuration_request_content_one")
+    autoload :PatchRateLimitPolicyConfigurationRequestContentActionAction, ::File.join(__dir__, "auth0/types/patch_rate_limit_policy_configuration_request_content_action_action")
+    autoload :PatchRateLimitPolicyConfigurationRequestContentAction, ::File.join(__dir__, "auth0/types/patch_rate_limit_policy_configuration_request_content_action")
+    autoload :PatchRateLimitPolicyConfigurationRequestContent, ::File.join(__dir__, "auth0/types/patch_rate_limit_policy_configuration_request_content")
+    autoload :PatchSupplementalSignalsResponseContent, ::File.join(__dir__, "auth0/types/patch_supplemental_signals_response_content")
+    autoload :PermissionRequestPayload, ::File.join(__dir__, "auth0/types/permission_request_payload")
+    autoload :TwilioProviderCredentials, ::File.join(__dir__, "auth0/types/twilio_provider_credentials")
+    autoload :PhoneProviderCredentials, ::File.join(__dir__, "auth0/types/phone_provider_credentials")
+    autoload :PhoneProviderDeliveryMethodEnum, ::File.join(__dir__, "auth0/types/phone_provider_delivery_method_enum")
+    autoload :PortalClientSecretPostTokenEndpointAuthMethod, ::File.join(__dir__, "auth0/types/portal_client_secret_post_token_endpoint_auth_method")
+    autoload :PortalClientSecretPost, ::File.join(__dir__, "auth0/types/portal_client_secret_post")
+    autoload :PortalCustomCode, ::File.join(__dir__, "auth0/types/portal_custom_code")
+    autoload :SidebarComponentAuth0ExternalLinkConfig, ::File.join(__dir__, "auth0/types/sidebar_component_auth0external_link_config")
+    autoload :SidebarComponentAuth0ExternalLink, ::File.join(__dir__, "auth0/types/sidebar_component_auth0external_link")
+    autoload :SidebarComponentAuth0ExternalLinkV2Config, ::File.join(__dir__, "auth0/types/sidebar_component_auth0external_link_v2config")
+    autoload :SidebarComponentAuth0ExternalLinkV2, ::File.join(__dir__, "auth0/types/sidebar_component_auth0external_link_v2")
+    autoload :SidebarComponentAuth0InternalLinkConfig, ::File.join(__dir__, "auth0/types/sidebar_component_auth0internal_link_config")
+    autoload :SidebarComponentAuth0InternalLink, ::File.join(__dir__, "auth0/types/sidebar_component_auth0internal_link")
+    autoload :SidebarComponentAuth0InternalLinkV2Config, ::File.join(__dir__, "auth0/types/sidebar_component_auth0internal_link_v2config")
+    autoload :SidebarComponentAuth0InternalLinkV2, ::File.join(__dir__, "auth0/types/sidebar_component_auth0internal_link_v2")
+    autoload :SidebarComponent, ::File.join(__dir__, "auth0/types/sidebar_component")
+    autoload :Sidebar, ::File.join(__dir__, "auth0/types/sidebar")
+    autoload :PortalNavigation, ::File.join(__dir__, "auth0/types/portal_navigation")
+    autoload :PortalPage, ::File.join(__dir__, "auth0/types/portal_page")
+    autoload :PortalPagesByType, ::File.join(__dir__, "auth0/types/portal_pages_by_type")
+    autoload :Portal, ::File.join(__dir__, "auth0/types/portal")
+    autoload :PortalClientSecretPostRequestTokenEndpointAuthMethod, ::File.join(__dir__, "auth0/types/portal_client_secret_post_request_token_endpoint_auth_method")
+    autoload :PortalClientSecretPostRequest, ::File.join(__dir__, "auth0/types/portal_client_secret_post_request")
+    autoload :PortalCustomCodeNullable, ::File.join(__dir__, "auth0/types/portal_custom_code_nullable")
+    autoload :PortalNavigationNullable, ::File.join(__dir__, "auth0/types/portal_navigation_nullable")
+    autoload :PortalPagesByTypeNullable, ::File.join(__dir__, "auth0/types/portal_pages_by_type_nullable")
+    autoload :PostClientCredentialResponseContent, ::File.join(__dir__, "auth0/types/post_client_credential_response_content")
+    autoload :PostConnectionKeysAlgEnum, ::File.join(__dir__, "auth0/types/post_connection_keys_alg_enum")
+    autoload :PostConnectionKeysRequestContent, ::File.join(__dir__, "auth0/types/post_connection_keys_request_content")
+    autoload :PostConnectionsKeysResponseContentItem, ::File.join(__dir__, "auth0/types/post_connections_keys_response_content_item")
+    autoload :PostConnectionsKeysResponseContent, ::File.join(__dir__, "auth0/types/post_connections_keys_response_content")
+    autoload :PreviewCimdMetadataResponseContent, ::File.join(__dir__, "auth0/types/preview_cimd_metadata_response_content")
+    autoload :PromptLanguageEnum, ::File.join(__dir__, "auth0/types/prompt_language_enum")
+    autoload :RegenerateUsersRecoveryCodeResponseContent, ::File.join(__dir__, "auth0/types/regenerate_users_recovery_code_response_content")
+    autoload :RegisterCimdClientResponseContent, ::File.join(__dir__, "auth0/types/register_cimd_client_response_content")
+    autoload :ResetPhoneTemplateRequestContent, ::File.join(__dir__, "auth0/types/reset_phone_template_request_content")
+    autoload :ResetPhoneTemplateResponseContent, ::File.join(__dir__, "auth0/types/reset_phone_template_response_content")
+    autoload :ResourceServerAgentSubjectClaimsSchemaEnum, ::File.join(__dir__, "auth0/types/resource_server_agent_subject_claims_schema_enum")
+    autoload :ResourceServerSearchResponse, ::File.join(__dir__, "auth0/types/resource_server_search_response")
+    autoload :ResourceServerSortFieldEnum, ::File.join(__dir__, "auth0/types/resource_server_sort_field_enum")
+    autoload :ResourceServerTokenDialectSchemaEnum, ::File.join(__dir__, "auth0/types/resource_server_token_dialect_schema_enum")
+    autoload :ResourceServerVerificationKeyPemCertificate, ::File.join(__dir__, "auth0/types/resource_server_verification_key_pem_certificate")
+    autoload :RevokedSigningKeysResponseContent, ::File.join(__dir__, "auth0/types/revoked_signing_keys_response_content")
+    autoload :RoleOwnerIDFilter, ::File.join(__dir__, "auth0/types/role_owner_id_filter")
+    autoload :RollbackActionModuleResponseContent, ::File.join(__dir__, "auth0/types/rollback_action_module_response_content")
+    autoload :RotateClientSecretResponseContent, ::File.join(__dir__, "auth0/types/rotate_client_secret_response_content")
+    autoload :RotateConnectionKeysSigningAlgEnum, ::File.join(__dir__, "auth0/types/rotate_connection_keys_signing_alg_enum")
+    autoload :RotateConnectionKeysRequestContent, ::File.join(__dir__, "auth0/types/rotate_connection_keys_request_content")
+    autoload :RotateConnectionsKeysResponseContent, ::File.join(__dir__, "auth0/types/rotate_connections_keys_response_content")
+    autoload :RotateSigningKeysResponseContent, ::File.join(__dir__, "auth0/types/rotate_signing_keys_response_content")
+    autoload :RulesConfig, ::File.join(__dir__, "auth0/types/rules_config")
+    autoload :SearchClientGrantsResponseContent, ::File.join(__dir__, "auth0/types/search_client_grants_response_content")
+    autoload :SearchClientsResponseContent, ::File.join(__dir__, "auth0/types/search_clients_response_content")
+    autoload :SearchEngineVersionsEnum, ::File.join(__dir__, "auth0/types/search_engine_versions_enum")
+    autoload :SearchOrganization, ::File.join(__dir__, "auth0/types/search_organization")
+    autoload :SearchOrganizationsPaginatedResponseContent, ::File.join(__dir__, "auth0/types/search_organizations_paginated_response_content")
+    autoload :SearchParserEnum, ::File.join(__dir__, "auth0/types/search_parser_enum")
+    autoload :SearchResourceServersResponseContent, ::File.join(__dir__, "auth0/types/search_resource_servers_response_content")
+    autoload :SegmentTypeFilterEnum, ::File.join(__dir__, "auth0/types/segment_type_filter_enum")
+    autoload :SelfServiceProfileBranding, ::File.join(__dir__, "auth0/types/self_service_profile_branding")
+    autoload :SelfServiceProfileCustomTextLanguageEnum, ::File.join(__dir__, "auth0/types/self_service_profile_custom_text_language_enum")
+    autoload :SelfServiceProfileCustomTextPageEnum, ::File.join(__dir__, "auth0/types/self_service_profile_custom_text_page_enum")
+    autoload :SelfServiceProfileDescription, ::File.join(__dir__, "auth0/types/self_service_profile_description")
+    autoload :SelfServiceProfileSSOTicketIdpInitiatedClientProtocolEnum, ::File.join(__dir__, "auth0/types/self_service_profile_sso_ticket_idp_initiated_client_protocol_enum")
+    autoload :SelfServiceProfileSSOTicketIdpInitiatedOptions, ::File.join(__dir__, "auth0/types/self_service_profile_sso_ticket_idp_initiated_options")
+    autoload :SelfServiceProfileSSOTicketConnectionOptions, ::File.join(__dir__, "auth0/types/self_service_profile_sso_ticket_connection_options")
+    autoload :SelfServiceProfileSSOTicketConnectionConfig, ::File.join(__dir__, "auth0/types/self_service_profile_sso_ticket_connection_config")
+    autoload :SelfServiceProfileSSOTicketDomainVerificationEnum, ::File.join(__dir__, "auth0/types/self_service_profile_sso_ticket_domain_verification_enum")
+    autoload :SelfServiceProfileSSOTicketDomainAliasesConfig, ::File.join(__dir__, "auth0/types/self_service_profile_sso_ticket_domain_aliases_config")
+    autoload :SelfServiceProfileSSOTicketEnabledFeatures, ::File.join(__dir__, "auth0/types/self_service_profile_sso_ticket_enabled_features")
+    autoload :SelfServiceProfileSSOTicketEnabledOrganization, ::File.join(__dir__, "auth0/types/self_service_profile_sso_ticket_enabled_organization")
+    autoload :SelfServiceProfileSSOTicketGoogleWorkspaceConfig, ::File.join(__dir__, "auth0/types/self_service_profile_sso_ticket_google_workspace_config")
+    autoload :SelfServiceProfileSSOTicketProvisioningScopeEnum, ::File.join(__dir__, "auth0/types/self_service_profile_sso_ticket_provisioning_scope_enum")
+    autoload :SelfServiceProfileSSOTicketProvisioningConfig, ::File.join(__dir__, "auth0/types/self_service_profile_sso_ticket_provisioning_config")
+    autoload :SelfServiceProfileSSOTicketUniversalLogoutConfig, ::File.join(__dir__, "auth0/types/self_service_profile_sso_ticket_universal_logout_config")
+    autoload :SelfServiceProfileUserAttributes, ::File.join(__dir__, "auth0/types/self_service_profile_user_attributes")
+    autoload :SessionActorClaimValue, ::File.join(__dir__, "auth0/types/session_actor_claim_value")
+    autoload :SetCustomSigningKeysResponseContent, ::File.join(__dir__, "auth0/types/set_custom_signing_keys_response_content")
+    autoload :SetEmailFactorSettingsResponseContent, ::File.join(__dir__, "auth0/types/set_email_factor_settings_response_content")
+    autoload :SetEmailTemplateResponseContent, ::File.join(__dir__, "auth0/types/set_email_template_response_content")
+    autoload :SetGuardianFactorDuoSettingsResponseContent, ::File.join(__dir__, "auth0/types/set_guardian_factor_duo_settings_response_content")
+    autoload :SetGuardianFactorPhoneMessageTypesResponseContent, ::File.join(__dir__, "auth0/types/set_guardian_factor_phone_message_types_response_content")
+    autoload :SetGuardianFactorPhoneTemplatesResponseContent, ::File.join(__dir__, "auth0/types/set_guardian_factor_phone_templates_response_content")
+    autoload :SetGuardianFactorResponseContent, ::File.join(__dir__, "auth0/types/set_guardian_factor_response_content")
+    autoload :SetGuardianFactorSmsTemplatesResponseContent, ::File.join(__dir__, "auth0/types/set_guardian_factor_sms_templates_response_content")
+    autoload :SetGuardianFactorsProviderPhoneResponseContent, ::File.join(__dir__, "auth0/types/set_guardian_factors_provider_phone_response_content")
+    autoload :SetGuardianFactorsProviderPhoneTwilioResponseContent, ::File.join(__dir__, "auth0/types/set_guardian_factors_provider_phone_twilio_response_content")
+    autoload :SetGuardianFactorsProviderPushNotificationApnsResponseContent, ::File.join(__dir__, "auth0/types/set_guardian_factors_provider_push_notification_apns_response_content")
+    autoload :SetGuardianFactorsProviderPushNotificationFcmResponseContent, ::File.join(__dir__, "auth0/types/set_guardian_factors_provider_push_notification_fcm_response_content")
+    autoload :SetGuardianFactorsProviderPushNotificationFcmv1ResponseContent, ::File.join(__dir__, "auth0/types/set_guardian_factors_provider_push_notification_fcmv1response_content")
+    autoload :SetGuardianFactorsProviderPushNotificationResponseContent, ::File.join(__dir__, "auth0/types/set_guardian_factors_provider_push_notification_response_content")
+    autoload :SetGuardianFactorsProviderPushNotificationSnsResponseContent, ::File.join(__dir__, "auth0/types/set_guardian_factors_provider_push_notification_sns_response_content")
+    autoload :SetGuardianFactorsProviderSmsResponseContent, ::File.join(__dir__, "auth0/types/set_guardian_factors_provider_sms_response_content")
+    autoload :SetGuardianFactorsProviderSmsTwilioResponseContent, ::File.join(__dir__, "auth0/types/set_guardian_factors_provider_sms_twilio_response_content")
+    autoload :SetGuardianPoliciesRequestContent, ::File.join(__dir__, "auth0/types/set_guardian_policies_request_content")
+    autoload :SetGuardianPoliciesResponseContent, ::File.join(__dir__, "auth0/types/set_guardian_policies_response_content")
+    autoload :SetGuardianSettingsResponseContent, ::File.join(__dir__, "auth0/types/set_guardian_settings_response_content")
+    autoload :SetNetworkACLsResponseContent, ::File.join(__dir__, "auth0/types/set_network_acls_response_content")
+    autoload :SetPartialsRequestContent, ::File.join(__dir__, "auth0/types/set_partials_request_content")
+    autoload :SetPhoneFactorSettingsResponseContent, ::File.join(__dir__, "auth0/types/set_phone_factor_settings_response_content")
+    autoload :SetRulesConfigResponseContent, ::File.join(__dir__, "auth0/types/set_rules_config_response_content")
+    autoload :SetSelfServiceProfileCustomTextRequestContent, ::File.join(__dir__, "auth0/types/set_self_service_profile_custom_text_request_content")
+    autoload :SetSelfServiceProfileCustomTextResponseContent, ::File.join(__dir__, "auth0/types/set_self_service_profile_custom_text_response_content")
+    autoload :SetUserAuthenticationMethodResponseContent, ::File.join(__dir__, "auth0/types/set_user_authentication_method_response_content")
+    autoload :SetUserAuthenticationMethods, ::File.join(__dir__, "auth0/types/set_user_authentication_methods")
+    autoload :SetUserAuthenticationMethodsRequestContent, ::File.join(__dir__, "auth0/types/set_user_authentication_methods_request_content")
+    autoload :SetsCustomTextsByLanguageRequestContent, ::File.join(__dir__, "auth0/types/sets_custom_texts_by_language_request_content")
+    autoload :SigningKeys, ::File.join(__dir__, "auth0/types/signing_keys")
+    autoload :SynchronizedGroupSelectionID, ::File.join(__dir__, "auth0/types/synchronized_group_selection_id")
+    autoload :SystemRoleOwnerID, ::File.join(__dir__, "auth0/types/system_role_owner_id")
+    autoload :TenantSettingsCountryCodesMode, ::File.join(__dir__, "auth0/types/tenant_settings_country_codes_mode")
+    autoload :TenantSettingsCountryCodes, ::File.join(__dir__, "auth0/types/tenant_settings_country_codes")
+    autoload :TenantSettingsSupportedLocalesEnum, ::File.join(__dir__, "auth0/types/tenant_settings_supported_locales_enum")
+    autoload :TestActionPayload, ::File.join(__dir__, "auth0/types/test_action_payload")
+    autoload :TestActionResultPayload, ::File.join(__dir__, "auth0/types/test_action_result_payload")
+    autoload :TestActionResponseContent, ::File.join(__dir__, "auth0/types/test_action_response_content")
+    autoload :TestCustomDomainResponseContent, ::File.join(__dir__, "auth0/types/test_custom_domain_response_content")
+    autoload :TestEventDataContent, ::File.join(__dir__, "auth0/types/test_event_data_content")
+    autoload :ThirdPartyClientAccessConfig, ::File.join(__dir__, "auth0/types/third_party_client_access_config")
+    autoload :TooManyRequestsSchemaError, ::File.join(__dir__, "auth0/types/too_many_requests_schema_error")
+    autoload :TooManyRequestsSchema, ::File.join(__dir__, "auth0/types/too_many_requests_schema")
+    autoload :UnauthorizedSchemaError, ::File.join(__dir__, "auth0/types/unauthorized_schema_error")
+    autoload :UnauthorizedSchema, ::File.join(__dir__, "auth0/types/unauthorized_schema")
+    autoload :UpdateActionBindingsResponseContent, ::File.join(__dir__, "auth0/types/update_action_bindings_response_content")
+    autoload :UpdateActionModuleResponseContent, ::File.join(__dir__, "auth0/types/update_action_module_response_content")
+    autoload :UpdateActionResponseContent, ::File.join(__dir__, "auth0/types/update_action_response_content")
+    autoload :UpdateAculResponseContent, ::File.join(__dir__, "auth0/types/update_acul_response_content")
+    autoload :UpdateAnonymousSessions, ::File.join(__dir__, "auth0/types/update_anonymous_sessions")
+    autoload :UpdateAttackProtectionCaptchaResponseContent, ::File.join(__dir__, "auth0/types/update_attack_protection_captcha_response_content")
+    autoload :UpdateBotDetectionSettingsResponseContent, ::File.join(__dir__, "auth0/types/update_bot_detection_settings_response_content")
+    autoload :UpdateBrandingPageBackground, ::File.join(__dir__, "auth0/types/update_branding_page_background")
+    autoload :UpdateBrandingColors, ::File.join(__dir__, "auth0/types/update_branding_colors")
+    autoload :UpdateBrandingFont, ::File.join(__dir__, "auth0/types/update_branding_font")
+    autoload :UpdateBrandingPhoneProviderResponseContent, ::File.join(__dir__, "auth0/types/update_branding_phone_provider_response_content")
+    autoload :UpdateBrandingResponseContent, ::File.join(__dir__, "auth0/types/update_branding_response_content")
+    autoload :UpdateBrandingThemeResponseContent, ::File.join(__dir__, "auth0/types/update_branding_theme_response_content")
+    autoload :UpdateBreachedPasswordDetectionSettingsResponseContent, ::File.join(__dir__, "auth0/types/update_breached_password_detection_settings_response_content")
+    autoload :UpdateBruteForceSettingsResponseContent, ::File.join(__dir__, "auth0/types/update_brute_force_settings_response_content")
+    autoload :UpdateClientGrantResponseContent, ::File.join(__dir__, "auth0/types/update_client_grant_response_content")
+    autoload :UpdateClientResponseContent, ::File.join(__dir__, "auth0/types/update_client_response_content")
+    autoload :UpdateConnectionOptions, ::File.join(__dir__, "auth0/types/update_connection_options")
+    autoload :UpdateConnectionProfileResponseContent, ::File.join(__dir__, "auth0/types/update_connection_profile_response_content")
+    autoload :UpdateConnectionRequestContentAd, ::File.join(__dir__, "auth0/types/update_connection_request_content_ad")
+    autoload :UpdateConnectionRequestContentAdfs, ::File.join(__dir__, "auth0/types/update_connection_request_content_adfs")
+    autoload :UpdateConnectionRequestContentAmazon, ::File.join(__dir__, "auth0/types/update_connection_request_content_amazon")
+    autoload :UpdateConnectionRequestContentApple, ::File.join(__dir__, "auth0/types/update_connection_request_content_apple")
+    autoload :UpdateConnectionRequestContentAuth0, ::File.join(__dir__, "auth0/types/update_connection_request_content_auth0")
+    autoload :UpdateConnectionRequestContentAuth0Oidc, ::File.join(__dir__, "auth0/types/update_connection_request_content_auth0oidc")
+    autoload :UpdateConnectionRequestContentAzureAd, ::File.join(__dir__, "auth0/types/update_connection_request_content_azure_ad")
+    autoload :UpdateConnectionRequestContentBaidu, ::File.join(__dir__, "auth0/types/update_connection_request_content_baidu")
+    autoload :UpdateConnectionRequestContentBitbucket, ::File.join(__dir__, "auth0/types/update_connection_request_content_bitbucket")
+    autoload :UpdateConnectionRequestContentBitly, ::File.join(__dir__, "auth0/types/update_connection_request_content_bitly")
+    autoload :UpdateConnectionRequestContentBox, ::File.join(__dir__, "auth0/types/update_connection_request_content_box")
+    autoload :UpdateConnectionRequestContentCustom, ::File.join(__dir__, "auth0/types/update_connection_request_content_custom")
+    autoload :UpdateConnectionRequestContentDaccount, ::File.join(__dir__, "auth0/types/update_connection_request_content_daccount")
+    autoload :UpdateConnectionRequestContentDropbox, ::File.join(__dir__, "auth0/types/update_connection_request_content_dropbox")
+    autoload :UpdateConnectionRequestContentDwolla, ::File.join(__dir__, "auth0/types/update_connection_request_content_dwolla")
+    autoload :UpdateConnectionRequestContentEmail, ::File.join(__dir__, "auth0/types/update_connection_request_content_email")
+    autoload :UpdateConnectionRequestContentEvernote, ::File.join(__dir__, "auth0/types/update_connection_request_content_evernote")
+    autoload :UpdateConnectionRequestContentEvernoteSandbox, ::File.join(__dir__, "auth0/types/update_connection_request_content_evernote_sandbox")
+    autoload :UpdateConnectionRequestContentExact, ::File.join(__dir__, "auth0/types/update_connection_request_content_exact")
+    autoload :UpdateConnectionRequestContentFacebook, ::File.join(__dir__, "auth0/types/update_connection_request_content_facebook")
+    autoload :UpdateConnectionRequestContentFitbit, ::File.join(__dir__, "auth0/types/update_connection_request_content_fitbit")
+    autoload :UpdateConnectionRequestContentGitHub, ::File.join(__dir__, "auth0/types/update_connection_request_content_git_hub")
+    autoload :UpdateConnectionRequestContentGoogleApps, ::File.join(__dir__, "auth0/types/update_connection_request_content_google_apps")
+    autoload :UpdateConnectionRequestContentGoogleOAuth2, ::File.join(__dir__, "auth0/types/update_connection_request_content_google_o_auth2")
+    autoload :UpdateConnectionRequestContentIP, ::File.join(__dir__, "auth0/types/update_connection_request_content_ip")
+    autoload :UpdateConnectionRequestContentInstagram, ::File.join(__dir__, "auth0/types/update_connection_request_content_instagram")
+    autoload :UpdateConnectionRequestContentLine, ::File.join(__dir__, "auth0/types/update_connection_request_content_line")
+    autoload :UpdateConnectionRequestContentLinkedin, ::File.join(__dir__, "auth0/types/update_connection_request_content_linkedin")
+    autoload :UpdateConnectionRequestContentOAuth1, ::File.join(__dir__, "auth0/types/update_connection_request_content_o_auth1")
+    autoload :UpdateConnectionRequestContentOAuth2, ::File.join(__dir__, "auth0/types/update_connection_request_content_o_auth2")
+    autoload :UpdateConnectionRequestContentOidc, ::File.join(__dir__, "auth0/types/update_connection_request_content_oidc")
+    autoload :UpdateConnectionRequestContentOffice365, ::File.join(__dir__, "auth0/types/update_connection_request_content_office365")
+    autoload :UpdateConnectionRequestContentOkta, ::File.join(__dir__, "auth0/types/update_connection_request_content_okta")
+    autoload :UpdateConnectionRequestContentPaypal, ::File.join(__dir__, "auth0/types/update_connection_request_content_paypal")
+    autoload :UpdateConnectionRequestContentPaypalSandbox, ::File.join(__dir__, "auth0/types/update_connection_request_content_paypal_sandbox")
+    autoload :UpdateConnectionRequestContentPingFederate, ::File.join(__dir__, "auth0/types/update_connection_request_content_ping_federate")
+    autoload :UpdateConnectionRequestContentPlanningCenter, ::File.join(__dir__, "auth0/types/update_connection_request_content_planning_center")
+    autoload :UpdateConnectionRequestContentSAML, ::File.join(__dir__, "auth0/types/update_connection_request_content_saml")
+    autoload :UpdateConnectionRequestContentSms, ::File.join(__dir__, "auth0/types/update_connection_request_content_sms")
+    autoload :UpdateConnectionRequestContentSalesforce, ::File.join(__dir__, "auth0/types/update_connection_request_content_salesforce")
+    autoload :UpdateConnectionRequestContentSalesforceCommunity, ::File.join(__dir__, "auth0/types/update_connection_request_content_salesforce_community")
+    autoload :UpdateConnectionRequestContentSalesforceSandbox, ::File.join(__dir__, "auth0/types/update_connection_request_content_salesforce_sandbox")
+    autoload :UpdateConnectionRequestContentSharepoint, ::File.join(__dir__, "auth0/types/update_connection_request_content_sharepoint")
+    autoload :UpdateConnectionRequestContentShop, ::File.join(__dir__, "auth0/types/update_connection_request_content_shop")
+    autoload :UpdateConnectionRequestContentShopify, ::File.join(__dir__, "auth0/types/update_connection_request_content_shopify")
+    autoload :UpdateConnectionRequestContentSoundcloud, ::File.join(__dir__, "auth0/types/update_connection_request_content_soundcloud")
+    autoload :UpdateConnectionRequestContentThirtySevenSignals, ::File.join(__dir__, "auth0/types/update_connection_request_content_thirty_seven_signals")
+    autoload :UpdateConnectionRequestContentTwitter, ::File.join(__dir__, "auth0/types/update_connection_request_content_twitter")
+    autoload :UpdateConnectionRequestContentUntappd, ::File.join(__dir__, "auth0/types/update_connection_request_content_untappd")
+    autoload :UpdateConnectionRequestContentVkontakte, ::File.join(__dir__, "auth0/types/update_connection_request_content_vkontakte")
+    autoload :UpdateConnectionRequestContentWeibo, ::File.join(__dir__, "auth0/types/update_connection_request_content_weibo")
+    autoload :UpdateConnectionRequestContentWindowsLive, ::File.join(__dir__, "auth0/types/update_connection_request_content_windows_live")
+    autoload :UpdateConnectionRequestContentWordpress, ::File.join(__dir__, "auth0/types/update_connection_request_content_wordpress")
+    autoload :UpdateConnectionRequestContentYahoo, ::File.join(__dir__, "auth0/types/update_connection_request_content_yahoo")
+    autoload :UpdateConnectionRequestContentYandex, ::File.join(__dir__, "auth0/types/update_connection_request_content_yandex")
+    autoload :UpdateConnectionResponseContent, ::File.join(__dir__, "auth0/types/update_connection_response_content")
+    autoload :UpdateCrossAppAccessResourceApp, ::File.join(__dir__, "auth0/types/update_cross_app_access_resource_app")
+    autoload :UpdateCustomDomainResponseContent, ::File.join(__dir__, "auth0/types/update_custom_domain_response_content")
+    autoload :UpdateDefaultCanonicalDomainResponseContent, ::File.join(__dir__, "auth0/types/update_default_canonical_domain_response_content")
+    autoload :UpdateDefaultCustomDomainResponseContent, ::File.join(__dir__, "auth0/types/update_default_custom_domain_response_content")
+    autoload :UpdateDefaultDomainResponseContent, ::File.join(__dir__, "auth0/types/update_default_domain_response_content")
+    autoload :UpdateDirectoryProvisioningRequestContent, ::File.join(__dir__, "auth0/types/update_directory_provisioning_request_content")
+    autoload :UpdateDirectoryProvisioningResponseContent, ::File.join(__dir__, "auth0/types/update_directory_provisioning_response_content")
+    autoload :UpdateEmailProviderResponseContent, ::File.join(__dir__, "auth0/types/update_email_provider_response_content")
+    autoload :UpdateEmailTemplateResponseContent, ::File.join(__dir__, "auth0/types/update_email_template_response_content")
+    autoload :UpdateEnabledClientConnectionsRequestContentItem, ::File.join(__dir__, "auth0/types/update_enabled_client_connections_request_content_item")
+    autoload :UpdateEnabledClientConnectionsRequestContent, ::File.join(__dir__, "auth0/types/update_enabled_client_connections_request_content")
+    autoload :UpdateEventStreamResponseContent, ::File.join(__dir__, "auth0/types/update_event_stream_response_content")
+    autoload :UpdateExperimentResponseContent, ::File.join(__dir__, "auth0/types/update_experiment_response_content")
+    autoload :UpdateFeatureFlagParameters, ::File.join(__dir__, "auth0/types/update_feature_flag_parameters")
+    autoload :UpdateFeatureFlagResponseContent, ::File.join(__dir__, "auth0/types/update_feature_flag_response_content")
+    autoload :UpdateFlowResponseContent, ::File.join(__dir__, "auth0/types/update_flow_response_content")
+    autoload :UpdateFlowsVaultConnectionResponseContent, ::File.join(__dir__, "auth0/types/update_flows_vault_connection_response_content")
+    autoload :UpdateFlowsVaultConnectionSetup, ::File.join(__dir__, "auth0/types/update_flows_vault_connection_setup")
+    autoload :UpdateFormResponseContent, ::File.join(__dir__, "auth0/types/update_form_response_content")
+    autoload :UpdateGuardianFactorDuoSettingsResponseContent, ::File.join(__dir__, "auth0/types/update_guardian_factor_duo_settings_response_content")
+    autoload :UpdateGuardianFactorsProviderPushNotificationApnsResponseContent, ::File.join(__dir__, "auth0/types/update_guardian_factors_provider_push_notification_apns_response_content")
+    autoload :UpdateGuardianFactorsProviderPushNotificationFcmResponseContent, ::File.join(__dir__, "auth0/types/update_guardian_factors_provider_push_notification_fcm_response_content")
+    autoload :UpdateGuardianFactorsProviderPushNotificationFcmv1ResponseContent, ::File.join(__dir__, "auth0/types/update_guardian_factors_provider_push_notification_fcmv1response_content")
+    autoload :UpdateGuardianFactorsProviderPushNotificationSnsResponseContent, ::File.join(__dir__, "auth0/types/update_guardian_factors_provider_push_notification_sns_response_content")
+    autoload :UpdateHookResponseContent, ::File.join(__dir__, "auth0/types/update_hook_response_content")
+    autoload :UpdateHookSecretRequestContent, ::File.join(__dir__, "auth0/types/update_hook_secret_request_content")
+    autoload :UpdateIdentityAssertionAuthorizationGrant, ::File.join(__dir__, "auth0/types/update_identity_assertion_authorization_grant")
+    autoload :UpdateLogStreamResponseContent, ::File.join(__dir__, "auth0/types/update_log_stream_response_content")
+    autoload :UpdateNetworkACLResponseContent, ::File.join(__dir__, "auth0/types/update_network_acl_response_content")
+    autoload :UpdateOrganizationAllConnectionResponseContent, ::File.join(__dir__, "auth0/types/update_organization_all_connection_response_content")
+    autoload :UpdateOrganizationClientResponseContent, ::File.join(__dir__, "auth0/types/update_organization_client_response_content")
+    autoload :UpdateOrganizationConnectionResponseContent, ::File.join(__dir__, "auth0/types/update_organization_connection_response_content")
+    autoload :UpdateOrganizationDiscoveryDomainResponseContent, ::File.join(__dir__, "auth0/types/update_organization_discovery_domain_response_content")
+    autoload :UpdateOrganizationResponseContent, ::File.join(__dir__, "auth0/types/update_organization_response_content")
+    autoload :UpdatePhoneTemplateResponseContent, ::File.join(__dir__, "auth0/types/update_phone_template_response_content")
+    autoload :UpdateRateLimitPolicyResponseContent, ::File.join(__dir__, "auth0/types/update_rate_limit_policy_response_content")
+    autoload :UpdateRefreshTokenResponseContent, ::File.join(__dir__, "auth0/types/update_refresh_token_response_content")
+    autoload :UpdateResourceServerResponseContent, ::File.join(__dir__, "auth0/types/update_resource_server_response_content")
+    autoload :UpdateRiskAssessmentsSettingsNewDeviceResponseContent, ::File.join(__dir__, "auth0/types/update_risk_assessments_settings_new_device_response_content")
+    autoload :UpdateRiskAssessmentsSettingsResponseContent, ::File.join(__dir__, "auth0/types/update_risk_assessments_settings_response_content")
+    autoload :UpdateRoleResponseContent, ::File.join(__dir__, "auth0/types/update_role_response_content")
+    autoload :UpdateRuleResponseContent, ::File.join(__dir__, "auth0/types/update_rule_response_content")
+    autoload :UpdateSCIMConfigurationResponseContent, ::File.join(__dir__, "auth0/types/update_scim_configuration_response_content")
+    autoload :UpdateSegmentResponseContent, ::File.join(__dir__, "auth0/types/update_segment_response_content")
+    autoload :UpdateSelfServiceProfileResponseContent, ::File.join(__dir__, "auth0/types/update_self_service_profile_response_content")
+    autoload :UpdateSessionResponseContent, ::File.join(__dir__, "auth0/types/update_session_response_content")
+    autoload :UpdateSettingsResponseContent, ::File.join(__dir__, "auth0/types/update_settings_response_content")
+    autoload :UpdateSuspiciousIPThrottlingSettingsResponseContent, ::File.join(__dir__, "auth0/types/update_suspicious_ip_throttling_settings_response_content")
+    autoload :UpdateTenantSettingsResponseContent, ::File.join(__dir__, "auth0/types/update_tenant_settings_response_content")
+    autoload :UpdateTokenQuota, ::File.join(__dir__, "auth0/types/update_token_quota")
+    autoload :UpdateUniversalLoginTemplateRequestContentTemplate, ::File.join(__dir__, "auth0/types/update_universal_login_template_request_content_template")
+    autoload :UpdateUniversalLoginTemplateRequestContent, ::File.join(__dir__, "auth0/types/update_universal_login_template_request_content")
+    autoload :UpdateUserAttributeProfileResponseContent, ::File.join(__dir__, "auth0/types/update_user_attribute_profile_response_content")
+    autoload :UpdateUserAuthenticationMethodResponseContent, ::File.join(__dir__, "auth0/types/update_user_authentication_method_response_content")
+    autoload :UpdateUserResponseContent, ::File.join(__dir__, "auth0/types/update_user_response_content")
+    autoload :UpdateVariationOverridesMap, ::File.join(__dir__, "auth0/types/update_variation_overrides_map")
+    autoload :UpdateVariationResponseContent, ::File.join(__dir__, "auth0/types/update_variation_response_content")
+    autoload :UpdateVerifiableCredentialTemplateResponseContent, ::File.join(__dir__, "auth0/types/update_verifiable_credential_template_response_content")
+    autoload :UserAttributeProfilePatchUserID, ::File.join(__dir__, "auth0/types/user_attribute_profile_patch_user_id")
+    autoload :UserEnrollmentAuthMethodEnum, ::File.join(__dir__, "auth0/types/user_enrollment_auth_method_enum")
+    autoload :UserEnrollmentStatusEnum, ::File.join(__dir__, "auth0/types/user_enrollment_status_enum")
+    autoload :UserIdentity, ::File.join(__dir__, "auth0/types/user_identity")
+    autoload :UserListLogOffsetPaginatedResponseContent, ::File.join(__dir__, "auth0/types/user_list_log_offset_paginated_response_content")
+    autoload :UserMultifactorProviderEnum, ::File.join(__dir__, "auth0/types/user_multifactor_provider_enum")
+    autoload :UsersEnrollment, ::File.join(__dir__, "auth0/types/users_enrollment")
+    autoload :ValidateExperimentResponseContent, ::File.join(__dir__, "auth0/types/validate_experiment_response_content")
+    autoload :VerifyCustomDomainResponseContent, ::File.join(__dir__, "auth0/types/verify_custom_domain_response_content")
+    autoload :VerifyEmailTicketResponseContent, ::File.join(__dir__, "auth0/types/verify_email_ticket_response_content")
+  end
+
+  module EventStreams
+    module Types
+      autoload :EventStreamsCreateRequest, ::File.join(__dir__, "auth0/event_streams/types/event_streams_create_request")
+    end
+  end
+
+  module Jobs
+    module Errors
+      module Types
+        autoload :ErrorsGetResponse, ::File.join(__dir__, "auth0/jobs/errors/types/errors_get_response")
+      end
+    end
+  end
+end

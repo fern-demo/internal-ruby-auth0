@@ -8,9 +8,9 @@ module Auth0
           class GetActionModuleVersionsRequestParameters < Internal::Types::Model
             field :id, -> { String }, optional: false, nullable: false
 
-            field :page, -> { Integer }, optional: true, nullable: false
+            field :page, -> { Integer }, optional: true, nullable: true
 
-            field :per_page, -> { Integer }, optional: true, nullable: false
+            field :per_page, -> { Integer }, optional: true, nullable: true
           end
         end
       end

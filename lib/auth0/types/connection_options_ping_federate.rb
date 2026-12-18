@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Options for the 'pingfederate' connection
@@ -34,7 +36,9 @@ module Auth0
 
       field :thumbprints, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
-      field :upstream_params, -> { Internal::Types::Hash[String, Auth0::Types::ConnectionUpstreamAdditionalProperties] }, optional: true, nullable: false
+      field :thumbprints_sha384, -> { Internal::Types::Array[String] }, optional: true, nullable: false
+
+      field :upstream_params, -> { Internal::Types::Hash[String, Auth0::Types::ConnectionUpstreamAdditionalProperties] }, optional: true, nullable: true
 
       field :non_persistent_attrs, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 

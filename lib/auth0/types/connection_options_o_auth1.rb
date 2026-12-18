@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Options for the 'oauth1' connection
@@ -18,7 +20,7 @@ module Auth0
 
       field :signature_method, -> { Auth0::Types::ConnectionSignatureMethodOAuth1 }, optional: true, nullable: false, api_name: "signatureMethod"
 
-      field :upstream_params, -> { Internal::Types::Hash[String, Auth0::Types::ConnectionUpstreamAdditionalProperties] }, optional: true, nullable: false
+      field :upstream_params, -> { Internal::Types::Hash[String, Auth0::Types::ConnectionUpstreamAdditionalProperties] }, optional: true, nullable: true
 
       field :user_authorization_url, -> { String }, optional: true, nullable: false, api_name: "userAuthorizationURL"
     end

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Tenant group with updated_at timestamp

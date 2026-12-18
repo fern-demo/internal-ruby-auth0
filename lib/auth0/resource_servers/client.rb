@@ -12,6 +12,13 @@ module Auth0
 
       # Retrieve details of all APIs associated with your tenant.
       #
+      # Returns a `Auth0::Internal::OffsetItemIterator` that yields each `Auth0::Types::ResourceServer` in the
+      # `resource_servers` field of every page, requesting pages as they are needed. Call `pages` on it to get each page
+      # as a `Auth0::Types::ListResourceServerOffsetPaginatedResponseContent`, including its other fields.
+      #
+      # No request is sent by this call. The first page is requested when you start iterating (or call
+      # `load_first_page`), so an API error is raised by the loop (or by `load_first_page`), not by this call.
+      #
       # @param request_options [Hash]
       # @param params [Hash]
       # @option request_options [String] :base_url
@@ -25,7 +32,7 @@ module Auth0
       # @option params [Boolean, nil] :include_totals
       # @option params [Boolean, nil] :include_fields
       #
-      # @return [Auth0::Types::ListResourceServerOffsetPaginatedResponseContent]
+      # @return [Auth0::Internal::OffsetItemIterator]
       def list(request_options: {}, **params)
         params = Auth0::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -56,11 +63,11 @@ module Auth0
           end
           code = response.code.to_i
           if code.between?(200, 299)
-            parsed_response = Auth0::Types::ListResourceServerOffsetPaginatedResponseContent.load(response.body)
+            parsed_response = (response.body.to_s.empty? ? nil : Auth0::Types::ListResourceServerOffsetPaginatedResponseContent.load(response.body))
             [parsed_response, response]
           else
             error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-            raise error_class.new(response.body, code: code)
+            raise error_class.new(response.body, code: code, headers: response.to_hash)
           end
         end
       end
@@ -93,10 +100,80 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::CreateResourceServerResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::CreateResourceServerResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
+        end
+      end
+
+      # Search resource servers using SCIM or Lucene filter syntax with low-latency, eventually consistent results. Use
+      # the parser parameter to specify "scim" or "lucene" syntax (default: "lucene"). This endpoint provides an
+      # alternative to the standard GET /resource-servers endpoint with better performance for complex queries.
+      # Results may not reflect recent updates immediately.
+      #
+      # The `signing_secret` field is not supported by this endpoint.
+      #
+      # Returns a `Auth0::Internal::CursorItemIterator` that yields each `Auth0::Types::ResourceServerSearchResponse` in
+      # the `resource_servers` field of every page, requesting pages as they are needed. Call `pages` on it to get each
+      # page as a `Auth0::Types::SearchResourceServersResponseContent`, including its other fields.
+      #
+      # No request is sent by this call. The first page is requested when you start iterating (or call
+      # `load_first_page`), so an API error is raised by the loop (or by `load_first_page`), not by this call.
+      #
+      # @param request_options [Hash]
+      # @param params [Hash]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String, nil] :q
+      # @option params [Auth0::Types::SearchParserEnum, nil] :parser
+      # @option params [String, nil] :fields
+      # @option params [Boolean, nil] :include_fields
+      # @option params [Integer, nil] :take
+      # @option params [String, nil] :from
+      # @option params [Auth0::Types::ResourceServerSortFieldEnum, nil] :sort
+      #
+      # @return [Auth0::Internal::CursorItemIterator]
+      def search(request_options: {}, **params)
+        params = Auth0::Internal::Types::Utils.normalize_keys(params)
+        query_params = {}
+        query_params["q"] = params[:q] if params.key?(:q)
+        query_params["parser"] = params[:parser] if params.key?(:parser)
+        query_params["fields"] = params[:fields] if params.key?(:fields)
+        query_params["include_fields"] = params[:include_fields] if params.key?(:include_fields)
+        query_params["take"] = params.fetch(:take, 50)
+        query_params["from"] = params[:from] if params.key?(:from)
+        query_params["sort"] = params[:sort] if params.key?(:sort)
+
+        Auth0::Internal::CursorItemIterator.new(
+          cursor_field: :next_,
+          item_field: :resource_servers,
+          initial_cursor: query_params["from"]
+        ) do |next_cursor|
+          query_params["from"] = next_cursor
+          request = Auth0::Internal::JSON::Request.new(
+            base_url: request_options[:base_url],
+            method: "GET",
+            path: "resource-servers/search",
+            query: query_params,
+            request_options: request_options
+          )
+          begin
+            response = @client.send(request)
+          rescue Net::HTTPRequestTimeout
+            raise Auth0::Errors::TimeoutError
+          end
+          code = response.code.to_i
+          if code.between?(200, 299)
+            parsed_response = (response.body.to_s.empty? ? nil : Auth0::Types::SearchResourceServersResponseContent.load(response.body))
+            [parsed_response, response]
+          else
+            error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
+            raise error_class.new(response.body, code: code, headers: response.to_hash)
+          end
         end
       end
 
@@ -132,10 +209,10 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::GetResourceServerResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::GetResourceServerResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
 
@@ -169,7 +246,7 @@ module Auth0
         return if code.between?(200, 299)
 
         error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-        raise error_class.new(response.body, code: code)
+        raise error_class.new(response.body, code: code, headers: response.to_hash)
       end
 
       # Change an existing API setting by resource server ID. For more information, read <a
@@ -205,10 +282,10 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::UpdateResourceServerResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::UpdateResourceServerResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
     end

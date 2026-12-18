@@ -38,10 +38,10 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::VerifyEmailTicketResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::VerifyEmailTicketResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
 
@@ -76,10 +76,10 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::ChangePasswordTicketResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::ChangePasswordTicketResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
     end

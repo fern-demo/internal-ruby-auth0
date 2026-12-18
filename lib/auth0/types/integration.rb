@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Integration defines a self contained functioning unit which partners

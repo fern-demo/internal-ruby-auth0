@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Options for the 'windowslive' connection
@@ -18,7 +20,7 @@ module Auth0
 
       field :strategy_version, -> { Integer }, optional: true, nullable: false
 
-      field :upstream_params, -> { Internal::Types::Hash[String, Auth0::Types::ConnectionUpstreamAdditionalProperties] }, optional: true, nullable: false
+      field :upstream_params, -> { Internal::Types::Hash[String, Auth0::Types::ConnectionUpstreamAdditionalProperties] }, optional: true, nullable: true
 
       field :applications, -> { Internal::Types::Boolean }, optional: true, nullable: false
 

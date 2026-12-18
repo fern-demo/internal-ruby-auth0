@@ -42,10 +42,10 @@ module Auth0
             end
             code = response.code.to_i
             if code.between?(200, 299)
-              Auth0::Types::GetGuardianFactorsProviderSmsTwilioResponseContent.load(response.body)
+              (response.body.to_s.empty? ? nil : Auth0::Types::GetGuardianFactorsProviderSmsTwilioResponseContent.load(response.body))
             else
               error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-              raise error_class.new(response.body, code: code)
+              raise error_class.new(response.body, code: code, headers: response.to_hash)
             end
           end
 
@@ -80,10 +80,10 @@ module Auth0
             end
             code = response.code.to_i
             if code.between?(200, 299)
-              Auth0::Types::SetGuardianFactorsProviderSmsTwilioResponseContent.load(response.body)
+              (response.body.to_s.empty? ? nil : Auth0::Types::SetGuardianFactorsProviderSmsTwilioResponseContent.load(response.body))
             else
               error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-              raise error_class.new(response.body, code: code)
+              raise error_class.new(response.body, code: code, headers: response.to_hash)
             end
           end
 
@@ -117,10 +117,10 @@ module Auth0
             end
             code = response.code.to_i
             if code.between?(200, 299)
-              Auth0::Types::GetGuardianFactorsProviderSmsResponseContent.load(response.body)
+              (response.body.to_s.empty? ? nil : Auth0::Types::GetGuardianFactorsProviderSmsResponseContent.load(response.body))
             else
               error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-              raise error_class.new(response.body, code: code)
+              raise error_class.new(response.body, code: code, headers: response.to_hash)
             end
           end
 
@@ -156,10 +156,10 @@ module Auth0
             end
             code = response.code.to_i
             if code.between?(200, 299)
-              Auth0::Types::SetGuardianFactorsProviderSmsResponseContent.load(response.body)
+              (response.body.to_s.empty? ? nil : Auth0::Types::SetGuardianFactorsProviderSmsResponseContent.load(response.body))
             else
               error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-              raise error_class.new(response.body, code: code)
+              raise error_class.new(response.body, code: code, headers: response.to_hash)
             end
           end
 
@@ -192,10 +192,12 @@ module Auth0
               raise Auth0::Errors::TimeoutError
             end
             code = response.code.to_i
-            return if code.between?(200, 299)
-
-            error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-            raise error_class.new(response.body, code: code)
+            if code.between?(200, 299)
+              (response.body.to_s.empty? ? nil : Auth0::Types::GetGuardianFactorSmsTemplatesResponseContent.load(response.body))
+            else
+              error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
+              raise error_class.new(response.body, code: code, headers: response.to_hash)
+            end
           end
 
           # This endpoint has been deprecated. To complete this action, use the <a
@@ -229,10 +231,10 @@ module Auth0
             end
             code = response.code.to_i
             if code.between?(200, 299)
-              Auth0::Types::SetGuardianFactorSmsTemplatesResponseContent.load(response.body)
+              (response.body.to_s.empty? ? nil : Auth0::Types::SetGuardianFactorSmsTemplatesResponseContent.load(response.body))
             else
               error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-              raise error_class.new(response.body, code: code)
+              raise error_class.new(response.body, code: code, headers: response.to_hash)
             end
           end
         end

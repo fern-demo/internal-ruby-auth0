@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Metadata about the associated client.
@@ -8,7 +10,7 @@ module Auth0
 
       field :app_type, -> { String }, optional: true, nullable: false
 
-      field :logo_uri, -> { String }, optional: true, nullable: false
+      field :logo_uri, -> { String }, optional: true, nullable: true
 
       field :is_first_party, -> { Internal::Types::Boolean }, optional: true, nullable: false
 

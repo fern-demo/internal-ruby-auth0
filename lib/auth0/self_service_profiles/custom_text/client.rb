@@ -41,10 +41,10 @@ module Auth0
           end
           code = response.code.to_i
           if code.between?(200, 299)
-            Auth0::Types::ListSelfServiceProfileCustomTextResponseContent.load(response.body)
+            (response.body.to_s.empty? ? nil : Auth0::Types::ListSelfServiceProfileCustomTextResponseContent.load(response.body))
           else
             error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-            raise error_class.new(response.body, code: code)
+            raise error_class.new(response.body, code: code, headers: response.to_hash)
           end
         end
 
@@ -65,11 +65,14 @@ module Auth0
         # @return [Hash[String, String]]
         def set(request_options: {}, **params)
           params = Auth0::Internal::Types::Utils.normalize_keys(params)
+          keyword_body = params.except(*%i[id language page])
+          body_value = params.key?(:request) || keyword_body.empty? ? params[:request] : keyword_body
+
           request = Auth0::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: "PUT",
             path: "self-service-profiles/#{URI.encode_uri_component(params[:id].to_s)}/custom-text/#{URI.encode_uri_component(params[:language].to_s)}/#{URI.encode_uri_component(params[:page].to_s)}",
-            body: params,
+            body: body_value,
             request_options: request_options
           )
           begin
@@ -79,10 +82,10 @@ module Auth0
           end
           code = response.code.to_i
           if code.between?(200, 299)
-            Auth0::Types::SetSelfServiceProfileCustomTextResponseContent.load(response.body)
+            (response.body.to_s.empty? ? nil : Auth0::Types::SetSelfServiceProfileCustomTextResponseContent.load(response.body))
           else
             error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-            raise error_class.new(response.body, code: code)
+            raise error_class.new(response.body, code: code, headers: response.to_hash)
           end
         end
       end

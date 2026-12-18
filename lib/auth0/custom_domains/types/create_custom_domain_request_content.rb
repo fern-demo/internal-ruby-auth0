@@ -12,7 +12,7 @@ module Auth0
 
         field :tls_policy, -> { Auth0::Types::CustomDomainTLSPolicyEnum }, optional: true, nullable: false
 
-        field :custom_client_ip_header, -> { Auth0::Types::CustomDomainCustomClientIPHeaderEnum }, optional: true, nullable: false
+        field :custom_client_ip_header, -> { Auth0::Types::CustomDomainCustomClientIPHeaderEnum }, optional: true, nullable: true
 
         field :domain_metadata, -> { Internal::Types::Hash[String, String] }, optional: true, nullable: false
 

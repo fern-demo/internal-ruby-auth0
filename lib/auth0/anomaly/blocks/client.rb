@@ -42,7 +42,7 @@ module Auth0
           return if code.between?(200, 299)
 
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
 
         # Remove a block imposed by <a
@@ -76,7 +76,7 @@ module Auth0
           return if code.between?(200, 299)
 
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
     end

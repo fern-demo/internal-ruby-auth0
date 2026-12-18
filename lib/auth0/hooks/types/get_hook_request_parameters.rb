@@ -6,7 +6,7 @@ module Auth0
       class GetHookRequestParameters < Internal::Types::Model
         field :id, -> { String }, optional: false, nullable: false
 
-        field :fields, -> { String }, optional: true, nullable: false
+        field :fields, -> { String }, optional: true, nullable: true
       end
     end
   end

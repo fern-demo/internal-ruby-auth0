@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # This must be provided to verify primary social, enterprise and passwordless email identities. Also, is needed to

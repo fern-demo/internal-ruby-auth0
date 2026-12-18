@@ -7,9 +7,9 @@ module Auth0
         class ListActionVersionsRequestParameters < Internal::Types::Model
           field :action_id, -> { String }, optional: false, nullable: false, api_name: "actionId"
 
-          field :page, -> { Integer }, optional: true, nullable: false
+          field :page, -> { Integer }, optional: true, nullable: true
 
-          field :per_page, -> { Integer }, optional: true, nullable: false
+          field :per_page, -> { Integer }, optional: true, nullable: true
         end
       end
     end

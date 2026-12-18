@@ -20,7 +20,7 @@ module Auth0
 
         field :oidc_backchannel_logout, -> { Auth0::Types::ClientOidcBackchannelLogoutSettings }, optional: true, nullable: false
 
-        field :session_transfer, -> { Auth0::Types::ClientSessionTransferConfiguration }, optional: true, nullable: false
+        field :session_transfer, -> { Auth0::Types::ClientSessionTransferConfiguration }, optional: true, nullable: true
 
         field :allowed_origins, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
@@ -36,19 +36,19 @@ module Auth0
 
         field :jwt_configuration, -> { Auth0::Types::ClientJwtConfiguration }, optional: true, nullable: false
 
-        field :encryption_key, -> { Auth0::Types::ClientEncryptionKey }, optional: true, nullable: false
+        field :encryption_key, -> { Auth0::Types::ClientEncryptionKey }, optional: true, nullable: true
 
         field :sso, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
         field :cross_origin_authentication, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
-        field :cross_origin_loc, -> { String }, optional: true, nullable: false
+        field :cross_origin_loc, -> { String }, optional: true, nullable: true
 
         field :sso_disabled, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
         field :custom_login_page_on, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
-        field :token_endpoint_auth_method, -> { Auth0::Types::ClientTokenEndpointAuthMethodOrNullEnum }, optional: true, nullable: false
+        field :token_endpoint_auth_method, -> { Auth0::Types::ClientTokenEndpointAuthMethodOrNullEnum }, optional: true, nullable: true
 
         field :is_token_endpoint_ip_header_trusted, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
@@ -62,9 +62,13 @@ module Auth0
 
         field :custom_login_page_preview, -> { String }, optional: true, nullable: false
 
-        field :token_quota, -> { Auth0::Types::UpdateTokenQuota }, optional: true, nullable: false
+        field :token_quota, -> { Auth0::Types::UpdateTokenQuota }, optional: true, nullable: true
 
-        field :identity_assertion_authorization_grant, -> { Auth0::Types::UpdateIdentityAssertionAuthorizationGrant }, optional: true, nullable: false
+        field :identity_assertion_authorization_grant, -> { Auth0::Types::UpdateIdentityAssertionAuthorizationGrant }, optional: true, nullable: true
+
+        field :anonymous_sessions, -> { Auth0::Types::UpdateAnonymousSessions }, optional: true, nullable: true
+
+        field :enforce_anon_session_transfer_network_binding, -> { Auth0::Types::ClientAnonymousSessionTransferNetworkBindingEnum }, optional: true, nullable: false
 
         field :form_template, -> { String }, optional: true, nullable: false
 
@@ -76,21 +80,21 @@ module Auth0
 
         field :initiate_login_uri, -> { String }, optional: true, nullable: false
 
-        field :native_social_login, -> { Auth0::Types::NativeSocialLoginPatch }, optional: true, nullable: false
+        field :native_social_login, -> { Auth0::Types::NativeSocialLoginPatch }, optional: true, nullable: true
 
-        field :fedcm_login, -> { Auth0::Types::FedCmLoginPatch }, optional: true, nullable: false
+        field :fedcm_login, -> { Auth0::Types::FedCmLoginPatch }, optional: true, nullable: true
 
-        field :refresh_token, -> { Auth0::Types::ClientRefreshTokenConfiguration }, optional: true, nullable: false
+        field :refresh_token, -> { Auth0::Types::ClientRefreshTokenConfiguration }, optional: true, nullable: true
 
-        field :default_organization, -> { Auth0::Types::ClientDefaultOrganization }, optional: true, nullable: false
+        field :default_organization, -> { Auth0::Types::ClientDefaultOrganization }, optional: true, nullable: true
 
-        field :organization_usage, -> { Auth0::Types::ClientOrganizationUsagePatchEnum }, optional: true, nullable: false
+        field :organization_usage, -> { Auth0::Types::ClientOrganizationUsagePatchEnum }, optional: true, nullable: true
 
-        field :organization_require_behavior, -> { Auth0::Types::ClientOrganizationRequireBehaviorPatchEnum }, optional: true, nullable: false
+        field :organization_require_behavior, -> { Auth0::Types::ClientOrganizationRequireBehaviorPatchEnum }, optional: true, nullable: true
 
-        field :organization_discovery_methods, -> { Internal::Types::Array[Auth0::Types::ClientOrganizationDiscoveryEnum] }, optional: true, nullable: false
+        field :organization_discovery_methods, -> { Internal::Types::Array[Auth0::Types::ClientOrganizationDiscoveryEnum] }, optional: true, nullable: true
 
-        field :client_authentication_methods, -> { Auth0::Types::ClientAuthenticationMethod }, optional: true, nullable: false
+        field :client_authentication_methods, -> { Auth0::Types::ClientAuthenticationMethod }, optional: true, nullable: true
 
         field :require_pushed_authorization_requests, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
@@ -100,25 +104,31 @@ module Auth0
 
         field :token_vault_privileged_access, -> { Auth0::Types::ClientTokenVaultPrivilegedAccessWithCredentialID }, optional: true, nullable: false
 
-        field :compliance_level, -> { Auth0::Types::ClientComplianceLevelEnum }, optional: true, nullable: false
+        field :compliance_level, -> { Auth0::Types::ClientComplianceLevelEnum }, optional: true, nullable: true
 
-        field :skip_non_verifiable_callback_uri_confirmation_prompt, -> { Internal::Types::Boolean }, optional: true, nullable: false
+        field :skip_non_verifiable_callback_uri_confirmation_prompt, -> { Internal::Types::Boolean }, optional: true, nullable: true
 
-        field :token_exchange, -> { Auth0::Types::ClientTokenExchangeConfigurationOrNull }, optional: true, nullable: false
+        field :token_exchange, -> { Auth0::Types::ClientTokenExchangeConfigurationOrNull }, optional: true, nullable: true
 
-        field :par_request_expiry, -> { Integer }, optional: true, nullable: false
+        field :par_request_expiry, -> { Integer }, optional: true, nullable: true
 
-        field :express_configuration, -> { Auth0::Types::ExpressConfigurationOrNull }, optional: true, nullable: false
+        field :express_configuration, -> { Auth0::Types::ExpressConfigurationOrNull }, optional: true, nullable: true
 
         field :b2b_integration_configuration, -> { Auth0::Types::B2BIntegrationConfiguration }, optional: true, nullable: false
 
-        field :my_organization_configuration, -> { Auth0::Types::ClientMyOrganizationPatchConfiguration }, optional: true, nullable: false
+        field :my_organization_configuration, -> { Auth0::Types::ClientMyOrganizationPatchConfiguration }, optional: true, nullable: true
 
-        field :async_approval_notification_channels, -> { Internal::Types::Array[Auth0::Types::AsyncApprovalNotificationsChannelsEnum] }, optional: true, nullable: false
+        field :google_account_linking, -> { Auth0::Types::GoogleAccountLinkingConfigurationOrNull }, optional: true, nullable: true
+
+        field :async_approval_notification_channels, -> { Internal::Types::Array[Auth0::Types::AsyncApprovalNotificationsChannelsEnum] }, optional: true, nullable: true
 
         field :third_party_security_mode, -> { Auth0::Types::ClientThirdPartySecurityModeEnum }, optional: true, nullable: false
 
         field :redirection_policy, -> { Auth0::Types::ClientRedirectionPolicyEnum }, optional: true, nullable: false
+
+        field :agent_id, -> { String }, optional: true, nullable: true
+
+        field :oidc_support, -> { Auth0::Types::ClientOidcSupportPatch }, optional: true, nullable: true
       end
     end
   end

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     class GetActionVersionResponseContent < Internal::Types::Model
@@ -19,7 +21,7 @@ module Auth0
 
       field :status, -> { Auth0::Types::ActionVersionBuildStatusEnum }, optional: true, nullable: false
 
-      field :number, -> { Integer }, optional: true, nullable: false
+      field :number, -> { Float }, optional: true, nullable: false
 
       field :errors, -> { Internal::Types::Array[Auth0::Types::ActionError] }, optional: true, nullable: false
 

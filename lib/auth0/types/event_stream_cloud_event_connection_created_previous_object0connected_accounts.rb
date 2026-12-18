@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Configure the purpose of a connection to be used for connected accounts and Token Vault.

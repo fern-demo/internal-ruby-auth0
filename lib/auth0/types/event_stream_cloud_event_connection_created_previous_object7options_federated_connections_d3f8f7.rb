@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Configuration for storing identity provider tokens in Auth0's Token Vault. When active, Auth0 securely stores

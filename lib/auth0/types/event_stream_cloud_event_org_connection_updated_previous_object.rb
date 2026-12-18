@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # The event content as it was prior to the change described by this event, when applicable.
@@ -17,6 +19,8 @@ module Auth0
       field :is_enabled, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
       field :organization_access_level, -> { Auth0::Types::EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationAccessLevel }, optional: true, nullable: false
+
+      field :organization_member_access_level, -> { Auth0::Types::EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel }, optional: true, nullable: false
     end
   end
 end

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Defines `private_key_jwt` client authentication method. If this property is defined, the client is enabled to use

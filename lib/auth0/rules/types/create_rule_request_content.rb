@@ -8,7 +8,7 @@ module Auth0
 
         field :script, -> { String }, optional: false, nullable: false
 
-        field :order, -> { Integer }, optional: true, nullable: false
+        field :order, -> { Float }, optional: true, nullable: false
 
         field :enabled, -> { Internal::Types::Boolean }, optional: true, nullable: false
       end

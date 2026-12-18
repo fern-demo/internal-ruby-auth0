@@ -10,28 +10,42 @@ module Auth0
         @client = client
       end
 
-      # Retrieve details of users. It is possible to:
+      # This endpoint retrieves details of users. It's best suited to interactive, best-effort search and lookups where
+      # slightly stale results are acceptable. With it, you can:
       #
-      # - Specify a search criteria for users
+      # - Specify search criteria for users
       # - Sort the users to be returned
       # - Select the fields to be returned
       # - Specify the number of users to retrieve per page and the page index
       #
+      # This endpoint is **not suited for use in critical paths**. It is eventually consistent and runs under a short
+      # (~2 second) query time limit, so results can be stale and heavy queries can return a 503.
       #
+      # - Do not use this endpoint for authentication, account linking, or logic inside login-flow Actions. Instead,
+      # [look users up directly by ID or
+      # email](https://auth0.com/docs/manage-users/user-search/get-users-by-id-or-email#management-api) to get their
+      # current state.
+      # - Do not use this endpoint to keep an external system in sync with user data. Instead, subscribe to [Event
+      # Streams](https://auth0.com/docs/customize/events/sync-data-across-systems) to receive every change as it
+      # happens.
+      # - Do not use this endpoint to enumerate or export your entire user base. Instead, run a [bulk user
+      # export](https://auth0.com/docs/manage-users/user-migration/bulk-user-exports) to retrieve the full set.
       #
-      # The `q` query parameter can be used to get users that match the specified criteria [using query string
-      # syntax.](https://auth0.com/docs/users/search/v3/query-syntax)
+      # Use the `q` query parameter to match users with [query string
+      # syntax](https://auth0.com/docs/manage-users/user-search/user-search-query-syntax). For full instructions and
+      # guidance, see [How to List and Search
+      # Users](https://auth0.com/docs/manage-users/user-search/list-and-search-users).
       #
-      # [Learn more about searching for users.](https://auth0.com/docs/users/search/v3)
+      # For efficient queries, prefer indexed top-level fields and exact matches. Certain kinds of queries can be slow
+      # and may time out, such as filtering on freeform or multi-value fields (like user-defined attributes in
+      # `app_metadata` or `user_metadata`) or using leading wildcards.
       #
-      # Read about [best practices](https://auth0.com/docs/users/search/best-practices) when working with the API
-      # endpoints for retrieving users.
+      # Returns a `Auth0::Internal::OffsetItemIterator` that yields each `Auth0::Types::UserResponseSchema` in the
+      # `users` field of every page, requesting pages as they are needed. Call `pages` on it to get each page as a
+      # `Auth0::Types::ListUsersOffsetPaginatedResponseContent`, including its other fields.
       #
-      #
-      #
-      # Auth0 limits the number of users you can return. If you exceed this threshold, please redefine your search, use
-      # the [export job](https://auth0.com/docs/api/management/v2#!/Jobs/post_users_exports), or the [User Import /
-      # Export](https://auth0.com/docs/extensions/user-import-export) extension.
+      # No request is sent by this call. The first page is requested when you start iterating (or call
+      # `load_first_page`), so an API error is raised by the loop (or by `load_first_page`), not by this call.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -51,7 +65,7 @@ module Auth0
       # @option params [Auth0::Types::SearchEngineVersionsEnum, nil] :search_engine
       # @option params [Boolean, nil] :primary_order
       #
-      # @return [Auth0::Types::ListUsersOffsetPaginatedResponseContent]
+      # @return [Auth0::Internal::OffsetItemIterator]
       def list(request_options: {}, **params)
         params = Auth0::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -87,11 +101,11 @@ module Auth0
           end
           code = response.code.to_i
           if code.between?(200, 299)
-            parsed_response = Auth0::Types::ListUsersOffsetPaginatedResponseContent.load(response.body)
+            parsed_response = (response.body.to_s.empty? ? nil : Auth0::Types::ListUsersOffsetPaginatedResponseContent.load(response.body))
             [parsed_response, response]
           else
             error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-            raise error_class.new(response.body, code: code)
+            raise error_class.new(response.body, code: code, headers: response.to_hash)
           end
         end
       end
@@ -127,10 +141,10 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::CreateUserResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::CreateUserResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
 
@@ -175,10 +189,12 @@ module Auth0
           raise Auth0::Errors::TimeoutError
         end
         code = response.code.to_i
-        return if code.between?(200, 299)
-
-        error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-        raise error_class.new(response.body, code: code)
+        if code.between?(200, 299)
+          Auth0::Internal::Types::Utils.coerce(Internal::Types::Array[Auth0::Types::UserResponseSchema], (response.body.to_s.empty? ? nil : JSON.parse(response.body, symbolize_names: true)))
+        else
+          error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
+        end
       end
 
       # Retrieve user details. A list of fields to include or exclude may also be specified. For more information, see
@@ -217,10 +233,10 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::GetUserResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::GetUserResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
 
@@ -254,7 +270,7 @@ module Auth0
         return if code.between?(200, 299)
 
         error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-        raise error_class.new(response.body, code: code)
+        raise error_class.new(response.body, code: code, headers: response.to_hash)
       end
 
       # Update a user.
@@ -385,11 +401,116 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::UpdateUserResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::UpdateUserResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
+      end
+
+      # Retrieve all consent signing keys registered for a user. Returns an empty `keys` array when the user has no keys
+      # registered.
+      #
+      # @param request_options [Hash]
+      # @param params [Hash]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      #
+      # @return [Auth0::Types::ListUserConsentSigningKeysResponseContent]
+      def list_consent_signing_keys(request_options: {}, **params)
+        params = Auth0::Internal::Types::Utils.normalize_keys(params)
+        request = Auth0::Internal::JSON::Request.new(
+          base_url: request_options[:base_url],
+          method: "GET",
+          path: "users/#{URI.encode_uri_component(params[:id].to_s)}/consent-signing-keys",
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Auth0::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Auth0::Types::ListUserConsentSigningKeysResponseContent.load(response.body))
+        else
+          error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
+        end
+      end
+
+      # Retrieve a single consent signing key for a user by its key identifier (kid). Returns 404 if the key does not
+      # exist.
+      #
+      # @param request_options [Hash]
+      # @param params [Hash]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      # @option params [String] :kid
+      #
+      # @return [Auth0::Types::ConsentSigningKey]
+      def get_consent_signing_key(request_options: {}, **params)
+        params = Auth0::Internal::Types::Utils.normalize_keys(params)
+        request = Auth0::Internal::JSON::Request.new(
+          base_url: request_options[:base_url],
+          method: "GET",
+          path: "users/#{URI.encode_uri_component(params[:id].to_s)}/consent-signing-keys/#{URI.encode_uri_component(params[:kid].to_s)}",
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Auth0::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Auth0::Types::ConsentSigningKey.load(response.body))
+        else
+          error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
+        end
+      end
+
+      # Remove a single consent signing key for a user by its key identifier (kid). The operation is idempotent and
+      # returns 204 whether or not the key existed.
+      #
+      # @param request_options [Hash]
+      # @param params [Hash]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      # @option params [String] :kid
+      #
+      # @return [untyped]
+      def delete_consent_signing_key(request_options: {}, **params)
+        params = Auth0::Internal::Types::Utils.normalize_keys(params)
+        request = Auth0::Internal::JSON::Request.new(
+          base_url: request_options[:base_url],
+          method: "DELETE",
+          path: "users/#{URI.encode_uri_component(params[:id].to_s)}/consent-signing-keys/#{URI.encode_uri_component(params[:kid].to_s)}",
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Auth0::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        return if code.between?(200, 299)
+
+        error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
+        raise error_class.new(response.body, code: code, headers: response.to_hash)
       end
 
       # Remove an existing multi-factor authentication (MFA) [recovery
@@ -422,10 +543,10 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::RegenerateUsersRecoveryCodeResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::RegenerateUsersRecoveryCodeResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
 
@@ -463,7 +584,7 @@ module Auth0
         return if code.between?(200, 299)
 
         error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-        raise error_class.new(response.body, code: code)
+        raise error_class.new(response.body, code: code, headers: response.to_hash)
       end
 
       # @return [Auth0::AuthenticationMethods::Client]

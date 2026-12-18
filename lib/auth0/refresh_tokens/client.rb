@@ -13,6 +13,13 @@ module Auth0
       # Retrieve a paginated list of refresh tokens for a specific user, with optional filtering by client ID. Results
       # are sorted by credential_id ascending.
       #
+      # Returns a `Auth0::Internal::CursorItemIterator` that yields each `Auth0::Types::RefreshTokenResponseContent` in
+      # the `refresh_tokens` field of every page, requesting pages as they are needed. Call `pages` on it to get each
+      # page as a `Auth0::Types::GetRefreshTokensPaginatedResponseContent`, including its other fields.
+      #
+      # No request is sent by this call. The first page is requested when you start iterating (or call
+      # `load_first_page`), so an API error is raised by the loop (or by `load_first_page`), not by this call.
+      #
       # @param request_options [Hash]
       # @param params [Hash]
       # @option request_options [String] :base_url
@@ -27,7 +34,7 @@ module Auth0
       # @option params [String, nil] :fields
       # @option params [Boolean, nil] :include_fields
       #
-      # @return [Auth0::Types::GetRefreshTokensPaginatedResponseContent]
+      # @return [Auth0::Internal::CursorItemIterator]
       def list(request_options: {}, **params)
         params = Auth0::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -58,11 +65,11 @@ module Auth0
           end
           code = response.code.to_i
           if code.between?(200, 299)
-            parsed_response = Auth0::Types::GetRefreshTokensPaginatedResponseContent.load(response.body)
+            parsed_response = (response.body.to_s.empty? ? nil : Auth0::Types::GetRefreshTokensPaginatedResponseContent.load(response.body))
             [parsed_response, response]
           else
             error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-            raise error_class.new(response.body, code: code)
+            raise error_class.new(response.body, code: code, headers: response.to_hash)
           end
         end
       end
@@ -96,7 +103,7 @@ module Auth0
         return if code.between?(200, 299)
 
         error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-        raise error_class.new(response.body, code: code)
+        raise error_class.new(response.body, code: code, headers: response.to_hash)
       end
 
       # Retrieve refresh token information.
@@ -126,10 +133,10 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::GetRefreshTokenResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::GetRefreshTokenResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
 
@@ -162,7 +169,7 @@ module Auth0
         return if code.between?(200, 299)
 
         error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-        raise error_class.new(response.body, code: code)
+        raise error_class.new(response.body, code: code, headers: response.to_hash)
       end
 
       # Update a refresh token by its ID.
@@ -197,10 +204,10 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::UpdateRefreshTokenResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::UpdateRefreshTokenResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
     end

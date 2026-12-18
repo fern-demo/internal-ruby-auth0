@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Additional property for session actor, can be string, boolean, or number.
@@ -10,7 +12,7 @@ module Auth0
 
       member -> { Internal::Types::Boolean }
 
-      member -> { Integer }
+      member -> { Float }
     end
   end
 end

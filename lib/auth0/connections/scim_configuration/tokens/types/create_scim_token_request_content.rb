@@ -10,7 +10,7 @@ module Auth0
 
             field :scopes, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
-            field :token_lifetime, -> { Integer }, optional: true, nullable: false
+            field :token_lifetime, -> { Integer }, optional: true, nullable: true
           end
         end
       end

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # The organization's association with the client passed in the <code>include_client_association_for</code> query

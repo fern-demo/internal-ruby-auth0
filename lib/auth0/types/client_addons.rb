@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Addons enabled for this client and their associated configurations.
@@ -62,7 +64,7 @@ module Auth0
 
       field :sso_integration, -> { Auth0::Types::ClientAddonSSOIntegration }, optional: true, nullable: false
 
-      field :oag, -> { Auth0::Types::ClientAddonOag }, optional: true, nullable: false
+      field :oag, -> { Auth0::Types::ClientAddonOag }, optional: true, nullable: true
     end
   end
 end

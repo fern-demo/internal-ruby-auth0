@@ -6,7 +6,7 @@ module Auth0
       module Providers
         module Types
           class ListBrandingPhoneProvidersRequestParameters < Internal::Types::Model
-            field :disabled, -> { Internal::Types::Boolean }, optional: true, nullable: false
+            field :disabled, -> { Internal::Types::Boolean }, optional: true, nullable: true
           end
         end
       end

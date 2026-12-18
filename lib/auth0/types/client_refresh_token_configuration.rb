@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Refresh token configuration
@@ -18,7 +20,7 @@ module Auth0
 
       field :infinite_idle_token_lifetime, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
-      field :policies, -> { Internal::Types::Array[Auth0::Types::ClientRefreshTokenPolicy] }, optional: true, nullable: false
+      field :policies, -> { Internal::Types::Array[Auth0::Types::ClientRefreshTokenPolicy] }, optional: true, nullable: true
     end
   end
 end

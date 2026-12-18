@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Dependency is an npm module. These values are used to produce an immutable artifact, which manifests as a

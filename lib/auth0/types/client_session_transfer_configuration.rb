@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Native to Web SSO Configuration
@@ -8,7 +10,7 @@ module Auth0
 
       field :enforce_cascade_revocation, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
-      field :allowed_authentication_methods, -> { Internal::Types::Array[Auth0::Types::ClientSessionTransferAllowedAuthenticationMethodsEnum] }, optional: true, nullable: false
+      field :allowed_authentication_methods, -> { Internal::Types::Array[Auth0::Types::ClientSessionTransferAllowedAuthenticationMethodsEnum] }, optional: true, nullable: true
 
       field :enforce_device_binding, -> { Auth0::Types::ClientSessionTransferDeviceBindingEnum }, optional: true, nullable: false
 
@@ -16,7 +18,7 @@ module Auth0
 
       field :enforce_online_refresh_tokens, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
-      field :delegation, -> { Auth0::Types::ClientSessionTransferDelegationConfiguration }, optional: true, nullable: false
+      field :delegation, -> { Auth0::Types::ClientSessionTransferDelegationConfiguration }, optional: true, nullable: true
     end
   end
 end

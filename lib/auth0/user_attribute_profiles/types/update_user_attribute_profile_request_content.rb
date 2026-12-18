@@ -8,7 +8,7 @@ module Auth0
 
         field :name, -> { String }, optional: true, nullable: false
 
-        field :user_id, -> { Auth0::Types::UserAttributeProfileUserID }, optional: true, nullable: false
+        field :user_id, -> { Auth0::Types::UserAttributeProfileUserID }, optional: true, nullable: true
 
         field :user_attributes, -> { Internal::Types::Hash[String, Auth0::Types::UserAttributeProfileUserAttributeAdditionalProperties] }, optional: true, nullable: false
       end

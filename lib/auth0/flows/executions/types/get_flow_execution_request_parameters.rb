@@ -9,7 +9,7 @@ module Auth0
 
           field :execution_id, -> { String }, optional: false, nullable: false
 
-          field :hydrate, -> { Auth0::Types::GetFlowExecutionRequestParametersHydrateEnum }, optional: true, nullable: false
+          field :hydrate, -> { Auth0::Types::GetFlowExecutionRequestParametersHydrateEnum }, optional: true, nullable: true
         end
       end
     end

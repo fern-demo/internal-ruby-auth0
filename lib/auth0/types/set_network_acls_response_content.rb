@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     class SetNetworkACLsResponseContent < Internal::Types::Model
@@ -9,7 +11,7 @@ module Auth0
 
       field :active, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
-      field :priority, -> { Integer }, optional: true, nullable: false
+      field :priority, -> { Float }, optional: true, nullable: false
 
       field :rule, -> { Auth0::Types::NetworkACLRule }, optional: true, nullable: false
 

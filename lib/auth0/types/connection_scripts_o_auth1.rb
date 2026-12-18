@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Custom scripts to transform user profile data or modify OAuth1 flow behavior

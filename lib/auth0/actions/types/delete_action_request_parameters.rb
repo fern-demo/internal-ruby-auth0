@@ -6,7 +6,7 @@ module Auth0
       class DeleteActionRequestParameters < Internal::Types::Model
         field :id, -> { String }, optional: false, nullable: false
 
-        field :force, -> { Internal::Types::Boolean }, optional: true, nullable: false
+        field :force, -> { Internal::Types::Boolean }, optional: true, nullable: true
       end
     end
   end

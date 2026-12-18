@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     class UpdateVerifiableCredentialTemplateResponseContent < Internal::Types::Model
@@ -13,9 +15,9 @@ module Auth0
 
       field :presentation, -> { Auth0::Types::MdlPresentationRequest }, optional: true, nullable: false
 
-      field :custom_certificate_authority, -> { String }, optional: true, nullable: false
+      field :custom_certificate_authority, -> { String }, optional: true, nullable: true
 
-      field :well_known_trusted_issuers, -> { String }, optional: true, nullable: false
+      field :well_known_trusted_issuers, -> { String }, optional: true, nullable: true
 
       field :created_at, -> { String }, optional: true, nullable: false
 

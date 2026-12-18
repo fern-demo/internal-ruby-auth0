@@ -14,7 +14,7 @@ module Auth0
 
         field :metadata, -> { Internal::Types::Hash[String, String] }, optional: true, nullable: false
 
-        field :token_quota, -> { Auth0::Types::UpdateTokenQuota }, optional: true, nullable: false
+        field :token_quota, -> { Auth0::Types::UpdateTokenQuota }, optional: true, nullable: true
 
         field :third_party_client_access, -> { Auth0::Types::OrganizationThirdPartyClientAccessEnum }, optional: true, nullable: false
 

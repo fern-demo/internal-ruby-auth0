@@ -8,7 +8,7 @@ module Auth0
 
         field :name, -> { String }, optional: true, nullable: false
 
-        field :metadata, -> { Internal::Types::Hash[String, Object] }, optional: true, nullable: false
+        field :metadata, -> { Internal::Types::Hash[String, Object] }, optional: true, nullable: true
       end
     end
   end

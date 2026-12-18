@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Slack team or workspace name usually first segment in your Slack URL. e.g. `https://acme-org.slack.com` would be

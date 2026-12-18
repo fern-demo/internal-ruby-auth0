@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Private key used to decrypt encrypted SAML Assertions received from the identity provider. Required when the

@@ -6,7 +6,7 @@ module Auth0
       class UpdateSessionRequestContent < Internal::Types::Model
         field :id, -> { String }, optional: false, nullable: false
 
-        field :session_metadata, -> { Internal::Types::Hash[String, Object] }, optional: true, nullable: false
+        field :session_metadata, -> { Internal::Types::Hash[String, Object] }, optional: true, nullable: true
       end
     end
   end

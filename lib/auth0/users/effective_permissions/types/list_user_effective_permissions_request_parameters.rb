@@ -7,9 +7,9 @@ module Auth0
         class ListUserEffectivePermissionsRequestParameters < Internal::Types::Model
           field :id, -> { String }, optional: false, nullable: false
 
-          field :from, -> { String }, optional: true, nullable: false
+          field :from, -> { String }, optional: true, nullable: true
 
-          field :take, -> { Integer }, optional: true, nullable: false
+          field :take, -> { Integer }, optional: true, nullable: true
 
           field :resource_server_identifier, -> { String }, optional: false, nullable: false
         end

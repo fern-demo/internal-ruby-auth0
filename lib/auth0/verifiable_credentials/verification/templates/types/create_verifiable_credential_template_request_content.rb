@@ -14,7 +14,7 @@ module Auth0
 
             field :presentation, -> { Auth0::Types::MdlPresentationRequest }, optional: false, nullable: false
 
-            field :custom_certificate_authority, -> { String }, optional: true, nullable: false
+            field :custom_certificate_authority, -> { String }, optional: true, nullable: true
 
             field :well_known_trusted_issuers, -> { String }, optional: false, nullable: false
           end

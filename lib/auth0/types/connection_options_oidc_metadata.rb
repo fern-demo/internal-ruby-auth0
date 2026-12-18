@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # OpenID Connect Provider Metadata as per
@@ -61,7 +63,7 @@ module Auth0
 
       field :response_types_supported, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
-      field :scopes_supported, -> { Internal::Types::Array[String] }, optional: true, nullable: false
+      field :scopes_supported, -> { Internal::Types::Array[String] }, optional: true, nullable: true
 
       field :service_documentation, -> { String }, optional: true, nullable: false
 

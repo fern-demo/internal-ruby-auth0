@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Specifies which features are enabled for an "edit connection" ticket. Only applicable when connection ID is

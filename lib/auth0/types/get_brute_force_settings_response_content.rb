@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     class GetBruteForceSettingsResponseContent < Internal::Types::Model
@@ -10,6 +12,8 @@ module Auth0
       field :allowlist, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
       field :mode, -> { Auth0::Types::BruteForceProtectionModeEnum }, optional: true, nullable: false
+
+      field :form_submission_mode, -> { Auth0::Types::BruteForceProtectionFormSubmissionModeEnum }, optional: true, nullable: false
 
       field :max_attempts, -> { Integer }, optional: true, nullable: false
     end

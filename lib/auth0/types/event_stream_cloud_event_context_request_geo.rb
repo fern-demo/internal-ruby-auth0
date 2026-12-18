@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Geographic information about the request origin.
@@ -10,9 +12,9 @@ module Auth0
 
       field :country_name, -> { String }, optional: true, nullable: false
 
-      field :latitude, -> { Integer }, optional: true, nullable: false
+      field :latitude, -> { Float }, optional: true, nullable: false
 
-      field :longitude, -> { Integer }, optional: true, nullable: false
+      field :longitude, -> { Float }, optional: true, nullable: false
 
       field :subdivision_code, -> { String }, optional: true, nullable: false
 

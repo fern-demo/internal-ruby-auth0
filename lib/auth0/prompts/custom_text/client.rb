@@ -39,10 +39,10 @@ module Auth0
           end
           code = response.code.to_i
           if code.between?(200, 299)
-            Auth0::Types::GetCustomTextsByLanguageResponseContent.load(response.body)
+            (response.body.to_s.empty? ? nil : Auth0::Types::GetCustomTextsByLanguageResponseContent.load(response.body))
           else
             error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-            raise error_class.new(response.body, code: code)
+            raise error_class.new(response.body, code: code, headers: response.to_hash)
           end
         end
 
@@ -61,11 +61,14 @@ module Auth0
         # @return [untyped]
         def set(request_options: {}, **params)
           params = Auth0::Internal::Types::Utils.normalize_keys(params)
+          keyword_body = params.except(*%i[prompt language])
+          body_value = params.key?(:request) || keyword_body.empty? ? params[:request] : keyword_body
+
           request = Auth0::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: "PUT",
             path: "prompts/#{URI.encode_uri_component(params[:prompt].to_s)}/custom-text/#{URI.encode_uri_component(params[:language].to_s)}",
-            body: params,
+            body: body_value,
             request_options: request_options
           )
           begin
@@ -77,7 +80,7 @@ module Auth0
           return if code.between?(200, 299)
 
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
     end

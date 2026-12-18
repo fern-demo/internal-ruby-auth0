@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # The JSON payload delivered in each SSE data line. The type field is injected from the SSE event field by the SDK.

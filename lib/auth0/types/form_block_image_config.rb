@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     class FormBlockImageConfig < Internal::Types::Model
@@ -7,7 +9,7 @@ module Auth0
 
       field :position, -> { Auth0::Types::FormBlockImageConfigPositionEnum }, optional: true, nullable: false
 
-      field :height, -> { Integer }, optional: true, nullable: false
+      field :height, -> { Float }, optional: true, nullable: false
     end
   end
 end

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Options for the 'sms' connection
@@ -14,7 +16,7 @@ module Auth0
 
       field :from, -> { String }, optional: true, nullable: false
 
-      field :gateway_authentication, -> { Auth0::Types::ConnectionGatewayAuthenticationSms }, optional: true, nullable: false
+      field :gateway_authentication, -> { Auth0::Types::ConnectionGatewayAuthenticationSms }, optional: true, nullable: true
 
       field :gateway_url, -> { String }, optional: true, nullable: false
 

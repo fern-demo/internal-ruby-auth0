@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Options for the 'samlp' connection
@@ -34,9 +36,15 @@ module Auth0
 
       field :thumbprints, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
-      field :upstream_params, -> { Internal::Types::Hash[String, Auth0::Types::ConnectionUpstreamAdditionalProperties] }, optional: true, nullable: false
+      field :thumbprints_sha384, -> { Internal::Types::Array[String] }, optional: true, nullable: false
+
+      field :upstream_params, -> { Internal::Types::Hash[String, Auth0::Types::ConnectionUpstreamAdditionalProperties] }, optional: true, nullable: true
 
       field :non_persistent_attrs, -> { Internal::Types::Array[String] }, optional: true, nullable: false
+
+      field :client_id, -> { String }, optional: true, nullable: false
+
+      field :client_secret, -> { String }, optional: true, nullable: false
 
       field :debug, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
@@ -69,6 +77,12 @@ module Auth0
       field :signing_key, -> { Auth0::Types::ConnectionSigningKeySAML }, optional: true, nullable: false
 
       field :sign_out_endpoint, -> { String }, optional: true, nullable: false, api_name: "signOutEndpoint"
+
+      field :token_endpoint_auth_method, -> { Auth0::Types::ConnectionTokenEndpointAuthMethodEnum }, optional: true, nullable: true
+
+      field :token_endpoint_auth_signing_alg, -> { Auth0::Types::ConnectionTokenEndpointAuthSigningAlgEnum }, optional: true, nullable: true
+
+      field :token_endpoint_jwtca_aud_format, -> { Auth0::Types::ConnectionTokenEndpointJwtcaAudFormatEnumOidc }, optional: true, nullable: false
 
       field :user_id_attribute, -> { String }, optional: true, nullable: false
     end

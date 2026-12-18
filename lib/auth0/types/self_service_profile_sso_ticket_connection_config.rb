@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # If provided, this will create a new connection for the Self-Service Enterprise Configuration flow with the given
@@ -15,7 +17,7 @@ module Auth0
 
       field :metadata, -> { Internal::Types::Hash[String, String] }, optional: true, nullable: false
 
-      field :options, -> { Auth0::Types::SelfServiceProfileSSOTicketConnectionOptions }, optional: true, nullable: false
+      field :options, -> { Auth0::Types::SelfServiceProfileSSOTicketConnectionOptions }, optional: true, nullable: true
     end
   end
 end

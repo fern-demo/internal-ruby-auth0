@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     class EventStreamCloudEventConnectionUpdatedObject5 < Internal::Types::Model

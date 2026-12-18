@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # The identity of the delegating party/session actor for delegated sessions. Present only on delegated sessions.

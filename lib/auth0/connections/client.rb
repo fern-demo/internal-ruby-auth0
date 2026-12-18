@@ -32,6 +32,13 @@ module Auth0
       # are more results, a `next` value is included in the response. You can use this for subsequent API calls. When
       # `next` is no longer included in the response, no pages are remaining.
       #
+      # Returns a `Auth0::Internal::CursorItemIterator` that yields each `Auth0::Types::ConnectionForList` in the
+      # `connections` field of every page, requesting pages as they are needed. Call `pages` on it to get each page as a
+      # `Auth0::Types::ListConnectionsCheckpointPaginatedResponseContent`, including its other fields.
+      #
+      # No request is sent by this call. The first page is requested when you start iterating (or call
+      # `load_first_page`), so an API error is raised by the loop (or by `load_first_page`), not by this call.
+      #
       # @param request_options [Hash]
       # @param params [Hash]
       # @option request_options [String] :base_url
@@ -47,7 +54,7 @@ module Auth0
       # @option params [String, nil] :fields
       # @option params [Boolean, nil] :include_fields
       #
-      # @return [Auth0::Types::ListConnectionsCheckpointPaginatedResponseContent]
+      # @return [Auth0::Internal::CursorItemIterator]
       def list(request_options: {}, **params)
         params = Auth0::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -79,11 +86,11 @@ module Auth0
           end
           code = response.code.to_i
           if code.between?(200, 299)
-            parsed_response = Auth0::Types::ListConnectionsCheckpointPaginatedResponseContent.load(response.body)
+            parsed_response = (response.body.to_s.empty? ? nil : Auth0::Types::ListConnectionsCheckpointPaginatedResponseContent.load(response.body))
             [parsed_response, response]
           else
             error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-            raise error_class.new(response.body, code: code)
+            raise error_class.new(response.body, code: code, headers: response.to_hash)
           end
         end
       end
@@ -119,10 +126,10 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::CreateConnectionResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::CreateConnectionResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
 
@@ -161,10 +168,10 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::GetConnectionResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::GetConnectionResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
 
@@ -203,7 +210,7 @@ module Auth0
         return if code.between?(200, 299)
 
         error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-        raise error_class.new(response.body, code: code)
+        raise error_class.new(response.body, code: code, headers: response.to_hash)
       end
 
       # Update details for a specific [connection](https://auth0.com/docs/authenticate/identity-providers), including
@@ -243,10 +250,10 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::UpdateConnectionResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::UpdateConnectionResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
 
@@ -280,7 +287,7 @@ module Auth0
         return if code.between?(200, 299)
 
         error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-        raise error_class.new(response.body, code: code)
+        raise error_class.new(response.body, code: code, headers: response.to_hash)
       end
 
       # @return [Auth0::DirectoryProvisioning::Client]

@@ -8,7 +8,7 @@ module Auth0
 
         field :name, -> { String }, optional: true, nullable: false
 
-        field :actions, -> { Internal::Types::Array[Auth0::Types::FlowAction] }, optional: true, nullable: false
+        field :actions, -> { Internal::Types::Array[Auth0::Types::FlowAction] }, optional: true, nullable: true
       end
     end
   end

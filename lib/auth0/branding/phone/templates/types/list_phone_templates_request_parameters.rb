@@ -6,7 +6,7 @@ module Auth0
       module Templates
         module Types
           class ListPhoneTemplatesRequestParameters < Internal::Types::Model
-            field :disabled, -> { Internal::Types::Boolean }, optional: true, nullable: false
+            field :disabled, -> { Internal::Types::Boolean }, optional: true, nullable: true
           end
         end
       end

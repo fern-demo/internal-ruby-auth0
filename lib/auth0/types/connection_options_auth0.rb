@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Options for the 'auth0' connection
@@ -8,7 +10,7 @@ module Auth0
 
       field :attributes, -> { Auth0::Types::ConnectionAttributes }, optional: true, nullable: false
 
-      field :authentication_methods, -> { Auth0::Types::ConnectionAuthenticationMethods }, optional: true, nullable: false
+      field :authentication_methods, -> { Auth0::Types::ConnectionAuthenticationMethods }, optional: true, nullable: true
 
       field :brute_force_protection, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
@@ -28,17 +30,19 @@ module Auth0
 
       field :mfa, -> { Auth0::Types::ConnectionMfa }, optional: true, nullable: false
 
-      field :passkey_options, -> { Auth0::Types::ConnectionPasskeyOptions }, optional: true, nullable: false
+      field :otp_settings, -> { Auth0::Types::ConnectionOtpSettings }, optional: true, nullable: false
 
-      field :password_policy, -> { Auth0::Types::ConnectionPasswordPolicyEnum }, optional: true, nullable: false, api_name: "passwordPolicy"
+      field :passkey_options, -> { Auth0::Types::ConnectionPasskeyOptions }, optional: true, nullable: true
 
-      field :password_complexity_options, -> { Auth0::Types::ConnectionPasswordComplexityOptions }, optional: true, nullable: false
+      field :password_policy, -> { Auth0::Types::ConnectionPasswordPolicyEnum }, optional: true, nullable: true, api_name: "passwordPolicy"
 
-      field :password_dictionary, -> { Auth0::Types::ConnectionPasswordDictionaryOptions }, optional: true, nullable: false
+      field :password_complexity_options, -> { Auth0::Types::ConnectionPasswordComplexityOptions }, optional: true, nullable: true
 
-      field :password_history, -> { Auth0::Types::ConnectionPasswordHistoryOptions }, optional: true, nullable: false
+      field :password_dictionary, -> { Auth0::Types::ConnectionPasswordDictionaryOptions }, optional: true, nullable: true
 
-      field :password_no_personal_info, -> { Auth0::Types::ConnectionPasswordNoPersonalInfoOptions }, optional: true, nullable: false
+      field :password_history, -> { Auth0::Types::ConnectionPasswordHistoryOptions }, optional: true, nullable: true
+
+      field :password_no_personal_info, -> { Auth0::Types::ConnectionPasswordNoPersonalInfoOptions }, optional: true, nullable: true
 
       field :password_options, -> { Auth0::Types::ConnectionPasswordOptions }, optional: true, nullable: false
 
@@ -48,7 +52,7 @@ module Auth0
 
       field :requires_username, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
-      field :validation, -> { Auth0::Types::ConnectionValidationOptions }, optional: true, nullable: false
+      field :validation, -> { Auth0::Types::ConnectionValidationOptions }, optional: true, nullable: true
     end
   end
 end

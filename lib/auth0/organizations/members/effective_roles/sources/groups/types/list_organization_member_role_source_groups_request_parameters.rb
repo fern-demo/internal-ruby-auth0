@@ -12,9 +12,9 @@ module Auth0
 
                 field :user_id, -> { String }, optional: false, nullable: false
 
-                field :from, -> { String }, optional: true, nullable: false
+                field :from, -> { String }, optional: true, nullable: true
 
-                field :take, -> { Integer }, optional: true, nullable: false
+                field :take, -> { Integer }, optional: true, nullable: true
 
                 field :role_id, -> { String }, optional: false, nullable: false
               end

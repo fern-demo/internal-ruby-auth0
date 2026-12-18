@@ -9,7 +9,7 @@ module Auth0
 
           field :credential_id, -> { String }, optional: false, nullable: false
 
-          field :expires_at, -> { String }, optional: true, nullable: false
+          field :expires_at, -> { String }, optional: true, nullable: true
         end
       end
     end

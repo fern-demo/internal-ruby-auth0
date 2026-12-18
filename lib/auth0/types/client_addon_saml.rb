@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # SAML2 addon indicator (no configuration settings needed for SAML2 addon).

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Token Quota configuration, to configure quotas for token issuance for clients and organizations. Applied to all

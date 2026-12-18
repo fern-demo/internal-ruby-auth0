@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Configuration for mapping claims from the identity provider to Auth0 user profile attributes. Allows customizing

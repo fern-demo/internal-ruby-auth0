@@ -5,9 +5,9 @@ module Auth0
     module Modules
       module Types
         class GetActionModulesRequestParameters < Internal::Types::Model
-          field :page, -> { Integer }, optional: true, nullable: false
+          field :page, -> { Integer }, optional: true, nullable: true
 
-          field :per_page, -> { Integer }, optional: true, nullable: false
+          field :per_page, -> { Integer }, optional: true, nullable: true
         end
       end
     end

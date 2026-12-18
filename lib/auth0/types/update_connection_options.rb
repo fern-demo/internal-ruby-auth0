@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # The connection's options (depend on the connection strategy). To update these options, the
@@ -7,9 +9,9 @@ module Auth0
     # `read:connections_options` scope. If this scope is not specified, you will not be able to review the updated
     # object.
     class UpdateConnectionOptions < Internal::Types::Model
-      field :validation, -> { Auth0::Types::ConnectionValidationOptions }, optional: true, nullable: false
+      field :validation, -> { Auth0::Types::ConnectionValidationOptions }, optional: true, nullable: true
 
-      field :non_persistent_attrs, -> { Internal::Types::Array[String] }, optional: true, nullable: false
+      field :non_persistent_attrs, -> { Internal::Types::Array[String] }, optional: true, nullable: true
 
       field :precedence, -> { Internal::Types::Array[Auth0::Types::ConnectionIdentifierPrecedenceEnum] }, optional: true, nullable: false
 
@@ -21,23 +23,25 @@ module Auth0
 
       field :import_mode, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
-      field :configuration, -> { Internal::Types::Hash[String, String] }, optional: true, nullable: false
+      field :configuration, -> { Internal::Types::Hash[String, String] }, optional: true, nullable: true
 
       field :custom_scripts, -> { Auth0::Types::ConnectionCustomScripts }, optional: true, nullable: false, api_name: "customScripts"
 
-      field :authentication_methods, -> { Auth0::Types::ConnectionAuthenticationMethods }, optional: true, nullable: false
+      field :otp_settings, -> { Auth0::Types::ConnectionOtpSettings }, optional: true, nullable: false
 
-      field :passkey_options, -> { Auth0::Types::ConnectionPasskeyOptions }, optional: true, nullable: false
+      field :authentication_methods, -> { Auth0::Types::ConnectionAuthenticationMethods }, optional: true, nullable: true
 
-      field :password_policy, -> { Auth0::Types::ConnectionPasswordPolicyEnum }, optional: true, nullable: false, api_name: "passwordPolicy"
+      field :passkey_options, -> { Auth0::Types::ConnectionPasskeyOptions }, optional: true, nullable: true
 
-      field :password_complexity_options, -> { Auth0::Types::ConnectionPasswordComplexityOptions }, optional: true, nullable: false
+      field :password_policy, -> { Auth0::Types::ConnectionPasswordPolicyEnum }, optional: true, nullable: true, api_name: "passwordPolicy"
 
-      field :password_history, -> { Auth0::Types::ConnectionPasswordHistoryOptions }, optional: true, nullable: false
+      field :password_complexity_options, -> { Auth0::Types::ConnectionPasswordComplexityOptions }, optional: true, nullable: true
 
-      field :password_no_personal_info, -> { Auth0::Types::ConnectionPasswordNoPersonalInfoOptions }, optional: true, nullable: false
+      field :password_history, -> { Auth0::Types::ConnectionPasswordHistoryOptions }, optional: true, nullable: true
 
-      field :password_dictionary, -> { Auth0::Types::ConnectionPasswordDictionaryOptions }, optional: true, nullable: false
+      field :password_no_personal_info, -> { Auth0::Types::ConnectionPasswordNoPersonalInfoOptions }, optional: true, nullable: true
+
+      field :password_dictionary, -> { Auth0::Types::ConnectionPasswordDictionaryOptions }, optional: true, nullable: true
 
       field :api_enable_users, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
@@ -59,17 +63,17 @@ module Auth0
 
       field :disable_self_service_change_password, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
-      field :upstream_params, -> { Internal::Types::Hash[String, Auth0::Types::ConnectionUpstreamAdditionalProperties] }, optional: true, nullable: false
+      field :upstream_params, -> { Internal::Types::Hash[String, Auth0::Types::ConnectionUpstreamAdditionalProperties] }, optional: true, nullable: true
 
       field :set_user_root_attributes, -> { Auth0::Types::ConnectionSetUserRootAttributesEnum }, optional: true, nullable: false
 
-      field :gateway_authentication, -> { Auth0::Types::ConnectionGatewayAuthentication }, optional: true, nullable: false
+      field :gateway_authentication, -> { Auth0::Types::ConnectionGatewayAuthentication }, optional: true, nullable: true
 
       field :password_options, -> { Auth0::Types::ConnectionPasswordOptions }, optional: true, nullable: false
 
       field :assertion_decryption_settings, -> { Auth0::Types::ConnectionAssertionDecryptionSettings }, optional: true, nullable: false
 
-      field :id_token_signed_response_algs, -> { Internal::Types::Array[Auth0::Types::ConnectionIDTokenSignedResponseAlgEnum] }, optional: true, nullable: false
+      field :id_token_signed_response_algs, -> { Internal::Types::Array[Auth0::Types::ConnectionIDTokenSignedResponseAlgEnum] }, optional: true, nullable: true
 
       field :dpop_signing_alg, -> { Auth0::Types::ConnectionDpopSigningAlgEnum }, optional: true, nullable: false
 
@@ -77,9 +81,9 @@ module Auth0
 
       field :pushed_authorization_request_endpoint, -> { String }, optional: true, nullable: false
 
-      field :token_endpoint_auth_method, -> { Auth0::Types::ConnectionTokenEndpointAuthMethodEnum }, optional: true, nullable: false
+      field :token_endpoint_auth_method, -> { Auth0::Types::ConnectionTokenEndpointAuthMethodEnum }, optional: true, nullable: true
 
-      field :token_endpoint_auth_signing_alg, -> { Auth0::Types::ConnectionTokenEndpointAuthSigningAlgEnum }, optional: true, nullable: false
+      field :token_endpoint_auth_signing_alg, -> { Auth0::Types::ConnectionTokenEndpointAuthSigningAlgEnum }, optional: true, nullable: true
 
       field :token_endpoint_jwtca_aud_format, -> { Auth0::Types::ConnectionTokenEndpointJwtcaAudFormatEnumOidc }, optional: true, nullable: false
 
@@ -87,9 +91,17 @@ module Auth0
 
       field :use_oauth_spec_scope, -> { Internal::Types::Boolean }, optional: true, nullable: false, api_name: "useOauthSpecScope"
 
-      field :discovery_url, -> { String }, optional: true, nullable: false
+      field :client_id, -> { String }, optional: true, nullable: true
 
-      field :oidc_metadata, -> { Auth0::Types::ConnectionsOidcMetadata }, optional: true, nullable: false
+      field :allowed_audiences, -> { Internal::Types::Array[String] }, optional: true, nullable: true
+
+      field :discovery_url, -> { String }, optional: true, nullable: true
+
+      field :oidc_metadata, -> { Auth0::Types::ConnectionsOidcMetadata }, optional: true, nullable: true
+
+      field :thumbprints, -> { Internal::Types::Array[String] }, optional: true, nullable: false
+
+      field :thumbprints_sha384, -> { Internal::Types::Array[String] }, optional: true, nullable: false
     end
   end
 end

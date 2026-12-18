@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Application specific configuration for use with the OIN Express Configuration feature.
@@ -21,6 +23,8 @@ module Auth0
       field :admin_login_domain, -> { String }, optional: false, nullable: false
 
       field :oin_submission_id, -> { String }, optional: true, nullable: false
+
+      field :okta_oin_listing_url, -> { String }, optional: true, nullable: false
     end
   end
 end

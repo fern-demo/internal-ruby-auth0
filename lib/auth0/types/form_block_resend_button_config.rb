@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     class FormBlockResendButtonConfig < Internal::Types::Model
@@ -13,9 +15,9 @@ module Auth0
 
       field :flow_id, -> { String }, optional: false, nullable: false
 
-      field :max_attempts, -> { Integer }, optional: true, nullable: false
+      field :max_attempts, -> { Float }, optional: true, nullable: false
 
-      field :waiting_time, -> { Integer }, optional: true, nullable: false
+      field :waiting_time, -> { Float }, optional: true, nullable: false
     end
   end
 end

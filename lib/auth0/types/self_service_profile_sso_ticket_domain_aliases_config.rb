@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Configuration for the setup of the connection’s domain_aliases in the Self-Service Enterprise Configuration flow.

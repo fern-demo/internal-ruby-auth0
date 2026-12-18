@@ -13,6 +13,13 @@ module Auth0
 
         # Retrieve detailed list (name, description, resource server) of permissions granted by a specified user role.
         #
+        # Returns a `Auth0::Internal::OffsetItemIterator` that yields each `Auth0::Types::PermissionsResponsePayload` in
+        # the `permissions` field of every page, requesting pages as they are needed. Call `pages` on it to get each
+        # page as a `Auth0::Types::ListRolePermissionsOffsetPaginatedResponseContent`, including its other fields.
+        #
+        # No request is sent by this call. The first page is requested when you start iterating (or call
+        # `load_first_page`), so an API error is raised by the loop (or by `load_first_page`), not by this call.
+        #
         # @param request_options [Hash]
         # @param params [Hash]
         # @option request_options [String] :base_url
@@ -25,7 +32,7 @@ module Auth0
         # @option params [Integer, nil] :page
         # @option params [Boolean, nil] :include_totals
         #
-        # @return [Auth0::Types::ListRolePermissionsOffsetPaginatedResponseContent]
+        # @return [Auth0::Internal::OffsetItemIterator]
         def list(request_options: {}, **params)
           params = Auth0::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
@@ -54,11 +61,11 @@ module Auth0
             end
             code = response.code.to_i
             if code.between?(200, 299)
-              parsed_response = Auth0::Types::ListRolePermissionsOffsetPaginatedResponseContent.load(response.body)
+              parsed_response = (response.body.to_s.empty? ? nil : Auth0::Types::ListRolePermissionsOffsetPaginatedResponseContent.load(response.body))
               [parsed_response, response]
             else
               error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-              raise error_class.new(response.body, code: code)
+              raise error_class.new(response.body, code: code, headers: response.to_hash)
             end
           end
         end
@@ -99,7 +106,7 @@ module Auth0
           return if code.between?(200, 299)
 
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
 
         # Remove one or more
@@ -138,7 +145,7 @@ module Auth0
           return if code.between?(200, 299)
 
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
     end

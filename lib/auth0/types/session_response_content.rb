@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     class SessionResponseContent < Internal::Types::Model
@@ -7,17 +9,17 @@ module Auth0
 
       field :user_id, -> { String }, optional: true, nullable: false
 
-      field :created_at, -> { Auth0::Types::SessionDate }, optional: true, nullable: false
+      field :created_at, -> { Auth0::Types::SessionDate }, optional: true, nullable: true
 
-      field :updated_at, -> { Auth0::Types::SessionDate }, optional: true, nullable: false
+      field :updated_at, -> { Auth0::Types::SessionDate }, optional: true, nullable: true
 
-      field :authenticated_at, -> { Auth0::Types::SessionDate }, optional: true, nullable: false
+      field :authenticated_at, -> { Auth0::Types::SessionDate }, optional: true, nullable: true
 
-      field :idle_expires_at, -> { Auth0::Types::SessionDate }, optional: true, nullable: false
+      field :idle_expires_at, -> { Auth0::Types::SessionDate }, optional: true, nullable: true
 
-      field :expires_at, -> { Auth0::Types::SessionDate }, optional: true, nullable: false
+      field :expires_at, -> { Auth0::Types::SessionDate }, optional: true, nullable: true
 
-      field :last_interacted_at, -> { Auth0::Types::SessionDate }, optional: true, nullable: false
+      field :last_interacted_at, -> { Auth0::Types::SessionDate }, optional: true, nullable: true
 
       field :device, -> { Auth0::Types::SessionDeviceMetadata }, optional: true, nullable: false
 
@@ -27,7 +29,7 @@ module Auth0
 
       field :cookie, -> { Auth0::Types::SessionCookieMetadata }, optional: true, nullable: false
 
-      field :session_metadata, -> { Internal::Types::Hash[String, Object] }, optional: true, nullable: false
+      field :session_metadata, -> { Internal::Types::Hash[String, Object] }, optional: true, nullable: true
 
       field :actor, -> { Auth0::Types::SessionActorMetadata }, optional: true, nullable: false
     end

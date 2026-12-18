@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Error is a generic error with a human readable id which should be easily referenced in support tickets.

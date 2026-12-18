@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Defines `tls_client_auth` client authentication method. If the property is defined, the client is configured to

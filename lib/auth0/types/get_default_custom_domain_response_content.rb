@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     class GetDefaultCustomDomainResponseContent < Internal::Types::Model
@@ -19,7 +21,7 @@ module Auth0
 
       field :verification, -> { Auth0::Types::DomainVerification }, optional: true, nullable: false
 
-      field :custom_client_ip_header, -> { String }, optional: true, nullable: false
+      field :custom_client_ip_header, -> { String }, optional: true, nullable: true
 
       field :tls_policy, -> { String }, optional: true, nullable: false
 

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     class Rule < Internal::Types::Model
@@ -11,7 +13,7 @@ module Auth0
 
       field :script, -> { String }, optional: true, nullable: false
 
-      field :order, -> { Integer }, optional: true, nullable: false
+      field :order, -> { Float }, optional: true, nullable: false
 
       field :stage, -> { String }, optional: true, nullable: false
     end

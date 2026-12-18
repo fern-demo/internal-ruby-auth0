@@ -6,7 +6,7 @@ module Auth0
       class GetResourceServerRequestParameters < Internal::Types::Model
         field :id, -> { String }, optional: false, nullable: false
 
-        field :include_fields, -> { Internal::Types::Boolean }, optional: true, nullable: false
+        field :include_fields, -> { Internal::Types::Boolean }, optional: true, nullable: true
       end
     end
   end

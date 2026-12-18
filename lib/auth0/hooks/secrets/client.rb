@@ -38,10 +38,10 @@ module Auth0
           end
           code = response.code.to_i
           if code.between?(200, 299)
-            Auth0::Types::GetHookSecretResponseContent.load(response.body)
+            (response.body.to_s.empty? ? nil : Auth0::Types::GetHookSecretResponseContent.load(response.body))
           else
             error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-            raise error_class.new(response.body, code: code)
+            raise error_class.new(response.body, code: code, headers: response.to_hash)
           end
         end
 
@@ -60,11 +60,14 @@ module Auth0
         # @return [untyped]
         def create(request_options: {}, **params)
           params = Auth0::Internal::Types::Utils.normalize_keys(params)
+          keyword_body = params.except(*%i[id])
+          body_value = params.key?(:request) || keyword_body.empty? ? params[:request] : keyword_body
+
           request = Auth0::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: "POST",
             path: "hooks/#{URI.encode_uri_component(params[:id].to_s)}/secrets",
-            body: params,
+            body: body_value,
             request_options: request_options
           )
           begin
@@ -76,7 +79,7 @@ module Auth0
           return if code.between?(200, 299)
 
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
 
         # Delete one or more existing secrets for a given hook. Accepts an array of secret names to delete.
@@ -97,7 +100,7 @@ module Auth0
             base_url: request_options[:base_url],
             method: "DELETE",
             path: "hooks/#{URI.encode_uri_component(params[:id].to_s)}/secrets",
-            body: params,
+            body: params[:request],
             request_options: request_options
           )
           begin
@@ -109,7 +112,7 @@ module Auth0
           return if code.between?(200, 299)
 
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
 
         # Update one or more existing secrets for an existing hook. Accepts an object of key-value pairs, where the key
@@ -127,11 +130,14 @@ module Auth0
         # @return [untyped]
         def update(request_options: {}, **params)
           params = Auth0::Internal::Types::Utils.normalize_keys(params)
+          keyword_body = params.except(*%i[id])
+          body_value = params.key?(:request) || keyword_body.empty? ? params[:request] : keyword_body
+
           request = Auth0::Internal::JSON::Request.new(
             base_url: request_options[:base_url],
             method: "PATCH",
             path: "hooks/#{URI.encode_uri_component(params[:id].to_s)}/secrets",
-            body: params,
+            body: body_value,
             request_options: request_options
           )
           begin
@@ -143,7 +149,7 @@ module Auth0
           return if code.between?(200, 299)
 
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
     end

@@ -6,7 +6,7 @@ module Auth0
       class GetFormRequestParameters < Internal::Types::Model
         field :id, -> { String }, optional: false, nullable: false
 
-        field :hydrate, -> { Auth0::Types::FormsRequestParametersHydrateEnum }, optional: true, nullable: false
+        field :hydrate, -> { Auth0::Types::FormsRequestParametersHydrateEnum }, optional: true, nullable: true
       end
     end
   end

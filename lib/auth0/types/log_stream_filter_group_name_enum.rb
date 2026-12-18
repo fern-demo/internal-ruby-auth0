@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     module LogStreamFilterGroupNameEnum
@@ -24,6 +26,9 @@ module Auth0
       USER_NOTIFICATION = "user.notification"
       USER_SUCCESS = "user.success"
       ACTIONS = "actions"
+      AGENT_GATEWAY_AUTHENTICATION_FAIL = "agent_gateway.authentication.fail"
+      AGENT_GATEWAY_OPERATION_FAIL = "agent_gateway.operation.fail"
+      AGENT_GATEWAY_OPERATION_SUCCESS = "agent_gateway.operation.success"
       OTHER = "other"
     end
   end

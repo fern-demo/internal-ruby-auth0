@@ -13,6 +13,13 @@ module Auth0
 
         # List all groups to which this user belongs.
         #
+        # Returns a `Auth0::Internal::CursorItemIterator` that yields each `Auth0::Types::UserGroupsResponseSchema` in
+        # the `groups` field of every page, requesting pages as they are needed. Call `pages` on it to get each page as
+        # a `Auth0::Types::GetUserGroupsPaginatedResponseContent`, including its other fields.
+        #
+        # No request is sent by this call. The first page is requested when you start iterating (or call
+        # `load_first_page`), so an API error is raised by the loop (or by `load_first_page`), not by this call.
+        #
         # @param request_options [Hash]
         # @param params [Hash]
         # @option request_options [String] :base_url
@@ -27,7 +34,7 @@ module Auth0
         # @option params [String, nil] :from
         # @option params [Integer, nil] :take
         #
-        # @return [Auth0::Types::GetUserGroupsPaginatedResponseContent]
+        # @return [Auth0::Internal::CursorItemIterator]
         def get(request_options: {}, **params)
           params = Auth0::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
@@ -57,11 +64,11 @@ module Auth0
             end
             code = response.code.to_i
             if code.between?(200, 299)
-              parsed_response = Auth0::Types::GetUserGroupsPaginatedResponseContent.load(response.body)
+              parsed_response = (response.body.to_s.empty? ? nil : Auth0::Types::GetUserGroupsPaginatedResponseContent.load(response.body))
               [parsed_response, response]
             else
               error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-              raise error_class.new(response.body, code: code)
+              raise error_class.new(response.body, code: code, headers: response.to_hash)
             end
           end
         end

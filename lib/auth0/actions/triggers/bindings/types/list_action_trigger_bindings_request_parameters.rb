@@ -8,9 +8,9 @@ module Auth0
           class ListActionTriggerBindingsRequestParameters < Internal::Types::Model
             field :trigger_id, -> { Auth0::Types::ActionTriggerTypeEnum }, optional: false, nullable: false, api_name: "triggerId"
 
-            field :page, -> { Integer }, optional: true, nullable: false
+            field :page, -> { Integer }, optional: true, nullable: true
 
-            field :per_page, -> { Integer }, optional: true, nullable: false
+            field :per_page, -> { Integer }, optional: true, nullable: true
           end
         end
       end

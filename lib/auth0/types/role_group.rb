@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # A group assigned to a role in the context of an organization.
@@ -12,11 +14,11 @@ module Auth0
 
       field :connection_id, -> { String }, optional: true, nullable: false
 
-      field :organization_id, -> { String }, optional: true, nullable: false
+      field :organization_id, -> { String }, optional: true, nullable: true
 
       field :tenant_name, -> { String }, optional: true, nullable: false
 
-      field :description, -> { String }, optional: true, nullable: false
+      field :description, -> { String }, optional: true, nullable: true
 
       field :created_at, -> { String }, optional: true, nullable: false
 

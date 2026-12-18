@@ -5,9 +5,9 @@ module Auth0
     module SCIMConfiguration
       module Types
         class ListSCIMConfigurationsRequestParameters < Internal::Types::Model
-          field :from, -> { String }, optional: true, nullable: false
+          field :from, -> { String }, optional: true, nullable: true
 
-          field :take, -> { Integer }, optional: true, nullable: false
+          field :take, -> { Integer }, optional: true, nullable: true
         end
       end
     end

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     module OauthScope
@@ -89,6 +91,10 @@ module Auth0
       UPDATE_EVENT_STREAMS = "update:event_streams"
       DELETE_EVENT_STREAMS = "delete:event_streams"
       READ_EVENTS = "read:events"
+      CREATE_EXPERIMENTATION = "create:experimentation"
+      READ_EXPERIMENTATION = "read:experimentation"
+      UPDATE_EXPERIMENTATION = "update:experimentation"
+      DELETE_EXPERIMENTATION = "delete:experimentation"
       CREATE_FLOWS = "create:flows"
       READ_FLOWS = "read:flows"
       UPDATE_FLOWS = "update:flows"
@@ -245,13 +251,18 @@ module Auth0
       READ_VDCS_TEMPLATES = "read:vdcs_templates"
       UPDATE_VDCS_TEMPLATES = "update:vdcs_templates"
       DELETE_VDCS_TEMPLATES = "delete:vdcs_templates"
+      CREATE_CLIENT_PROFILES = "create:client_profiles"
+      READ_CLIENT_PROFILES = "read:client_profiles"
+      UPDATE_CLIENT_PROFILES = "update:client_profiles"
+      DELETE_CLIENT_PROFILES = "delete:client_profiles"
       CREATE_ORGANIZATION_CLIENTS = "create:organization_clients"
       READ_ORGANIZATION_CLIENTS = "read:organization_clients"
       UPDATE_ORGANIZATION_CLIENTS = "update:organization_clients"
       DELETE_ORGANIZATION_CLIENTS = "delete:organization_clients"
-      CREATE_ORGANIZATION_TEMPLATES = "create:organization_templates"
-      READ_ORGANIZATION_TEMPLATES = "read:organization_templates"
-      UPDATE_ORGANIZATION_TEMPLATES = "update:organization_templates"
+      CREATE_PORTALS = "create:portals"
+      READ_PORTALS = "read:portals"
+      UPDATE_PORTALS = "update:portals"
+      DELETE_PORTALS = "delete:portals"
       CREATE_NETWORK_ACL_KEYS = "create:network_acl_keys"
       READ_NETWORK_ACL_KEYS = "read:network_acl_keys"
       DELETE_NETWORK_ACL_KEYS = "delete:network_acl_keys"

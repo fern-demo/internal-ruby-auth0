@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Certificate Subject Distinguished Name (DN) extracted from the identity provider's signing certificate.

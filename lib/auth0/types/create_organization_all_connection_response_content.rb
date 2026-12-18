@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     class CreateOrganizationAllConnectionResponseContent < Internal::Types::Model
@@ -12,6 +14,8 @@ module Auth0
       field :is_signup_enabled, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
       field :organization_access_level, -> { Auth0::Types::OrganizationAccessLevelEnum }, optional: true, nullable: false
+
+      field :organization_member_access_level, -> { Auth0::Types::OrganizationMemberAccessLevelEnum }, optional: true, nullable: false
 
       field :is_enabled, -> { Internal::Types::Boolean }, optional: true, nullable: false
 

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # X-XSS-Protection header configuration (deprecated header, use CSP instead).

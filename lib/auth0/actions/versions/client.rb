@@ -14,6 +14,13 @@ module Auth0
         # Retrieve all of an action's versions. An action version is created whenever an action is deployed. An action
         # version is immutable, once created.
         #
+        # Returns a `Auth0::Internal::OffsetItemIterator` that yields each `Auth0::Types::ActionVersion` in the
+        # `versions` field of every page, requesting pages as they are needed. Call `pages` on it to get each page as a
+        # `Auth0::Types::ListActionVersionsPaginatedResponseContent`, including its other fields.
+        #
+        # No request is sent by this call. The first page is requested when you start iterating (or call
+        # `load_first_page`), so an API error is raised by the loop (or by `load_first_page`), not by this call.
+        #
         # @param request_options [Hash]
         # @param params [Hash]
         # @option request_options [String] :base_url
@@ -25,7 +32,7 @@ module Auth0
         # @option params [Integer, nil] :page
         # @option params [Integer, nil] :per_page
         #
-        # @return [Auth0::Types::ListActionVersionsPaginatedResponseContent]
+        # @return [Auth0::Internal::OffsetItemIterator]
         def list(request_options: {}, **params)
           params = Auth0::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
@@ -53,11 +60,11 @@ module Auth0
             end
             code = response.code.to_i
             if code.between?(200, 299)
-              parsed_response = Auth0::Types::ListActionVersionsPaginatedResponseContent.load(response.body)
+              parsed_response = (response.body.to_s.empty? ? nil : Auth0::Types::ListActionVersionsPaginatedResponseContent.load(response.body))
               [parsed_response, response]
             else
               error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-              raise error_class.new(response.body, code: code)
+              raise error_class.new(response.body, code: code, headers: response.to_hash)
             end
           end
         end
@@ -91,10 +98,10 @@ module Auth0
           end
           code = response.code.to_i
           if code.between?(200, 299)
-            Auth0::Types::GetActionVersionResponseContent.load(response.body)
+            (response.body.to_s.empty? ? nil : Auth0::Types::GetActionVersionResponseContent.load(response.body))
           else
             error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-            raise error_class.new(response.body, code: code)
+            raise error_class.new(response.body, code: code, headers: response.to_hash)
           end
         end
 
@@ -119,7 +126,7 @@ module Auth0
             base_url: request_options[:base_url],
             method: "POST",
             path: "actions/actions/#{URI.encode_uri_component(params[:action_id].to_s)}/versions/#{URI.encode_uri_component(params[:id].to_s)}/deploy",
-            body: params,
+            body: params[:request]&.then { |value| Auth0::Types::DeployActionVersionRequestContent.new(value).to_h },
             request_options: request_options
           )
           begin
@@ -129,10 +136,10 @@ module Auth0
           end
           code = response.code.to_i
           if code.between?(200, 299)
-            Auth0::Types::DeployActionVersionResponseContent.load(response.body)
+            (response.body.to_s.empty? ? nil : Auth0::Types::DeployActionVersionResponseContent.load(response.body))
           else
             error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-            raise error_class.new(response.body, code: code)
+            raise error_class.new(response.body, code: code, headers: response.to_hash)
           end
         end
       end

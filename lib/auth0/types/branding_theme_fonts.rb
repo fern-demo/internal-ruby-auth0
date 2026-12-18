@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     class BrandingThemeFonts < Internal::Types::Model
@@ -15,7 +17,7 @@ module Auth0
 
       field :links_style, -> { Auth0::Types::BrandingThemeFontLinksStyleEnum }, optional: false, nullable: false
 
-      field :reference_text_size, -> { Integer }, optional: false, nullable: false
+      field :reference_text_size, -> { Float }, optional: false, nullable: false
 
       field :subtitle, -> { Auth0::Types::BrandingThemeFontSubtitle }, optional: false, nullable: false
 

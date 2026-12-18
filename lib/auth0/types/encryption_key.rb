@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Encryption key
@@ -14,9 +16,9 @@ module Auth0
 
       field :updated_at, -> { String }, optional: false, nullable: false
 
-      field :parent_kid, -> { String }, optional: true, nullable: false
+      field :parent_kid, -> { String }, optional: true, nullable: true
 
-      field :public_key, -> { String }, optional: true, nullable: false
+      field :public_key, -> { String }, optional: true, nullable: true
     end
   end
 end

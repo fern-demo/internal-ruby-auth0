@@ -7,17 +7,17 @@ module Auth0
         class ListEventStreamDeliveriesRequestParameters < Internal::Types::Model
           field :id, -> { String }, optional: false, nullable: false
 
-          field :statuses, -> { String }, optional: true, nullable: false
+          field :statuses, -> { String }, optional: true, nullable: true
 
-          field :event_types, -> { String }, optional: true, nullable: false
+          field :event_types, -> { String }, optional: true, nullable: true
 
-          field :date_from, -> { String }, optional: true, nullable: false
+          field :date_from, -> { String }, optional: true, nullable: true
 
-          field :date_to, -> { String }, optional: true, nullable: false
+          field :date_to, -> { String }, optional: true, nullable: true
 
-          field :from, -> { String }, optional: true, nullable: false
+          field :from, -> { String }, optional: true, nullable: true
 
-          field :take, -> { Integer }, optional: true, nullable: false
+          field :take, -> { Integer }, optional: true, nullable: true
         end
       end
     end

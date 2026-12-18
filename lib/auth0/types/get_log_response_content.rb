@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     class GetLogResponseContent < Internal::Types::Model
@@ -7,7 +9,7 @@ module Auth0
 
       field :type, -> { String }, optional: true, nullable: false
 
-      field :description, -> { String }, optional: true, nullable: false
+      field :description, -> { String }, optional: true, nullable: true
 
       field :connection, -> { String }, optional: true, nullable: false
 

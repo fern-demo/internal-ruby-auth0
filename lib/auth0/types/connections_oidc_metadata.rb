@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Additional OIDC metadata to include in the discovery document. Only applicable when strategy=oidc, okta, or samlp.
@@ -16,7 +18,7 @@ module Auth0
 
       field :registration_endpoint, -> { String }, optional: true, nullable: false
 
-      field :scopes_supported, -> { Internal::Types::Array[String] }, optional: true, nullable: false
+      field :scopes_supported, -> { Internal::Types::Array[String] }, optional: true, nullable: true
 
       field :response_modes_supported, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
@@ -26,7 +28,7 @@ module Auth0
 
       field :acr_values_supported, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
-      field :subject_types_supported, -> { Internal::Types::Array[String] }, optional: true, nullable: false
+      field :subject_types_supported, -> { Internal::Types::Array[String] }, optional: true, nullable: true
 
       field :id_token_signing_alg_values_supported, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 

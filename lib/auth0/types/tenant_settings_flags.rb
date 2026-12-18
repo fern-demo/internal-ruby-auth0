@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Flags used to change the behavior of this tenant.
@@ -51,8 +53,6 @@ module Auth0
       field :remove_alg_from_jwks, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
       field :improved_signup_bot_detection_in_classic, -> { Internal::Types::Boolean }, optional: true, nullable: false
-
-      field :genai_trial, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
       field :local_resource_discovery, -> { Internal::Types::Boolean }, optional: true, nullable: false
 

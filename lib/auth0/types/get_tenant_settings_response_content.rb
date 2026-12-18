@@ -1,21 +1,23 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     class GetTenantSettingsResponseContent < Internal::Types::Model
-      field :change_password, -> { Auth0::Types::TenantSettingsPasswordPage }, optional: true, nullable: false
+      field :change_password, -> { Auth0::Types::TenantSettingsPasswordPage }, optional: true, nullable: true
 
-      field :guardian_mfa_page, -> { Auth0::Types::TenantSettingsGuardianPage }, optional: true, nullable: false
+      field :guardian_mfa_page, -> { Auth0::Types::TenantSettingsGuardianPage }, optional: true, nullable: true
 
       field :default_audience, -> { String }, optional: true, nullable: false
 
       field :default_directory, -> { String }, optional: true, nullable: false
 
-      field :error_page, -> { Auth0::Types::TenantSettingsErrorPage }, optional: true, nullable: false
+      field :error_page, -> { Auth0::Types::TenantSettingsErrorPage }, optional: true, nullable: true
 
-      field :device_flow, -> { Auth0::Types::TenantSettingsDeviceFlow }, optional: true, nullable: false
+      field :device_flow, -> { Auth0::Types::TenantSettingsDeviceFlow }, optional: true, nullable: true
 
-      field :default_token_quota, -> { Auth0::Types::DefaultTokenQuota }, optional: true, nullable: false
+      field :default_token_quota, -> { Auth0::Types::DefaultTokenQuota }, optional: true, nullable: true
 
       field :flags, -> { Auth0::Types::TenantSettingsFlags }, optional: true, nullable: false
 
@@ -29,13 +31,13 @@ module Auth0
 
       field :allowed_logout_urls, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
-      field :session_lifetime, -> { Integer }, optional: true, nullable: false
+      field :session_lifetime, -> { Float }, optional: true, nullable: false
 
-      field :idle_session_lifetime, -> { Integer }, optional: true, nullable: false
+      field :idle_session_lifetime, -> { Float }, optional: true, nullable: false
 
-      field :ephemeral_session_lifetime, -> { Integer }, optional: true, nullable: false
+      field :ephemeral_session_lifetime, -> { Float }, optional: true, nullable: false
 
-      field :idle_ephemeral_session_lifetime, -> { Integer }, optional: true, nullable: false
+      field :idle_ephemeral_session_lifetime, -> { Float }, optional: true, nullable: false
 
       field :sandbox_version, -> { String }, optional: true, nullable: false
 
@@ -47,11 +49,13 @@ module Auth0
 
       field :enabled_locales, -> { Internal::Types::Array[Auth0::Types::SupportedLocales] }, optional: true, nullable: false
 
-      field :security_headers, -> { Auth0::Types::TenantSettingsNullableSecurityHeaders }, optional: true, nullable: false
+      field :access_token, -> { Auth0::Types::ResourceServerAccessToken }, optional: true, nullable: true
 
-      field :session_cookie, -> { Auth0::Types::SessionCookieSchema }, optional: true, nullable: false
+      field :security_headers, -> { Auth0::Types::TenantSettingsNullableSecurityHeaders }, optional: true, nullable: true
 
-      field :sessions, -> { Auth0::Types::TenantSettingsSessions }, optional: true, nullable: false
+      field :session_cookie, -> { Auth0::Types::SessionCookieSchema }, optional: true, nullable: true
+
+      field :sessions, -> { Auth0::Types::TenantSettingsSessions }, optional: true, nullable: true
 
       field :oidc_logout, -> { Auth0::Types::TenantOidcLogoutSettings }, optional: true, nullable: false
 
@@ -59,19 +63,23 @@ module Auth0
 
       field :customize_mfa_in_postlogin_action, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
-      field :acr_values_supported, -> { Internal::Types::Array[String] }, optional: true, nullable: false
+      field :acr_values_supported, -> { Internal::Types::Array[String] }, optional: true, nullable: true
 
-      field :mtls, -> { Auth0::Types::TenantSettingsMtls }, optional: true, nullable: false
+      field :mtls, -> { Auth0::Types::TenantSettingsMtls }, optional: true, nullable: true
 
       field :pushed_authorization_requests_supported, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
-      field :authorization_response_iss_parameter_supported, -> { Internal::Types::Boolean }, optional: true, nullable: false
+      field :authorization_response_iss_parameter_supported, -> { Internal::Types::Boolean }, optional: true, nullable: true
 
-      field :skip_non_verifiable_callback_uri_confirmation_prompt, -> { Internal::Types::Boolean }, optional: true, nullable: false
+      field :dpop_strict_refresh_token_binding, -> { Internal::Types::Boolean }, optional: true, nullable: true
+
+      field :skip_non_verifiable_callback_uri_confirmation_prompt, -> { Internal::Types::Boolean }, optional: true, nullable: true
 
       field :resource_parameter_profile, -> { Auth0::Types::TenantSettingsResourceParameterProfile }, optional: true, nullable: false
 
       field :client_id_metadata_document_supported, -> { Internal::Types::Boolean }, optional: true, nullable: false
+
+      field :client_id_metadata_document_dynamic_registration_supported, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
       field :phone_consolidated_experience, -> { Internal::Types::Boolean }, optional: true, nullable: false
 

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     module GuardianFactorNameEnum
@@ -13,6 +15,7 @@ module Auth0
       WEBAUTHN_ROAMING = "webauthn-roaming"
       WEBAUTHN_PLATFORM = "webauthn-platform"
       RECOVERY_CODE = "recovery-code"
+      PASSKEY = "passkey"
     end
   end
 end

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     # Certificate information. This object is relevant only for Custom Domains with Auth0-Managed Certificates.

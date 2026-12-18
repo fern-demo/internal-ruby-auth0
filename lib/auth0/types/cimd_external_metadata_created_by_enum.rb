@@ -1,0 +1,14 @@
+# frozen_string_literal: true
+
+require_relative "../../auth0"
+
+module Auth0
+  module Types
+    module CimdExternalMetadataCreatedByEnum
+      extend Auth0::Internal::Types::Enum
+
+      ADMIN = "admin"
+      CLIENT = "client"
+    end
+  end
+end

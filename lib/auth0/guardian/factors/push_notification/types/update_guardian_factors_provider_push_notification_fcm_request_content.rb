@@ -6,7 +6,7 @@ module Auth0
       module PushNotification
         module Types
           class UpdateGuardianFactorsProviderPushNotificationFcmRequestContent < Internal::Types::Model
-            field :server_key, -> { String }, optional: true, nullable: false
+            field :server_key, -> { String }, optional: true, nullable: true
           end
         end
       end

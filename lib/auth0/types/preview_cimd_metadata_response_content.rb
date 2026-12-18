@@ -1,9 +1,13 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     class PreviewCimdMetadataResponseContent < Internal::Types::Model
       field :client_id, -> { String }, optional: true, nullable: false
+
+      field :external_metadata_created_by, -> { Auth0::Types::CimdExternalMetadataCreatedByEnum }, optional: true, nullable: false
 
       field :errors, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 

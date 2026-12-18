@@ -10,10 +10,18 @@ module Auth0
         @client = client
       end
 
-      # Retrieve detailed list of user roles created in your tenant.
+      # Retrieve a list of roles. Includes roles created in your tenant and, when `owner_id=auth0` is supplied,
+      # Auth0-managed System Roles.
       #
       # **Note**: The returned list does not include standard roles available for tenant members, such as Admin or
       # Support Access.
+      #
+      # Returns a `Auth0::Internal::OffsetItemIterator` that yields each `Auth0::Types::Role` in the `roles` field of
+      # every page, requesting pages as they are needed. Call `pages` on it to get each page as a
+      # `Auth0::Types::ListRolesOffsetPaginatedResponseContent`, including its other fields.
+      #
+      # No request is sent by this call. The first page is requested when you start iterating (or call
+      # `load_first_page`), so an API error is raised by the loop (or by `load_first_page`), not by this call.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -29,7 +37,7 @@ module Auth0
       # @option params [Auth0::Types::RoleTypeEnum, nil] :type
       # @option params [String, nil] :owner_id
       #
-      # @return [Auth0::Types::ListRolesOffsetPaginatedResponseContent]
+      # @return [Auth0::Internal::OffsetItemIterator]
       def list(request_options: {}, **params)
         params = Auth0::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
@@ -61,11 +69,11 @@ module Auth0
           end
           code = response.code.to_i
           if code.between?(200, 299)
-            parsed_response = Auth0::Types::ListRolesOffsetPaginatedResponseContent.load(response.body)
+            parsed_response = (response.body.to_s.empty? ? nil : Auth0::Types::ListRolesOffsetPaginatedResponseContent.load(response.body))
             [parsed_response, response]
           else
             error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-            raise error_class.new(response.body, code: code)
+            raise error_class.new(response.body, code: code, headers: response.to_hash)
           end
         end
       end
@@ -100,10 +108,10 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::CreateRoleResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::CreateRoleResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
 
@@ -135,10 +143,10 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::GetRoleResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::GetRoleResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
 
@@ -172,7 +180,7 @@ module Auth0
         return if code.between?(200, 299)
 
         error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-        raise error_class.new(response.body, code: code)
+        raise error_class.new(response.body, code: code, headers: response.to_hash)
       end
 
       # Modify the details of a specific [user role](https://auth0.com/docs/manage-users/access-control/rbac) specified
@@ -208,10 +216,10 @@ module Auth0
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          Auth0::Types::UpdateRoleResponseContent.load(response.body)
+          (response.body.to_s.empty? ? nil : Auth0::Types::UpdateRoleResponseContent.load(response.body))
         else
           error_class = Auth0::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
+          raise error_class.new(response.body, code: code, headers: response.to_hash)
         end
       end
 

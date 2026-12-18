@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../auth0"
+
 module Auth0
   module Types
     class FlowActionPipedriveAddDealParamsOrganizationID < Internal::Types::Model
@@ -7,7 +9,7 @@ module Auth0
 
       member -> { String }
 
-      member -> { Integer }
+      member -> { Float }
     end
   end
 end

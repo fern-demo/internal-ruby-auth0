@@ -8,17 +8,17 @@ module Auth0
           class UpdateVerifiableCredentialTemplateRequestContent < Internal::Types::Model
             field :id, -> { String }, optional: false, nullable: false
 
-            field :name, -> { String }, optional: true, nullable: false
+            field :name, -> { String }, optional: true, nullable: true
 
-            field :type, -> { String }, optional: true, nullable: false
+            field :type, -> { String }, optional: true, nullable: true
 
-            field :dialect, -> { String }, optional: true, nullable: false
+            field :dialect, -> { String }, optional: true, nullable: true
 
             field :presentation, -> { Auth0::Types::MdlPresentationRequest }, optional: true, nullable: false
 
-            field :well_known_trusted_issuers, -> { String }, optional: true, nullable: false
+            field :well_known_trusted_issuers, -> { String }, optional: true, nullable: true
 
-            field :version, -> { Integer }, optional: true, nullable: false
+            field :version, -> { Float }, optional: true, nullable: true
           end
         end
       end

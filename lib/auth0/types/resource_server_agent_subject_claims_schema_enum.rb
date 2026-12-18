@@ -1,0 +1,14 @@
+# frozen_string_literal: true
+
+require_relative "../../auth0"
+
+module Auth0
+  module Types
+    module ResourceServerAgentSubjectClaimsSchemaEnum
+      extend Auth0::Internal::Types::Enum
+
+      OFF = "off"
+      AUTH0V1 = "auth0-v1"
+    end
+  end
+end
